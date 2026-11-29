@@ -173,22 +173,20 @@ test('EtenMall has no case-study page', async ({ page }) => {
   expect(response?.status()).toBe(404)
 })
 
-test('the EtenMall card: Try live demo is its action, visible, marked Coming soon, disabled and links nowhere', async ({ page }) => {
+test('the EtenMall card: Try live demo is its only action and opens the public /demo entry in a new tab', async ({ page }) => {
   await page.goto('/projects')
   const card = page.locator('article').filter({ has: page.getByRole('heading', { name: 'EtenMall' }) })
   await expect(card).toContainText('In development')
   await expect(card).toContainText('online payments are not live')
   await expect(card.locator('img')).toHaveCount(1)
 
-  const demo = card.getByRole('button', { name: /Try live demo/ })
+  const demo = card.getByRole('link', { name: /Try the EtenMall live demo/ })
   await expect(demo).toBeVisible()
-  await expect(demo).toBeDisabled()
-  await expect(demo).toContainText('Coming soon')
-  await expect(card.locator('a')).toHaveCount(0)
-  await expect(page.locator('a[href^="https://app.etenmall.com"]')).toHaveCount(0)
-
-  await demo.click({ force: true })
-  await expect(page).toHaveURL(/\/projects$/)
+  await expect(demo).toHaveText(/Try live demo/)
+  await expect(demo).toHaveAttribute('href', 'https://app.etenmall.com/demo')
+  await expect(demo).toHaveAttribute('target', '_blank')
+  await expect(card.locator('a')).toHaveCount(1)
+  await expect(card).not.toContainText('Coming soon')
 })
 
 test('the old Commerce platform address is not redirected', async ({ page }) => {

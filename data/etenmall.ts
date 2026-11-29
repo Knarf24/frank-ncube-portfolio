@@ -4,10 +4,9 @@ import type { Project } from "@/lib/portfolio-types";
 // the product (no case-study page). Every statement was checked against the
 // private EtenMall repository; the repository stays private and is not linked.
 
-// The public demo entry (app.etenmall.com/demo, EtenMall PR #82) is built but
-// not yet deployed. While false, "Try live demo" shows "Coming soon" and is
-// disabled. Set to true only once the demo works at the URL below.
-export const etenMallDemoEnabled = false;
+// The public demo entry (app.etenmall.com/demo, EtenMall PR #82) is live and
+// verified. Set to false to show "Coming soon" and disable the button again.
+export const etenMallDemoEnabled = true;
 export const etenMallDemoUrl = "https://app.etenmall.com/demo";
 
 export const etenMall: Project = {

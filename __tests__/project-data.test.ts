@@ -78,13 +78,13 @@ describe("case-study data accuracy guards", () => {
     expect(horizon?.devpostUrl).toBe("https://devpost.com/software/nexa-j9g8ys");
   });
 
-  it("presents EtenMall like a live app: no case study, a disabled Try live demo pointing at the /demo entry", () => {
+  it("presents EtenMall like a live app: no case study, with Try live demo opening the public /demo entry", () => {
     const etenmall = getProjectBySlug("etenmall");
 
     expect(etenmall?.status).toBe("In development");
     expect(etenmall?.caseStudyPage).toBe(false);
     expect(etenmall?.caseStudy).toEqual([]);
-    expect(etenmall?.demo).toEqual({ url: "https://app.etenmall.com/demo", enabled: false });
+    expect(etenmall?.demo).toEqual({ url: "https://app.etenmall.com/demo", enabled: true });
     expect(etenmall?.liveUrl).toBeUndefined();
     expect(etenmall?.githubUrl).toBeUndefined();
     expect(existsSync(join("public", etenmall?.cardImage?.src ?? "missing"))).toBe(true);
