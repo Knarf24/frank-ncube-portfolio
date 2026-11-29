@@ -5,7 +5,9 @@ import { ArchitectureFlow } from "@/components/case-study/architecture-flow";
 import { CaseStudyFooter } from "@/components/case-study/case-study-footer";
 import { CaseStudySection } from "@/components/case-study/case-study-section";
 import { ContributionSection } from "@/components/case-study/contribution-section";
+import { EtenMallArchitecture } from "@/components/case-study/etenmall-architecture";
 import { EventSection } from "@/components/case-study/event-section";
+import { LiveDemoAction } from "@/components/projects/live-demo-action";
 import { EngineeringDecisions } from "@/components/case-study/engineering-decisions";
 import { noBreakTerms } from "@/components/case-study/no-break-terms";
 import { ProductPreview } from "@/components/case-study/product-preview";
@@ -73,7 +75,8 @@ export default async function ProjectCaseStudyPage(
 
         <ProjectGlance project={project} />
 
-        <div className="mt-4 flex flex-wrap gap-x-6">
+        <div className="mt-4 flex flex-wrap items-center gap-x-6">
+          <LiveDemoAction project={project} />
           {project.githubUrl ? (
             <a
               href={project.githubUrl}
@@ -149,6 +152,7 @@ export default async function ProjectCaseStudyPage(
               <div className="mt-6 max-w-[var(--max-width)]">
                 <ArchitectureFlow labels={project.architecture.steps} />
               </div>
+              {project.architecture.visual === "etenmall" ? <EtenMallArchitecture /> : null}
             </div>
           ) : null}
 

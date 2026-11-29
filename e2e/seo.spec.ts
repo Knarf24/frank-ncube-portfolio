@@ -64,12 +64,11 @@ test('sitemap includes every current public content route', async ({
     '/resume',
     '/projects/shopaccess-ai',
     '/projects/triage360',
+    '/projects/etenmall',
     '/projects/streetwise',
   ]) {
     expect(body).toContain(`${expectedSiteUrl}${path}`)
   }
-  // EtenMall links to its live app and has no page on this site.
-  expect(body).not.toContain('/projects/etenmall')
 })
 
 test('robots allows crawling and references the sitemap', async ({
@@ -111,6 +110,7 @@ const pageMeta = [
   { path: '/projects/triage360', title: 'Triage360 | Frank Ncube' },
   { path: '/projects/streetwise', title: 'Streetwise | Frank Ncube' },
   { path: '/projects/horizon-desk', title: 'Horizon Desk | Frank Ncube' },
+  { path: '/projects/etenmall', title: 'EtenMall | Frank Ncube' },
   { path: '/resume', title: 'Resume | Frank Ncube' },
 ]
 

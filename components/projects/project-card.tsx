@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ImageCaption, ImageLabel } from "@/components/projects/image-caption";
 import { ProjectVisual } from "@/components/projects/project-visual";
+import { LiveDemoAction } from "@/components/projects/live-demo-action";
 import { getProjectNumber } from "@/lib/project-utils";
 import type { Project } from "@/lib/portfolio-types";
 
@@ -88,16 +89,17 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
           ))}
         </ul>
 
-        <div className="mt-auto flex flex-wrap gap-x-6 pt-7">
+        <div className="mt-auto flex flex-wrap items-center gap-x-6 pt-7">
           {project.caseStudyPage === false ? null : (
             <Link
               href={`/projects/${project.slug}`}
               aria-label={`Read the ${project.title} case study`}
               className={linkClassName}
             >
-              Case study <span aria-hidden="true" className="ml-1">→</span>
+              {project.caseStudyLinkLabel ?? "Case study"} <span aria-hidden="true" className="ml-1">→</span>
             </Link>
           )}
+          <LiveDemoAction project={project} />
           {project.githubUrl ? (
             <a
               href={project.githubUrl}

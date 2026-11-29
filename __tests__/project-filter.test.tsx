@@ -64,16 +64,18 @@ describe('ProjectFilter', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('gives EtenMall an Open project link to the live app and no case-study link', () => {
+  it('gives EtenMall a View project link to its case study and a disabled Try live demo marked Coming soon', () => {
     render(<ProjectFilter projects={projects} />)
 
-    const open = screen.getByRole('link', { name: /Open the EtenMall application/i })
-    expect(open).toHaveAttribute('href', 'https://app.etenmall.com')
-    expect(open).toHaveAttribute('target', '_blank')
-    expect(open).toHaveTextContent('Open project')
     expect(
-      screen.queryByRole('link', { name: /Read the EtenMall case study/i }),
-    ).not.toBeInTheDocument()
+      screen.getByRole('link', { name: /Read the EtenMall case study/i }),
+    ).toHaveAttribute('href', '/projects/etenmall')
+    expect(screen.getByRole('link', { name: /Read the EtenMall case study/i })).toHaveTextContent('View project')
+
+    const demo = screen.getByRole('button', { name: /Try live demo/i })
+    expect(demo).toBeDisabled()
+    expect(demo).toHaveTextContent('Coming soon')
+    expect(document.querySelector('a[href="https://app.etenmall.com"]')).toBeNull()
   })
 
   it('marks the active category with aria-pressed', async () => {

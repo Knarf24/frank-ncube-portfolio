@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const slugs = ['shopaccess-ai', 'triage360', 'streetwise', 'horizon-desk']
+const slugs = ['shopaccess-ai', 'triage360', 'streetwise', 'horizon-desk', 'etenmall']
 const widths = [320, 375, 768, 1024, 1280, 1440]
 
 async function hasHorizontalOverflow(page: Page) {
@@ -92,7 +92,7 @@ test('previous/next navigation goes to deterministic neighbours', async ({
   ).toHaveAttribute('href', '/projects/shopaccess-ai')
   await expect(
     page.locator('main footer').getByRole('link', { name: /Previous project/ }),
-  ).toHaveAttribute('href', '/projects/horizon-desk')
+  ).toHaveAttribute('href', '/projects/etenmall')
 
   await page.locator('main footer').getByRole('link', { name: /Next project/ }).click()
   await expect(page).toHaveURL(/\/projects\/shopaccess-ai$/)
@@ -168,29 +168,46 @@ test('Horizon Desk lists all three teammates and no GitHub or live-demo link', a
   ).toBeVisible()
 })
 
-test('EtenMall has no case-study page; its old addresses return 404', async ({ page }) => {
-  for (const path of ['/projects/etenmall', '/projects/commerce-platform']) {
-    const response = await page.goto(path)
-    expect(response?.status()).toBe(404)
+test('EtenMall case study: in development, the required sections, real screenshots and no private repo link', async ({ page }) => {
+  const response = await page.goto('/projects/etenmall')
+  expect(response?.status()).toBe(200)
+
+  await expect(page.getByRole('heading', { level: 1, name: 'EtenMall' })).toBeVisible()
+  const glance = page.locator('dl[aria-label$="at a glance"]')
+  await expect(glance).toContainText('In development')
+  await expect(glance).toContainText('Not live yet')
+  for (const name of ['What EtenMall does', 'The problem', 'Main features', 'Technology', 'Current status', 'Screens from the application', 'Architecture', 'Scope and limits']) {
+    await expect(page.getByRole('heading', { name })).toBeVisible()
   }
+  await expect(page.locator('section[aria-labelledby="walkthrough-heading"] img')).toHaveCount(3)
+  await expect(page.getByRole('figure').filter({ hasText: 'Architectural illustration' })).toBeVisible()
+  await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0)
+  await expect(page.locator('main a[href*="project-atlas"]')).toHaveCount(0)
 })
 
-test('the EtenMall archive card opens the live application, with no case-study link', async ({ page }) => {
+test('EtenMall: Try live demo is visible, marked Coming soon, disabled and links nowhere — on the card and the case study', async ({ page }) => {
   await page.goto('/projects')
+  const card = page.locator('article').filter({ has: page.getByRole('heading', { name: 'EtenMall' }) })
+  await expect(card.getByRole('link', { name: /Read the EtenMall case study/ })).toHaveText(/View project/)
+  await expect(card.getByRole('link', { name: /Read the EtenMall case study/ })).toHaveAttribute('href', '/projects/etenmall')
 
-  const card = page.locator('article').filter({
-    has: page.getByRole('heading', { name: 'EtenMall' }),
-  })
-  await expect(card).toContainText('In development')
-  await expect(card).toContainText('payments are not live')
-  await expect(card.locator('img')).toHaveCount(1)
+  for (const scope of [card, page.locator('main')]) {
+    if (scope !== card) await page.goto('/projects/etenmall')
+    const demo = scope.getByRole('button', { name: /Try live demo/ })
+    await expect(demo).toBeVisible()
+    await expect(demo).toBeDisabled()
+    await expect(demo).toContainText('Coming soon')
+    await expect(page.locator('a[href="https://app.etenmall.com"]')).toHaveCount(0)
+  }
 
-  const open = card.getByRole('link', { name: /Open the EtenMall application/ })
-  await expect(open).toHaveText(/Open project/)
-  await expect(open).toHaveAttribute('href', 'https://app.etenmall.com')
-  await expect(open).toHaveAttribute('target', '_blank')
-  await expect(card.locator('a[href^="/projects/"]')).toHaveCount(0)
-  await expect(card.locator('a[href*="github.com"]')).toHaveCount(0)
+  await card.page().goto('/projects/etenmall')
+  await page.getByRole('button', { name: /Try live demo/ }).click({ force: true })
+  await expect(page).toHaveURL(/\/projects\/etenmall$/)
+})
+
+test('the old Commerce platform address is not redirected', async ({ page }) => {
+  const response = await page.goto('/projects/commerce-platform')
+  expect(response?.status()).toBe(404)
 })
 
 test('Triage360 architecture describes web-app retrieval as keyword-overlap', async ({
@@ -210,7 +227,7 @@ test('Triage360 architecture describes web-app retrieval as keyword-overlap', as
   await expect(page.getByRole('listitem').filter({ hasText: /Rule-based escalation/ })).toHaveCount(1)
 })
 
-test('only ShopAccess AI and Triage360 show a product walkthrough, only Horizon Desk shows event photos', async ({
+test('ShopAccess AI, Triage360 and EtenMall show a product walkthrough, only Horizon Desk shows event photos', async ({
   page,
 }) => {
   for (const slug of slugs) {
@@ -230,6 +247,11 @@ test('only ShopAccess AI and Triage360 show a product walkthrough, only Horizon 
       await expect(event).toHaveCount(0)
       // six screenshots plus the decorative video poster, and a figure for each
       await expect(page.getByRole('figure')).toHaveCount(7)
+    } else if (slug === 'etenmall') {
+      await expect(walkthrough.locator('img')).toHaveCount(3)
+      await expect(event).toHaveCount(0)
+      // three screenshots plus the labelled architecture illustration
+      await expect(page.getByRole('figure')).toHaveCount(4)
     } else if (slug === 'triage360') {
       await expect(walkthrough.locator('img')).toHaveCount(2)
       await expect(walkthrough.getByRole('figure')).toHaveCount(2)

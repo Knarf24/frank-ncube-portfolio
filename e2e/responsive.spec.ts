@@ -25,6 +25,7 @@ for (const route of [
   '/projects',
   '/projects/shopaccess-ai',
   '/projects/triage360',
+  '/projects/etenmall',
   '/projects/streetwise',
   '/resume',
 ]) {
