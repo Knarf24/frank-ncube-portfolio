@@ -4,7 +4,8 @@ export type ProjectCategory =
   | "Web"
   | "Cloud"
   | "Product"
-  | "Entrepreneurship";
+  | "Entrepreneurship"
+  | "E-commerce";
 
 export type CaseStudySection = {
   heading: string;
@@ -85,8 +86,6 @@ export type ProjectEvent = {
 export type ProjectArchitecture = {
   caption: string;
   steps: string[];
-  // Named illustration rendered after the step flow.
-  visual?: "etenmall";
 };
 
 export type Project = {
@@ -101,7 +100,8 @@ export type Project = {
   status: "Live" | "In development" | "Completed";
   githubUrl?: string;
   liveUrl?: string;
-  liveKind?: "project" | "demo";
+  // "app" labels the link "Open project" (a deployed application, not a demo).
+  liveKind?: "project" | "demo" | "app";
   devpostUrl?: string;
   // Passphrase-protected hosted demo. Linked with an explicit "passphrase
   // required" label and never presented as an open live demo.
@@ -129,6 +129,8 @@ export type Project = {
   evidence?: CaseStudySection;
   // Planned work, shown after the limits. Not implemented functionality.
   roadmap?: string[];
+  // false: the project has no page under /projects/; its card opens liveUrl.
+  caseStudyPage?: false;
   caseStudy: CaseStudySection[];
 };
 

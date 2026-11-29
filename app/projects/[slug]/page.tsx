@@ -5,7 +5,6 @@ import { ArchitectureFlow } from "@/components/case-study/architecture-flow";
 import { CaseStudyFooter } from "@/components/case-study/case-study-footer";
 import { CaseStudySection } from "@/components/case-study/case-study-section";
 import { ContributionSection } from "@/components/case-study/contribution-section";
-import { EtenMallArchitecture } from "@/components/case-study/etenmall-architecture";
 import { EventSection } from "@/components/case-study/event-section";
 import { EngineeringDecisions } from "@/components/case-study/engineering-decisions";
 import { noBreakTerms } from "@/components/case-study/no-break-terms";
@@ -14,15 +13,14 @@ import { ProductWalkthrough } from "@/components/case-study/product-walkthrough"
 import { ProjectGlance } from "@/components/case-study/project-glance";
 import { VideoLink } from "@/components/case-study/video-link";
 import { ScopeLimits } from "@/components/case-study/scope-limits";
-import { projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/page-metadata";
-import { getProjectBySlug } from "@/lib/project-utils";
+import { getCaseStudyProjects, getProjectBySlug } from "@/lib/project-utils";
 
 const linkClassName =
   "inline-flex min-h-11 items-center text-sm font-medium text-[var(--text)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:[outline-color:var(--accent)]";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return getCaseStudyProjects().map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata(
@@ -32,7 +30,7 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const project = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!project || project.caseStudyPage === false) {
     return { title: "Project not found | Frank Ncube" };
   }
 
@@ -52,7 +50,7 @@ export default async function ProjectCaseStudyPage(
   const { slug } = await props.params;
   const project = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!project || project.caseStudyPage === false) {
     notFound();
   }
 
@@ -151,9 +149,6 @@ export default async function ProjectCaseStudyPage(
               <div className="mt-6 max-w-[var(--max-width)]">
                 <ArchitectureFlow labels={project.architecture.steps} />
               </div>
-              {project.architecture.visual === "etenmall" ? (
-                <EtenMallArchitecture />
-              ) : null}
             </div>
           ) : null}
 

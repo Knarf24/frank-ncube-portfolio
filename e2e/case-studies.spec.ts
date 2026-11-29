@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const slugs = ['shopaccess-ai', 'triage360', 'streetwise', 'horizon-desk', 'etenmall']
+const slugs = ['shopaccess-ai', 'triage360', 'streetwise', 'horizon-desk']
 const widths = [320, 375, 768, 1024, 1280, 1440]
 
 async function hasHorizontalOverflow(page: Page) {
@@ -92,7 +92,7 @@ test('previous/next navigation goes to deterministic neighbours', async ({
   ).toHaveAttribute('href', '/projects/shopaccess-ai')
   await expect(
     page.locator('main footer').getByRole('link', { name: /Previous project/ }),
-  ).toHaveAttribute('href', '/projects/etenmall')
+  ).toHaveAttribute('href', '/projects/horizon-desk')
 
   await page.locator('main footer').getByRole('link', { name: /Next project/ }).click()
   await expect(page).toHaveURL(/\/projects\/shopaccess-ai$/)
@@ -168,43 +168,29 @@ test('Horizon Desk lists all three teammates and no GitHub or live-demo link', a
   ).toBeVisible()
 })
 
-test('EtenMall is labelled in development, links no private repo, and covers the ten required sections', async ({
-  page,
-}) => {
-  await page.goto('/projects/etenmall')
-
-  const glance = page.locator('dl[aria-label$="at a glance"]')
-  await expect(glance).toContainText('Founder; requirements, architecture, and releases')
-  await expect(glance).toContainText('In development')
-  await expect(glance).toContainText('Test mode only; not live')
-  await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0)
-  await expect(page.locator('main a[href*="project-atlas"]')).toHaveCount(0)
-
-  for (const name of [
-    'Overview and intended users',
-    'The retail problem',
-    'My role',
-    'Technology stack',
-    'Verified implemented capabilities',
-    'Architecture',
-    'Engineering decisions',
-    'Development and testing evidence',
-    'Scope and limits',
-    'Future development roadmap',
-  ]) {
-    await expect(page.getByRole('heading', { name })).toBeVisible()
+test('EtenMall has no case-study page; its old addresses return 404', async ({ page }) => {
+  for (const path of ['/projects/etenmall', '/projects/commerce-platform']) {
+    const response = await page.goto(path)
+    expect(response?.status()).toBe(404)
   }
-
-  const illustration = page.getByRole('figure').filter({
-    hasText: 'Architectural illustration',
-  })
-  await expect(illustration).toBeVisible()
-  await expect(page.locator('main img')).toHaveCount(0)
 })
 
-test('the old Commerce platform URL redirects to EtenMall', async ({ page }) => {
-  await page.goto('/projects/commerce-platform')
-  await expect(page).toHaveURL(/\/projects\/etenmall$/)
+test('the EtenMall archive card opens the live application, with no case-study link', async ({ page }) => {
+  await page.goto('/projects')
+
+  const card = page.locator('article').filter({
+    has: page.getByRole('heading', { name: 'EtenMall' }),
+  })
+  await expect(card).toContainText('In development')
+  await expect(card).toContainText('payments are not live')
+  await expect(card.locator('img')).toHaveCount(1)
+
+  const open = card.getByRole('link', { name: /Open the EtenMall application/ })
+  await expect(open).toHaveText(/Open project/)
+  await expect(open).toHaveAttribute('href', 'https://app.etenmall.com')
+  await expect(open).toHaveAttribute('target', '_blank')
+  await expect(card.locator('a[href^="/projects/"]')).toHaveCount(0)
+  await expect(card.locator('a[href*="github.com"]')).toHaveCount(0)
 })
 
 test('Triage360 architecture describes web-app retrieval as keyword-overlap', async ({
@@ -224,7 +210,7 @@ test('Triage360 architecture describes web-app retrieval as keyword-overlap', as
   await expect(page.getByRole('listitem').filter({ hasText: /Rule-based escalation/ })).toHaveCount(1)
 })
 
-test('only ShopAccess AI and Triage360 show a product walkthrough, only Horizon Desk shows event photos, and EtenMall shows one labelled illustration', async ({
+test('only ShopAccess AI and Triage360 show a product walkthrough, only Horizon Desk shows event photos', async ({
   page,
 }) => {
   for (const slug of slugs) {
@@ -244,11 +230,6 @@ test('only ShopAccess AI and Triage360 show a product walkthrough, only Horizon 
       await expect(event).toHaveCount(0)
       // six screenshots plus the decorative video poster, and a figure for each
       await expect(page.getByRole('figure')).toHaveCount(7)
-    } else if (slug === 'etenmall') {
-      await expect(page.getByRole('figure')).toHaveCount(1)
-      await expect(page.locator('main img')).toHaveCount(0)
-      await expect(event).toHaveCount(0)
-      await expect(walkthrough).toHaveCount(0)
     } else if (slug === 'triage360') {
       await expect(walkthrough.locator('img')).toHaveCount(2)
       await expect(walkthrough.getByRole('figure')).toHaveCount(2)
@@ -480,8 +461,6 @@ test('Triage360 and Streetwise no longer use the What I built heading', async ({
   }
   await page.goto('/projects/horizon-desk')
   await expect(page.getByRole('heading', { name: 'The team prototype' })).toBeVisible()
-  await page.goto('/projects/etenmall')
-  await expect(page.getByRole('heading', { name: 'Overview and intended users' })).toBeVisible()
 })
 
 for (const slug of ['triage360', 'streetwise', 'horizon-desk']) {

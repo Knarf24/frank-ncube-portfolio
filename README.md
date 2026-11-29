@@ -59,18 +59,17 @@ The live apps in **Selected work**, their `/apps/[slug]` pages and the live-app 
 
 - `/` — homepage
 - `/projects` — filterable project archive, in the approved project order
-- `/projects/[slug]` — case studies: `shopaccess-ai`, `triage360`, `horizon-desk`, `etenmall`, `streetwise`
-- `/projects/commerce-platform` — permanent redirect to `/projects/etenmall` (the old name)
+- `/projects/[slug]` — case studies: `shopaccess-ai`, `triage360`, `horizon-desk`, `streetwise`. Projects with `caseStudyPage: false` (EtenMall) have no page here; their card opens the live app instead
 - `/resume` — embedded résumé viewer with open and download actions; the PDF is served at `/resume/Frank_Dumoluhle_Ncube_Resume.pdf` (URL kept stable when the file is replaced)
 
 ### Project hierarchy
 
-Order comes from `featuredOrder` in `data/` and is used on the homepage, the archive and the previous/next links:
+Order comes from `featuredOrder` in `data/` and is used on the homepage, the archive and the previous/next links (which skip projects without a case-study page):
 
 1. **ShopAccess AI** — flagship: completed hackathon prototype, largest tile, real mock-mode screenshots, demo-video link, passphrase-protected hosted demo
 2. **Triage360** — supporting tile
 3. **Horizon Desk** — supporting tile (team photo, labelled as such)
-4. **EtenMall** — full-width tile, "In development", architecture illustration instead of screenshots; its source repository is private
+4. **EtenMall** — archive card with a sign-in screenshot and an **Open project** link to the deployed app (`https://app.etenmall.com`); labelled "In development" and states that payments are not live; no case-study page; its source repository is private
 5. **Streetwise** — archive only, labelled "Archived prototype"
 
 ## Content architecture

@@ -13,6 +13,12 @@ type ProjectCardProps = {
 export const linkClassName =
   "inline-flex min-h-11 items-center text-sm font-medium text-[var(--text)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:[outline-color:var(--accent)]";
 
+export function liveLinkLabel(kind: Project["liveKind"]): string {
+  if (kind === "demo") return "Live demo";
+  if (kind === "app") return "Open project";
+  return "Live project";
+}
+
 export function ProjectCard({ project, variant }: ProjectCardProps) {
   const isFlagship = variant === "flagship";
 
@@ -83,13 +89,15 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
         </ul>
 
         <div className="mt-auto flex flex-wrap gap-x-6 pt-7">
-          <Link
-            href={`/projects/${project.slug}`}
-            aria-label={`Read the ${project.title} case study`}
-            className={linkClassName}
-          >
-            Case study <span aria-hidden="true" className="ml-1">→</span>
-          </Link>
+          {project.caseStudyPage === false ? null : (
+            <Link
+              href={`/projects/${project.slug}`}
+              aria-label={`Read the ${project.title} case study`}
+              className={linkClassName}
+            >
+              Case study <span aria-hidden="true" className="ml-1">→</span>
+            </Link>
+          )}
           {project.githubUrl ? (
             <a
               href={project.githubUrl}
@@ -106,10 +114,14 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`View the live ${project.title} ${project.liveKind ?? "project"} (opens in a new tab)`}
+              aria-label={
+                project.liveKind === "app"
+                  ? `Open the ${project.title} application (opens in a new tab)`
+                  : `View the live ${project.title} ${project.liveKind ?? "project"} (opens in a new tab)`
+              }
               className={linkClassName}
             >
-              {project.liveKind === "demo" ? "Live demo" : "Live project"} <span aria-hidden="true" className="ml-1">↗</span>
+              {liveLinkLabel(project.liveKind)} <span aria-hidden="true" className="ml-1">↗</span>
             </a>
           ) : null}
           {project.gatedDemoUrl ? (

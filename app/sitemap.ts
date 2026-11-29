@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
+import { getCaseStudyProjects } from "@/lib/project-utils";
 import { siteConfig } from "@/lib/site-config";
 
 function absoluteUrl(path: string): string {
@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(path),
   }));
 
-  const projectRoutes = projects.map((project) => ({
+  const projectRoutes = getCaseStudyProjects().map((project) => ({
     url: absoluteUrl(`/projects/${project.slug}`),
   }));
 

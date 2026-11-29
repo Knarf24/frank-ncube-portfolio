@@ -17,6 +17,7 @@ const categories = [
   "Cloud",
   "Product",
   "Entrepreneurship",
+  "E-commerce",
 ] as const satisfies readonly (ProjectCategory | "All")[];
 
 export function ProjectFilter({ projects }: ProjectFilterProps) {

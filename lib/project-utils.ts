@@ -5,6 +5,11 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
+// Projects that have their own page under /projects/[slug].
+export function getCaseStudyProjects(): Project[] {
+  return projects.filter((project) => project.caseStudyPage !== false);
+}
+
 export function filterProjects(
   items: Project[],
   category: ProjectCategory | "All",
@@ -42,7 +47,9 @@ export function getAdjacentProjects(slug: string): {
   previous: Project;
   next: Project;
 } | null {
-  const ordered = getOrderedProjects();
+  const ordered = getOrderedProjects().filter(
+    (project) => project.caseStudyPage !== false,
+  );
   const index = ordered.findIndex((project) => project.slug === slug);
 
   if (index === -1 || ordered.length < 2) return null;

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const paths = ['/', '/projects/etenmall', '/resume', '/resume/Frank_Dumoluhle_Ncube_Resume.pdf']
+const paths = ['/', '/projects/triage360', '/resume', '/resume/Frank_Dumoluhle_Ncube_Resume.pdf']
 
 for (const path of paths) {
   test(`${path} sends the security headers`, async ({ request }) => {

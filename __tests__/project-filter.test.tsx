@@ -64,6 +64,18 @@ describe('ProjectFilter', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('gives EtenMall an Open project link to the live app and no case-study link', () => {
+    render(<ProjectFilter projects={projects} />)
+
+    const open = screen.getByRole('link', { name: /Open the EtenMall application/i })
+    expect(open).toHaveAttribute('href', 'https://app.etenmall.com')
+    expect(open).toHaveAttribute('target', '_blank')
+    expect(open).toHaveTextContent('Open project')
+    expect(
+      screen.queryByRole('link', { name: /Read the EtenMall case study/i }),
+    ).not.toBeInTheDocument()
+  })
+
   it('marks the active category with aria-pressed', async () => {
     const user = userEvent.setup()
 

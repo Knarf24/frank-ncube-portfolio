@@ -189,13 +189,13 @@ describe("CaseStudyFooter", () => {
   it("links to neighbouring projects, the archive, and contact", () => {
     render(
       <CaseStudyFooter
-        project={{ ...baseProject, slug: "etenmall", title: "EtenMall" }}
+        project={{ ...baseProject, slug: "horizon-desk", title: "Horizon Desk" }}
       />,
     );
 
     expect(
       screen.getByRole("link", { name: /Previous project/ }),
-    ).toHaveAttribute("href", "/projects/horizon-desk");
+    ).toHaveAttribute("href", "/projects/triage360");
     expect(screen.getByRole("link", { name: /Next project/ })).toHaveAttribute(
       "href",
       "/projects/streetwise",

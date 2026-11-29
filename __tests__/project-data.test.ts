@@ -34,8 +34,9 @@ describe("project ordering helpers", () => {
       previous: { slug: "streetwise" },
       next: { slug: "triage360" },
     });
+    // EtenMall has no case-study page, so prev/next skip it.
     expect(getAdjacentProjects("streetwise")).toMatchObject({
-      previous: { slug: "etenmall" },
+      previous: { slug: "horizon-desk" },
       next: { slug: "shopaccess-ai" },
     });
   });
@@ -77,22 +78,24 @@ describe("case-study data accuracy guards", () => {
     expect(horizon?.devpostUrl).toBe("https://devpost.com/software/nexa-j9g8ys");
   });
 
-  it("keeps EtenMall private, in development, and free of identifiers or launch claims", () => {
-    const commerce = getProjectBySlug("etenmall");
+  it("presents EtenMall as an in-development app that opens the live application, with no case study", () => {
+    const etenmall = getProjectBySlug("etenmall");
 
-    expect(commerce?.status).toBe("In development");
-    expect(commerce?.githubUrl).toBeUndefined();
-    expect(commerce?.liveUrl).toBeUndefined();
-    expect(commerce?.preview).toBeUndefined();
-    expect(commerce?.architecture?.visual).toBe("etenmall");
+    expect(etenmall?.status).toBe("In development");
+    expect(etenmall?.liveUrl).toBe("https://app.etenmall.com");
+    expect(etenmall?.liveKind).toBe("app");
+    expect(etenmall?.caseStudyPage).toBe(false);
+    expect(etenmall?.caseStudy).toEqual([]);
+    expect(etenmall?.githubUrl).toBeUndefined();
+    expect(etenmall?.architecture).toBeUndefined();
+    expect(existsSync(join("public", etenmall?.cardImage?.src ?? "missing"))).toBe(true);
 
-    const text = JSON.stringify(commerce);
+    const text = JSON.stringify(etenmall);
 
     expect(text).not.toMatch(/github\.com|project-atlas|dpl_|zpjgz|supabase\.co|vercel\.app/i);
     expect(text).not.toMatch(/service[_ ]role|secret|api[_ ]key|password/i);
-    expect(text).not.toMatch(/now live|(?<!not )launched commercially|(?<!not serving )paying merchants/i);
-    expect(text).toMatch(/not launched commercially/);
-    expect(text).toMatch(/Live payments are not authorized/);
+    expect(text).not.toMatch(/now live|(?<!not )launched commercially|paying merchants|payments (work|are live)/i);
+    expect(etenmall?.summary).toMatch(/payments are not live/);
   });
 
   it("describes Triage360 web-app retrieval as keyword-overlap, not TF-IDF", () => {

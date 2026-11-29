@@ -8,9 +8,8 @@ import { ProjectCard } from "@/components/projects/project-card";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { experience } from "@/data/experience";
-import { projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/page-metadata";
-import { getProjectBySlug } from "@/lib/project-utils";
+import { getCaseStudyProjects, getProjectBySlug } from "@/lib/project-utils";
 
 afterEach(cleanup);
 
@@ -76,7 +75,7 @@ describe("per-page metadata", () => {
     expect(meta.openGraph?.images).toEqual(inheritedImages);
   });
 
-  it.each(projects.map((project) => project.slug))(
+  it.each(getCaseStudyProjects().map((project) => project.slug))(
     "case study %s canonicalises to its own route",
     async (slug) => {
       const meta = await generateMetadata(

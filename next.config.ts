@@ -20,16 +20,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  async redirects() {
-    return [
-      {
-        // The Commerce platform case study is now the EtenMall case study.
-        source: "/projects/commerce-platform",
-        destination: "/projects/etenmall",
-        permanent: true,
-      },
-    ];
-  },
 };
 
 export default nextConfig;

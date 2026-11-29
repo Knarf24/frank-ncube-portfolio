@@ -123,7 +123,7 @@ test('hydration logs no React hydration warnings or errors', async ({ page }) =>
     }
   })
 
-  for (const path of ['/', '/projects', '/projects/etenmall', '/resume']) {
+  for (const path of ['/', '/projects', '/projects/triage360', '/resume']) {
     await page.goto(path, { waitUntil: 'networkidle' })
     // Past the 2.5 second failsafe, so the fallback path runs too.
     await page.waitForTimeout(3000)
