@@ -34,8 +34,9 @@ describe("project ordering helpers", () => {
       previous: { slug: "streetwise" },
       next: { slug: "triage360" },
     });
+    // EtenMall has no case-study page, so prev/next skip it.
     expect(getAdjacentProjects("streetwise")).toMatchObject({
-      previous: { slug: "etenmall" },
+      previous: { slug: "horizon-desk" },
       next: { slug: "shopaccess-ai" },
     });
   });
@@ -77,27 +78,23 @@ describe("case-study data accuracy guards", () => {
     expect(horizon?.devpostUrl).toBe("https://devpost.com/software/nexa-j9g8ys");
   });
 
-  it("presents EtenMall as an in-development case study with a disabled live demo", () => {
+  it("presents EtenMall like a live app: no case study, a disabled Try live demo pointing at the /demo entry", () => {
     const etenmall = getProjectBySlug("etenmall");
 
     expect(etenmall?.status).toBe("In development");
-    expect(etenmall?.caseStudyPage).toBeUndefined();
-    expect(etenmall?.caseStudyLinkLabel).toBe("View project");
-    expect(etenmall?.demo).toEqual({ url: "https://app.etenmall.com", enabled: false });
+    expect(etenmall?.caseStudyPage).toBe(false);
+    expect(etenmall?.caseStudy).toEqual([]);
+    expect(etenmall?.demo).toEqual({ url: "https://app.etenmall.com/demo", enabled: false });
     expect(etenmall?.liveUrl).toBeUndefined();
     expect(etenmall?.githubUrl).toBeUndefined();
-    expect(etenmall?.architecture?.visual).toBe("etenmall");
-    for (const image of [etenmall?.cardImage, ...(etenmall?.walkthrough?.items ?? [])]) {
-      expect(existsSync(join("public", image?.src ?? "missing"))).toBe(true);
-    }
+    expect(existsSync(join("public", etenmall?.cardImage?.src ?? "missing"))).toBe(true);
 
     const text = JSON.stringify(etenmall);
 
     expect(text).not.toMatch(/github\.com|project-atlas|dpl_|zpjgz|supabase\.co|vercel\.app/i);
     expect(text).not.toMatch(/service[_ ]role|secret|api[_ ]key|password/i);
-    expect(text).not.toMatch(/now live|(?<!not )launched commercially|(?<!not serving )paying (businesses|merchants)|payments (work|are live)/i);
-    expect(text).toMatch(/not launched commercially/);
-    expect(text).toMatch(/online payments are not live/i);
+    expect(text).not.toMatch(/now live|(?<!not )launched commercially|paying (businesses|merchants)|payments (work|are live)/i);
+    expect(etenmall?.summary).toMatch(/online payments are not live/);
   });
 
   it("describes Triage360 web-app retrieval as keyword-overlap, not TF-IDF", () => {
@@ -235,10 +232,10 @@ describe("Triage360 product walkthrough", () => {
     ).toBe(true);
   });
 
-  it("only Triage360, ShopAccess AI and EtenMall have a walkthrough, and no project uses the single header preview", () => {
+  it("only Triage360 and ShopAccess AI have a walkthrough, and no project uses the single header preview", () => {
     for (const project of projects) {
       expect(Boolean(project.walkthrough)).toBe(
-        ["triage360", "shopaccess-ai", "etenmall"].includes(project.slug),
+        ["triage360", "shopaccess-ai"].includes(project.slug),
       );
       expect(project.preview).toBeUndefined();
     }

@@ -10,7 +10,7 @@ afterEach(cleanup);
 
 describe("LiveDemoAction", () => {
   it("while disabled: a disabled button with a visible Coming soon status and no link", () => {
-    const { container } = render(<LiveDemoAction project={{ ...etenmall, demo: { url: "https://app.etenmall.com", enabled: false } }} />);
+    const { container } = render(<LiveDemoAction project={{ ...etenmall, demo: { url: "https://app.etenmall.com/demo", enabled: false } }} />);
     const button = screen.getByRole("button", { name: /Try live demo/ });
     expect(button).toBeDisabled();
     expect(button).toHaveAccessibleDescription("Coming soon");
@@ -18,9 +18,9 @@ describe("LiveDemoAction", () => {
   });
 
   it("once enabled: a link to the live demo that opens in a new tab", () => {
-    render(<LiveDemoAction project={{ ...etenmall, demo: { url: "https://app.etenmall.com", enabled: true } }} />);
+    render(<LiveDemoAction project={{ ...etenmall, demo: { url: "https://app.etenmall.com/demo", enabled: true } }} />);
     const link = screen.getByRole("link", { name: /Try the EtenMall live demo/ });
-    expect(link).toHaveAttribute("href", "https://app.etenmall.com");
+    expect(link).toHaveAttribute("href", "https://app.etenmall.com/demo");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveTextContent("Try live demo");
     expect(screen.queryByText("Coming soon")).toBeNull();

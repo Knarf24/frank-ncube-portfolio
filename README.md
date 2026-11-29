@@ -59,7 +59,7 @@ The live apps in **Selected work**, their `/apps/[slug]` pages and the live-app 
 
 - `/` — homepage
 - `/projects` — filterable project archive, in the approved project order
-- `/projects/[slug]` — case studies: `shopaccess-ai`, `triage360`, `horizon-desk`, `etenmall`, `streetwise` (a project with `caseStudyPage: false` would have no page here)
+- `/projects/[slug]` — case studies: `shopaccess-ai`, `triage360`, `horizon-desk`, `streetwise`. EtenMall has `caseStudyPage: false`: no page here; its card leads into the app
 - `/resume` — embedded résumé viewer with open and download actions; the PDF is served at `/resume/Frank_Dumoluhle_Ncube_Resume.pdf` (URL kept stable when the file is replaced)
 
 ### Project hierarchy
@@ -69,7 +69,7 @@ Order comes from `featuredOrder` in `data/` and is used on the homepage, the arc
 1. **ShopAccess AI** — flagship: completed hackathon prototype, largest tile, real mock-mode screenshots, demo-video link, passphrase-protected hosted demo
 2. **Triage360** — supporting tile
 3. **Horizon Desk** — supporting tile (team photo, labelled as such)
-4. **EtenMall** — "In development"; archive card with **View project** (its case study: real screenshots from a local build with fictional sample data, plus an architecture illustration) and **Try live demo**. The demo is controlled by `etenMallDemoEnabled` in `data/etenmall.ts`: while `false` the button is disabled and marked "Coming soon"; set it to `true` once the public demo works at `https://app.etenmall.com`. Its source repository is private
+4. **EtenMall** — "In development"; archive card with a labelled sample-store screenshot and **Try live demo** as its only action (no case-study page). Controlled by `etenMallDemoEnabled` in `data/etenmall.ts`: while `false` the button is disabled and marked "Coming soon"; set it to `true` once the public demo works at `https://app.etenmall.com/demo`. Its source repository is private
 5. **Streetwise** — archive only, labelled "Archived prototype"
 
 ## Content architecture

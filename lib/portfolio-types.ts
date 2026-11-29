@@ -86,8 +86,6 @@ export type ProjectEvent = {
 export type ProjectArchitecture = {
   caption: string;
   steps: string[];
-  // Named illustration rendered after the step flow.
-  visual?: "etenmall";
 };
 
 // A public, interactive demo. While `enabled` is false the action is shown
@@ -140,8 +138,6 @@ export type Project = {
   roadmap?: string[];
   // false: the project has no page under /projects/; its card opens liveUrl.
   caseStudyPage?: false;
-  // Label for the card's case-study link; defaults to "Case study".
-  caseStudyLinkLabel?: string;
   demo?: ProjectDemo;
   caseStudy: CaseStudySection[];
 };

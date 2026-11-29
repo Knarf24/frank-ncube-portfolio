@@ -198,7 +198,7 @@ describe("CaseStudyFooter", () => {
     ).toHaveAttribute("href", "/projects/triage360");
     expect(screen.getByRole("link", { name: /Next project/ })).toHaveAttribute(
       "href",
-      "/projects/etenmall",
+      "/projects/streetwise",
     );
     expect(screen.getByRole("link", { name: "All projects" })).toHaveAttribute(
       "href",

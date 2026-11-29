@@ -96,7 +96,7 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
               aria-label={`Read the ${project.title} case study`}
               className={linkClassName}
             >
-              {project.caseStudyLinkLabel ?? "Case study"} <span aria-hidden="true" className="ml-1">→</span>
+              Case study <span aria-hidden="true" className="ml-1">→</span>
             </Link>
           )}
           <LiveDemoAction project={project} />
