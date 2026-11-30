@@ -49,7 +49,7 @@ The site follows the November 2026 redesign, an editorial bento layout. Its "Hub
 
 Home (hero) → About (about card + "Let's connect" card) → Education → Work experience (cards) → Selected work → Tools → Contact (mail-app form + direct contact card). The floating pill menu (`components/section-nav.tsx`) highlights the section in view.
 
-**Selected work** is one grid: the four case studies (`/projects/[slug]`) and then every live app from the Project Hub (`/apps/[slug]`). Each card shows a picture, category and date chips, and a chevron that expands a summary. App pages use the write-ups in `data/hub-writeups.ts`, taken from each app's README; a hub app without a write-up still gets a page from its GitHub description.
+**Selected work** shows the six strongest projects (`components/projects/selected-work.tsx`): three case studies (`/projects/[slug]`), EtenMall (labelled "In development"; its card opens the public demo in a new tab) and two live apps from the Project Hub (`/apps/[slug]`), with "See all projects" linking to the hub. Each card shows a picture, category and date chips, and a chevron that expands a summary. App pages use the write-ups in `data/hub-writeups.ts`, taken from each app's README; a hub app without a write-up still gets a page from its GitHub description.
 
 ### Project Hub connection
 

@@ -3,12 +3,14 @@ import { ProjectVisual } from "@/components/projects/project-visual";
 import { WorkCard, type WorkItem } from "@/components/projects/work-card";
 import { SectionHeading } from "@/components/section-heading";
 import { getHubProjects, HUB_URL } from "@/lib/hub-projects";
+import { etenMall } from "@/data/etenmall";
 import { getFeaturedProjects } from "@/lib/project-utils";
 
-// The homepage shows only the strongest work: three case studies and three
-// live apps. The full catalogue lives on the Project Hub.
+// The homepage shows only the strongest work: three case studies, EtenMall
+// (in development, with a public demo) and two live apps. The full catalogue
+// lives on the Project Hub.
 const SHOWCASE_CASE_STUDIES = ["shopaccess-ai", "triage360", "horizon-desk"];
-const SHOWCASE_APPS = ["research-compass", "trafficflow", "security-watch"];
+const SHOWCASE_APPS = ["trafficflow", "security-watch"];
 const SHOWCASE_SIZE = 6;
 
 export async function SelectedWork() {
@@ -24,7 +26,30 @@ export async function SelectedWork() {
   const hubApps = [
     ...chosen,
     ...allApps.filter((app) => !SHOWCASE_APPS.includes(app.slug)),
-  ].slice(0, Math.max(0, SHOWCASE_SIZE - caseStudies.length));
+  ].slice(0, Math.max(0, SHOWCASE_SIZE - caseStudies.length - 1));
+
+  // EtenMall has no page on this site: its card opens the public demo when it
+  // is enabled, and otherwise the project archive, where its card says
+  // "Coming soon".
+  const etenMallDemo = etenMall.demo?.enabled ? etenMall.demo.url : null;
+  const etenMallItem: WorkItem = {
+    key: etenMall.slug,
+    title: etenMall.title,
+    href: etenMallDemo ?? "/projects",
+    external: Boolean(etenMallDemo),
+    category: etenMall.categories[0] ?? "Project",
+    date: String(etenMall.year),
+    summary: etenMall.summary,
+    kind: "Live app",
+    label: etenMallDemo ? `Live demo · ${etenMall.status}` : etenMall.status,
+    image: etenMall.cardImage
+      ? {
+          src: etenMall.cardImage.src,
+          alt: etenMall.cardImage.alt,
+          objectPosition: etenMall.cardImage.objectPosition,
+        }
+      : null,
+  };
 
   const items: { item: WorkItem; slug?: string }[] = [
     ...caseStudies.map((project) => ({
@@ -46,6 +71,7 @@ export async function SelectedWork() {
           : null,
       },
     })),
+    { item: etenMallItem },
     ...hubApps.map((app) => ({
       item: {
         key: app.slug,

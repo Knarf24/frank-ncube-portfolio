@@ -13,12 +13,43 @@ export type WorkItem = {
   date: string;
   summary: string;
   kind: "Case study" | "Live app";
+  // Badge text when it should say more than the kind (e.g. "In development").
+  label?: string;
+  // Opens an outside site (such as a live demo) in a new tab instead of a page
+  // on this site.
+  external?: boolean;
   image?: { src: string; alt: string; objectPosition?: string } | null;
 };
 
 // One card in the "Selected work" grid: picture, title, category and date
 // chips, and a chevron that expands a short summary in place. The picture and
 // title open the project's own page.
+function CardLink({
+  item,
+  children,
+  ...props
+}: {
+  item: WorkItem;
+  children: ReactNode;
+  className?: string;
+  tabIndex?: number;
+  "aria-hidden"?: "true";
+  "aria-label"?: string;
+}) {
+  if (item.external) {
+    return (
+      <a href={item.href} target="_blank" rel="noreferrer" {...props}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} {...props}>
+      {children}
+    </Link>
+  );
+}
+
 export function WorkCard({ item, visual }: { item: WorkItem; visual?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const summaryId = useId();
@@ -28,8 +59,8 @@ export function WorkCard({ item, visual }: { item: WorkItem; visual?: ReactNode 
       data-work-kind={item.kind}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--card-shadow)] transition-[transform,border-color] duration-300 motion-safe:hover:-translate-y-1 hover:border-[var(--accent-line)]"
     >
-      <Link
-        href={item.href}
+      <CardLink
+        item={item}
         tabIndex={-1}
         aria-hidden="true"
         className="relative block aspect-[16/10] overflow-hidden bg-[var(--surface-elevated)]"
@@ -54,23 +85,25 @@ export function WorkCard({ item, visual }: { item: WorkItem; visual?: ReactNode 
           {item.kind === "Live app" ? (
             <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
           ) : null}
-          {item.kind}
+          {item.label ?? item.kind}
         </span>
-      </Link>
+      </CardLink>
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg font-semibold leading-snug text-[var(--text)]">
-          <Link
-            href={item.href}
+          <CardLink
+            item={item}
             aria-label={
-              item.kind === "Case study"
-                ? `Read the ${item.title} case study`
-                : `${item.title}: read more and try it`
+              item.external
+                ? `Try the ${item.title} live demo (opens in a new tab)`
+                : item.kind === "Case study"
+                  ? `Read the ${item.title} case study`
+                  : `${item.title}: read more and try it`
             }
             className="hover:text-[var(--accent)]"
           >
             {item.title}
-          </Link>
+          </CardLink>
         </h3>
 
         <div className="mt-3 flex items-start justify-between gap-3">
@@ -102,15 +135,19 @@ export function WorkCard({ item, visual }: { item: WorkItem; visual?: ReactNode 
 
         <div id={summaryId} hidden={!open} className="mt-4">
           <p className="text-sm leading-6 text-[var(--muted)]">{item.summary}</p>
-          <Link
-            href={item.href}
+          <CardLink
+            item={item}
             tabIndex={-1}
             aria-hidden="true"
             className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline"
           >
-            {item.kind === "Live app" ? "Read more and try it" : "Read the case study"}
-            <span aria-hidden="true" className="ml-1">→</span>
-          </Link>
+            {item.external
+              ? "Try the live demo"
+              : item.kind === "Live app"
+                ? "Read more and try it"
+                : "Read the case study"}
+            <span aria-hidden="true" className="ml-1">{item.external ? "↗" : "→"}</span>
+          </CardLink>
         </div>
       </div>
     </article>
