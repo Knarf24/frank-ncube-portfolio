@@ -24,9 +24,9 @@ export const etenMall: Project = {
   demo: { url: etenMallDemoUrl, enabled: etenMallDemoEnabled },
   cardImage: {
     src: "/images/projects/etenmall/etenmall-storefront.webp",
-    alt: "An EtenMall storefront for a fictional home-goods store, showing category filters, search and a grid of products with prices in USD.",
+    alt: "An EtenMall storefront for a fictional home-goods store: a hero with product photographs, category filters, search and a row of photographed products with prices in USD.",
     width: 1280,
-    height: 1300,
+    height: 1440,
     objectPosition: "50% 0%",
     caption: "Sample store with fictional data",
   },
