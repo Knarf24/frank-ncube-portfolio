@@ -53,21 +53,21 @@ async function renderWork() {
 }
 
 describe("SelectedWork", () => {
-  it("shows six projects: three case studies, the chosen apps, then the rest of the hub", async () => {
+  it("shows six projects: three case studies, EtenMall, the chosen apps, then the rest of the hub", async () => {
     const section = await renderWork();
 
     const headings = within(section).getAllByRole("heading", { level: 3 });
-    // Research Compass, TrafficFlow and Security Watch are chosen, in that
-    // order, ahead of newer and featured hub apps.
+    // EtenMall comes after the case studies; TrafficFlow and Security Watch
+    // are chosen, in that order, ahead of newer and featured hub apps.
     expect(headings.map((heading) => heading.textContent)).toEqual([
       "ShopAccess AI",
       "Triage360",
       "Horizon Desk",
-      "Research Compass",
+      "EtenMall",
       "TrafficFlow",
       "Security Watch",
     ]);
-    for (const name of ["Streetwise", "EtenMall", "New Idea", "Brain Games Arcade"]) {
+    for (const name of ["Streetwise", "Research Compass", "New Idea", "Brain Games Arcade"]) {
       expect(within(section).queryByRole("heading", { name })).not.toBeInTheDocument();
     }
   });
@@ -93,14 +93,30 @@ describe("SelectedWork", () => {
       "/projects/triage360",
     );
     expect(
-      within(section).getByRole("link", { name: "Research Compass: read more and try it" }),
-    ).toHaveAttribute("href", "/apps/research-compass");
+      within(section).getByRole("link", { name: "TrafficFlow: read more and try it" }),
+    ).toHaveAttribute("href", "/apps/trafficflow");
 
     const security = within(section)
       .getByRole("link", { name: "Security Watch: read more and try it" })
       .closest("article") as HTMLElement;
     expect(within(security).getByText("Python · Computer vision")).toBeInTheDocument();
     expect(within(security).getByText("Nov 2026")).toBeInTheDocument();
+  });
+
+  it("opens EtenMall's public demo in a new tab and labels it in development", async () => {
+    const section = await renderWork();
+
+    const demo = within(section).getByRole("link", {
+      name: "Try the EtenMall live demo (opens in a new tab)",
+    });
+    expect(demo).toHaveAttribute("href", "https://app.etenmall.com/demo");
+    expect(demo).toHaveAttribute("target", "_blank");
+    const card = demo.closest("article") as HTMLElement;
+    expect(within(card).getByText("Live demo · In development")).toBeInTheDocument();
+    expect(within(card).getByText("E-commerce")).toBeInTheDocument();
+    expect(within(card).getByText(/online payments are not live yet/i)).toBeInTheDocument();
+    // The private source repository is never linked.
+    expect(card.querySelector('a[href*="github.com"]')).toBeNull();
   });
 
   it("expands a card's summary in place", async () => {
