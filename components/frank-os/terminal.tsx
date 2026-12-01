@@ -244,75 +244,72 @@ export function FrankOsTerminal({
   }
 
   return (
-    <main className="frank-os-shell" id="top">
-      <section className="frank-os-window" aria-label="Frank OS interactive portfolio terminal">
-        <div className="frank-os-titlebar">
-          <div className="frank-os-window-dots" aria-hidden="true"><i /><i /><i /></div>
-          <span>FRANK.OS <em>— Portfolio Terminal</em></span>
-          <a href="/classic">Classic view ↗</a>
-        </div>
-        <div className="frank-os-layout">
-          <div className="frank-os-main">
-            <div className="frank-os-welcome">
-              <p><span className="frank-os-prompt">›</span> <span className="frank-os-green">frank@frank-os</span>:~$ whoami</p>
-              <p className="frank-os-indent"><strong>Frank Ncube — Computer Information Sciences student</strong></p>
-              <p className="frank-os-indent">Building practical software solutions with AI, cloud and modern web technologies.</p>
-              <p className="frank-os-muted frank-os-indent">Type <button type="button" onClick={() => runCommand("help")}>help</button> to explore the portfolio.</p>
-            </div>
+    <main className="frank-os-shell frank-os-editorial" id="top">
+      <header className="frank-os-topbar">
+        <a className="frank-os-brand" href="/" aria-label="FRANK.OS home">FRANK<span>.OS</span></a>
+        <span className="frank-os-online"><i /> ONLINE</span>
+      </header>
 
+      <nav className="frank-os-nav" aria-label="Portfolio sections">
+        {[
+          ["about", "ABOUT"],
+          ["experience", "EXPERIENCE"],
+          ["projects", "PROJECTS"],
+          ["skills", "SKILLS"],
+          ["resume", "RESUME"],
+        ].map(([command, label]) => (
+          <button type="button" key={command} onClick={() => runCommand(command)}>{label}</button>
+        ))}
+        <a href="/classic">CLASSIC VIEW</a>
+      </nav>
+
+      <section className="frank-os-hero" aria-labelledby="frank-os-hero-title">
+        <p className="frank-os-system-status"><i /> SYSTEM ONLINE</p>
+        <h1 id="frank-os-hero-title" className="frank-os-wordmark">FRANK<span>.NCUBE</span><b>.OS</b></h1>
+        <p className="frank-os-hero-name">FRANK NCUBE</p>
+        <div className="frank-os-hero-rule" />
+        <p className="frank-os-role">COMPUTER INFORMATION SCIENCES</p>
+        <p className="frank-os-focus">AI <i>·</i> WEB <i>·</i> CLOUD <i>·</i> SYSTEMS</p>
+      </section>
+
+      <section className="frank-os-console" aria-label="Interactive portfolio terminal">
+        <div className="frank-os-input-line">
+          <form onSubmit={onSubmit}>
+            <label htmlFor="frank-os-command"><span className="frank-os-green">frank@portfolio</span> ~ %</label>
+            <input
+              ref={inputRef}
+              id="frank-os-command"
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              onKeyDown={onKeyDown}
+              autoComplete="off"
+              spellCheck={false}
+              aria-label="Enter a portfolio command"
+            />
+            <button type="submit" aria-label="Run command">↵</button>
+          </form>
+          <p className="frank-os-console-hint">Type <button type="button" onClick={() => runCommand("help")}>help</button> to explore <span>·</span> ↑↓ history <span>·</span> Tab autocomplete</p>
+        </div>
+
+        {entries.length > 0 && (
+          <div className="frank-os-output-area">
             {entries.map((entry, index) => (
               <div className="frank-os-entry" key={index}>
-                <p className="frank-os-command-line"><span className="frank-os-prompt">›</span> <span className="frank-os-green">frank@frank-os</span>:~$ {entry.command}</p>
+                <p className="frank-os-command-line"><span className="frank-os-green">frank@portfolio</span> ~ % {entry.command}</p>
                 <div className="frank-os-entry-output">{entry.output}</div>
               </div>
             ))}
-
-            <form className="frank-os-input-line" onSubmit={onSubmit}>
-              <label htmlFor="frank-os-command"><span className="frank-os-prompt">›</span> <span className="frank-os-green">frank@frank-os</span>:~$</label>
-              <input
-                ref={inputRef}
-                id="frank-os-command"
-                value={input}
-                onChange={(event) => setInput(event.target.value)}
-                onKeyDown={onKeyDown}
-                autoComplete="off"
-                spellCheck={false}
-                aria-label="Enter a portfolio command"
-              />
-              <button type="submit" aria-label="Run command">↵</button>
-            </form>
             <div ref={bottomRef} />
           </div>
-
-          <aside className="frank-os-sidebar">
-            <div className="frank-os-sidebar-top"><span><i /> FRANK.OS</span><span>v1.0.0</span></div>
-            <div className="frank-os-profile">
-              <div className="frank-os-terminal-icon">›_</div>
-              <div><strong>Frank Ncube</strong><span>Computer Information Sciences</span><span>AI · Web · Cloud · Systems</span></div>
-            </div>
-            <div className="frank-os-side-section">
-              <h2>ⓘ System info</h2>
-              <p><span>Location</span><b>{location}</b></p>
-              <p><span>Focus</span><b>Software · AI · Cloud</b></p>
-              <p><span>Portfolio</span><b>FRANK.OS</b></p>
-            </div>
-            <div className="frank-os-side-section">
-              <h2>↯ Quick start</h2>
-              {quickCommands.map((command, index) => (
-                <button type="button" className="frank-os-quick" key={command} onClick={() => runCommand(command)}>
-                  <span>{index + 1}</span><code>{command}</code>
-                </button>
-              ))}
-            </div>
-            <div className="frank-os-tip">
-              <strong>✦ Tip</strong>
-              <p>Type a command, select a quick-start option, or use ↑ and ↓ to browse your command history.</p>
-            </div>
-            <a className="frank-os-hub-link" href={hubUrl} target="_blank" rel="noreferrer">Explore all projects on Project Hub ↗</a>
-          </aside>
-        </div>
+        )}
       </section>
-      <p className="frank-os-footnote">An interactive portfolio by Frank Ncube · <a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a> · <a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a></p>
+
+      <footer className="frank-os-editorial-footer">
+        <span>An interactive portfolio by Frank Ncube</span>
+        <a href={githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href={hubUrl} target="_blank" rel="noreferrer">Project Hub ↗</a>
+      </footer>
     </main>
   );
 }
