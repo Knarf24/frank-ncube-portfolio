@@ -40,7 +40,7 @@ test('keyboard focus set before hydration survives hydration and the 2.5 second 
       : 'Tab'
 
   const release = await holdScripts(page)
-  await page.goto('/', { waitUntil: 'commit' })
+  await page.goto('/classic', { waitUntil: 'commit' })
 
   const link = page
     .locator('#work')
@@ -88,7 +88,7 @@ test('server-rendered DOM nodes are kept, not replaced, by hydration', async ({
   page,
 }) => {
   const release = await holdScripts(page)
-  await page.goto('/', { waitUntil: 'commit' })
+  await page.goto('/classic', { waitUntil: 'commit' })
 
   const link = page
     .locator('#work')
