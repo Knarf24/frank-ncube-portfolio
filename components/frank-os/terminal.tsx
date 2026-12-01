@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 
 export type TerminalProject = {
   title: string;
@@ -220,7 +220,7 @@ export function FrankOsTerminal({
     runCommand(input);
   }
 
-  function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "ArrowUp") {
       event.preventDefault();
       const next = historyIndex < 0 ? history.length - 1 : Math.max(0, historyIndex - 1);
