@@ -106,7 +106,7 @@ for (const vp of VIEWPORTS) {
       }) => {
         await installSampler(page)
         const release = await holdScripts(page)
-        await page.goto('/', { waitUntil: 'commit' })
+        await page.goto('/classic', { waitUntil: 'commit' })
         await track(page, 'focused', selector)
 
         const link = page.locator(selector)
@@ -134,7 +134,7 @@ for (const vp of VIEWPORTS) {
     }) => {
       await installSampler(page)
       const release = await holdScripts(page)
-      await page.goto('/', { waitUntil: 'commit' })
+      await page.goto('/classic', { waitUntil: 'commit' })
       await track(page, 'focused', WORK_LINK)
       await track(page, 'contact', CONTACT_LINK)
 
@@ -166,7 +166,7 @@ for (const vp of VIEWPORTS) {
           : 'Tab'
 
       await installSampler(page)
-      await page.goto('/', { waitUntil: 'networkidle' })
+      await page.goto('/classic', { waitUntil: 'networkidle' })
       await hydrated(page, CONTACT_LINK)
       // The whole contact section, so its wrapper's opacity is included.
       await track(page, 'contact', CONTACT)
@@ -233,7 +233,7 @@ for (const vp of VIEWPORTS) {
       page,
     }) => {
       await installSampler(page)
-      await page.goto('/', { waitUntil: 'networkidle' })
+      await page.goto('/classic', { waitUntil: 'networkidle' })
       await hydrated(page, CONTACT_LINK)
       await track(page, 'contact', CONTACT_LINK)
       await startSampling(page)
