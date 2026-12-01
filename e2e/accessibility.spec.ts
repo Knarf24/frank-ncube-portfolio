@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("hero is readable with reduced motion enabled", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/classic");
 
   await expect(
     page.getByRole("heading", { level: 1, name: "Frank Ncube" }),
@@ -19,7 +19,7 @@ test("narrow hero gives the primary call to action its own row", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/");
+  await page.goto("/classic");
   await page.evaluate(() => document.fonts.ready);
 
   const [primary, github, linkedin, resume] = await page.locator("main").evaluate(
@@ -64,7 +64,7 @@ test("narrow profile metadata wraps without slash separators", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/");
+  await page.goto("/classic");
 
   const hero = page.locator("main > section").first();
   const college = hero.getByText("Livingstone College", { exact: true });
@@ -103,7 +103,7 @@ test("mobile hero keeps the complete portrait within the first viewport", async 
 
   for (const { width, height } of viewports) {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("/classic");
 
     const portrait = await page
       .getByRole("img", { name: "Portrait of Frank Ncube" })
@@ -130,7 +130,7 @@ test("primary actions are keyboard reachable", async ({
     "WebKit excludes links from the default Tab order without the OS-level Full Keyboard Access preference enabled",
   );
 
-  await page.goto("/");
+  await page.goto("/classic");
 
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toBeVisible();
@@ -150,7 +150,7 @@ test("mobile menu toggle is keyboard operable and exposes aria-expanded", async 
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.goto("/");
+  await page.goto("/classic");
 
   const toggle = page.locator('button[aria-controls="mobile-navigation"]');
   const toggleBox = await toggle.boundingBox();
@@ -177,7 +177,7 @@ test("mobile menu toggle is keyboard operable and exposes aria-expanded", async 
 test("hero portrait exposes meaningful alt text and is not hidden from assistive tech", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/classic");
 
   const portrait = page.getByRole("img", { name: "Portrait of Frank Ncube" });
   await expect(portrait).toBeVisible();
@@ -211,7 +211,7 @@ test("reduced motion keeps revealed sections immediately visible", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/classic");
 
   const contact = page.locator("#contact");
   await contact.scrollIntoViewIfNeeded();
@@ -226,7 +226,7 @@ test("reduced motion keeps revealed sections immediately visible", async ({
 test("Livingstone College logo stays decorative beside the visible institution name", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/classic");
 
   const logos = page.locator('img[src*="livingstone-college"]');
   await expect(logos).toHaveCount(2);
@@ -247,7 +247,7 @@ test("Livingstone College logo stays decorative beside the visible institution n
 test("technical toolkit marquee keeps technology names accessible and hides the decorative visual", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/classic");
 
   const toolkitSection = page.locator("section", {
     has: page.getByRole("heading", { name: "Tools I build with" }),
@@ -267,7 +267,7 @@ test("technical toolkit marquee keeps technology names accessible and hides the 
 test("technical toolkit keeps non-logo skills visible and recruiter-readable", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/classic");
 
   const toolkitSection = page.locator("section", {
     has: page.getByRole("heading", { name: "Tools I build with" }),
@@ -293,7 +293,7 @@ test("reduced motion swaps the technical toolkit marquee for a static grid", asy
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/classic");
 
   const toolkitSection = page.locator("section", {
     has: page.getByRole("heading", { name: "Tools I build with" }),

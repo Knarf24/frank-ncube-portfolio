@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('project archive is reachable from the homepage', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   const link = page.getByRole('link', { name: /View all case studies/i })
 
@@ -198,7 +198,7 @@ test('an unknown project slug renders the not-found page', async ({
 test('homepage leads with ShopAccess AI and moves Streetwise to the archive', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   const work = page.locator('#work')
   const titles = await work.getByRole('heading', { level: 3 }).allTextContents()

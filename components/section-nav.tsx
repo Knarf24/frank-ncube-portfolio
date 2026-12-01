@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export const sectionLinks = [
-  ["Home", "/#top", "top"],
-  ["About", "/#about", "about"],
-  ["Education", "/#education", "education"],
-  ["Experience", "/#experience", "experience"],
-  ["Projects", "/#work", "work"],
-  ["Contact", "/#contact", "contact"],
+  ["Home", "/classic#top", "top"],
+  ["About", "/classic#about", "about"],
+  ["Education", "/classic#education", "education"],
+  ["Experience", "/classic#experience", "experience"],
+  ["Projects", "/classic#work", "work"],
+  ["Contact", "/classic#contact", "contact"],
 ] as const;
 
 // The floating pill menu. On the homepage it highlights the section in view.
@@ -19,7 +19,7 @@ export function SectionNav() {
   const [active, setActive] = useState<string>("top");
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/classic") return;
     const sections = sectionLinks
       .map(([, , id]) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -50,7 +50,7 @@ export function SectionNav() {
     >
       <ul className="flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-white/75">
         {sectionLinks.map(([label, href, id]) => {
-          const isActive = pathname === "/" && active === id;
+          const isActive = pathname === "/classic" && active === id;
           return (
             <li key={href}>
               <Link

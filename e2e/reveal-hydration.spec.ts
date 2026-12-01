@@ -40,7 +40,7 @@ test('keyboard focus set before hydration survives hydration and the 2.5 second 
       : 'Tab'
 
   const release = await holdScripts(page)
-  await page.goto('/', { waitUntil: 'commit' })
+  await page.goto('/classic', { waitUntil: 'commit' })
 
   const link = page
     .locator('#work')
@@ -88,7 +88,7 @@ test('server-rendered DOM nodes are kept, not replaced, by hydration', async ({
   page,
 }) => {
   const release = await holdScripts(page)
-  await page.goto('/', { waitUntil: 'commit' })
+  await page.goto('/classic', { waitUntil: 'commit' })
 
   const link = page
     .locator('#work')
@@ -123,7 +123,7 @@ test('hydration logs no React hydration warnings or errors', async ({ page }) =>
     }
   })
 
-  for (const path of ['/', '/projects', '/projects/triage360', '/resume']) {
+  for (const path of ['/classic', '/projects', '/projects/triage360', '/resume']) {
     await page.goto(path, { waitUntil: 'networkidle' })
     // Past the 2.5 second failsafe, so the fallback path runs too.
     await page.waitForTimeout(3000)
@@ -151,7 +151,7 @@ test('arming and firing the reveal causes no layout shift', async ({
     }).observe({ type: 'layout-shift', buffered: true })
   })
 
-  await page.goto('/')
+  await page.goto('/classic')
   await page.waitForTimeout(3500)
 
   const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls)

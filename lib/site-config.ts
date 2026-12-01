@@ -10,5 +10,5 @@ export const siteConfig = {
   devpost: "https://devpost.com/Knarf24",
   projectHub: "https://knarf24.github.io/project-hub/",
   sourceRepo: "https://github.com/Knarf24/frank-ncube-portfolio",
-  location: "Salisbury, North Carolina",
+  location: "United States",
 } as const;

@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test'
 test('keyboard focus stays on the same link after the 2.5 second reveal fallback', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   // Wait until React has hydrated and armed the scroll reveal, so the 2.5
   // second failsafe is running. The far-below contact section is hidden at
@@ -48,7 +48,7 @@ test('keyboard focus stays on the same link after the 2.5 second reveal fallback
 test('sections far below the fold become visible without any scrolling', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   // Nothing scrolls the page, so only the failsafe can reveal this section.
   const contact = page.locator('#contact')
