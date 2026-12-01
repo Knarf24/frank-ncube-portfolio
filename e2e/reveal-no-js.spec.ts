@@ -7,7 +7,7 @@ test.use({ javaScriptEnabled: false })
 test('every revealed section is visible with JavaScript disabled', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   for (const name of [
     'Projects built around real problems.',
