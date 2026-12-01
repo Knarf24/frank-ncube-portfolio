@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { achievements } from "@/data/achievements";
+import { education } from "@/data/education";
+import { experience } from "@/data/experience";
+import { skillGroups } from "@/data/skills";
 
 export type TerminalProject = {
   title: string;
@@ -142,12 +146,13 @@ export function FrankOsTerminal({
         output = (
           <div className="frank-os-output">
             <p className="frank-os-green">EXPERIENCE</p>
-            <p><strong>Software & product development</strong> · Independent projects and client work · 2026–Present</p>
-            <p>Designing and building software products, AI systems, websites and production-facing digital experiences.</p>
-            <p><strong>Founder & operator, Frank WiFi</strong> · Gweru, Zimbabwe · May 2024–Present</p>
-            <p>Founded and operate a voucher-based community internet service.</p>
-            <p><strong>Math & science tutor</strong> · Livingstone College · Feb 2026–Present</p>
-            <p>Supporting students through structured explanations and one-on-one learning.</p>
+            {experience.map((item) => (
+              <div className="frank-os-data-item" key={item.title}>
+                <p><strong>{item.title}</strong> · {item.organization} · {item.period}</p>
+                {item.location ? <p className="frank-os-muted">{item.location}</p> : null}
+                <p>{item.summary}</p>
+              </div>
+            ))}
           </div>
         );
         break;
@@ -155,9 +160,10 @@ export function FrankOsTerminal({
         output = (
           <div className="frank-os-output">
             <p className="frank-os-green">EDUCATION</p>
-            <p><strong>Livingstone College</strong></p>
-            <p>B.S. Computer Information Sciences · Expected December 2029</p>
-            <p>Coursework: Programming Fundamentals, Computer Information Systems, Networks & Telecommunications, Introduction to Computing.</p>
+            <p><strong>{education.institution}</strong></p>
+            <p>{education.degree} · Expected {education.graduation}</p>
+            <p>GPA: {education.gpa}</p>
+            <p>Coursework: {education.coursework.join(" · ")}</p>
           </div>
         );
         break;
@@ -165,19 +171,19 @@ export function FrankOsTerminal({
         output = (
           <div className="frank-os-output">
             <p className="frank-os-green">TECHNICAL SKILLS</p>
-            <p>Python · JavaScript · TypeScript · HTML · React · Next.js · PostgreSQL · Supabase · AWS fundamentals · Git · Web development</p>
-            <p className="frank-os-muted">Tools and technologies reflect the projects and portfolio records.</p>
+            {skillGroups.map((group) => (
+              <p key={group.label}><strong>{group.label}:</strong> {group.skills.join(" · ")}</p>
+            ))}
           </div>
         );
         break;
       case "certifications":
         output = (
           <div className="frank-os-output">
-            <p className="frank-os-green">CERTIFICATIONS & PROGRAMS</p>
-            <p>AWS Academy — Generative AI Foundations (2026)</p>
-            <p>Datafrik — Advanced AI & MLOps Bootcamp (in progress)</p>
-            <p>HBCUniverse — Campus Ambassador (2026)</p>
-            <p>Livingstone College — International Presidential Scholar (2026)</p>
+            <p className="frank-os-green">CERTIFICATIONS & ACHIEVEMENTS</p>
+            {achievements.map((item) => (
+              <p key={item.title}><strong>{item.title}</strong> · {item.issuer} · {item.status ?? item.year}</p>
+            ))}
           </div>
         );
         break;
