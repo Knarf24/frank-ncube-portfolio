@@ -80,13 +80,13 @@ test('header navigation from a non-home route returns to homepage sections', asy
   await page.goto('/projects')
 
   await page.getByRole('link', { name: 'Projects', exact: true }).click()
-  await expect(page).toHaveURL(/\/#work$/)
+  await expect(page).toHaveURL(/\/classic#work$/)
   await expect(page.locator('#work')).toBeAttached()
 
   await page.goto('/resume')
 
   await page.getByRole('link', { name: 'Contact', exact: true }).click()
-  await expect(page).toHaveURL(/\/#contact$/)
+  await expect(page).toHaveURL(/\/classic#contact$/)
   await expect(page.locator('#contact')).toBeAttached()
 })
 
