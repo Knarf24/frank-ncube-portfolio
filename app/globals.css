@@ -121,3 +121,62 @@ body {
 @media(max-width:560px){.frank-os-shell{padding:8px 6px 20px}.frank-os-titlebar{padding:0 10px;font-size:11px}.frank-os-titlebar>a{font-size:10px}.frank-os-layout{padding:12px 10px}.frank-os-command-row{grid-template-columns:100px minmax(0,1fr);gap:8px;font-size:11px}.frank-os-main p{font-size:12px}.frank-os-project{padding:9px 8px}.frank-os-project-kind{display:none}.frank-os-sidebar{display:block}.frank-os-input-line{font-size:11px}.frank-os-input-line label{font-size:10px}}
 
 body:has(.frank-os-shell) > header{display:none}
+
+
+/* Editorial FRANK.OS landing — inspired by the supplied reference layout. */
+.frank-os-editorial{min-height:100vh;padding:0 clamp(18px,5.2vw,76px) 26px;background:#0b0d0e;color:#dce4df}
+.frank-os-topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29312e;letter-spacing:.12em}
+.frank-os-brand{color:#e1e9e4;text-decoration:none;font-size:clamp(18px,2vw,25px);font-weight:600}
+.frank-os-brand span{color:#a4d6b4}
+.frank-os-online,.frank-os-system-status{display:flex;align-items:center;gap:12px;color:#87928b;font-size:12px;letter-spacing:.16em}
+.frank-os-online i,.frank-os-system-status i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8de2a2;box-shadow:0 0 16px rgba(141,226,162,.5)}
+.frank-os-nav{min-height:62px;display:flex;align-items:center;gap:clamp(18px,3.5vw,48px);border-bottom:1px solid #29312e;overflow-x:auto;white-space:nowrap}
+.frank-os-nav button,.frank-os-nav a{padding:20px 0;color:#89938d;text-decoration:none;font:inherit;font-size:12px;letter-spacing:.12em;background:none;border:0;cursor:pointer;transition:color .18s}
+.frank-os-nav button:hover,.frank-os-nav a:hover{color:#a4d6b4}
+.frank-os-hero{min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 0 60px}
+.frank-os-system-status{margin:0 0 54px;color:#a4d6b4;font-size:12px}
+.frank-os-wordmark{margin:0;max-width:100%;color:#e1e8e3;font-family:var(--font-geist-mono),monospace;font-size:clamp(35px,8.2vw,112px);font-weight:800;line-height:1.05;letter-spacing:-.095em;white-space:nowrap;text-shadow:2px 2px 0 #65736a,-1px -1px 0 #dfe7e1}
+.frank-os-wordmark span{color:#dce4df}
+.frank-os-wordmark b{color:#a4d6b4;font-weight:800}
+.frank-os-hero-name{margin:22px 0 0;color:#d8e1da;font-size:clamp(12px,1.5vw,17px);letter-spacing:.38em}
+.frank-os-hero-rule{width:min(52vw,520px);height:1px;margin:32px 0;background:#38423c}
+.frank-os-role,.frank-os-focus{margin:0;color:#8e9991;font-size:clamp(12px,1.5vw,17px);letter-spacing:.13em}
+.frank-os-focus{margin-top:12px;color:#b3bdb6}
+.frank-os-focus i{color:#a4d6b4;font-style:normal;padding:0 7px}
+.frank-os-console{max-width:980px;margin:0 auto;padding:0 0 30px}
+.frank-os-console .frank-os-input-line{display:block;margin:0;font-size:clamp(14px,1.7vw,19px)}
+.frank-os-console .frank-os-input-line form{display:flex;align-items:center;gap:10px;min-height:54px}
+.frank-os-console .frank-os-input-line label{color:#b7c2ba;white-space:nowrap;font-size:inherit;font-weight:400}
+.frank-os-console .frank-os-input-line input{font-size:inherit}
+.frank-os-console .frank-os-input-line button{font-size:inherit}
+.frank-os-console-hint{margin:14px 0 0;color:#66716a;font-size:12px;letter-spacing:.015em}
+.frank-os-console-hint button{color:#a4d6b4;text-decoration:none}
+.frank-os-console-hint span{padding:0 12px;color:#3d4841}
+.frank-os-output-area{margin-top:28px;padding-top:24px;border-top:1px solid #29312e}
+.frank-os-editorial .frank-os-entry{margin:20px 0}
+.frank-os-editorial .frank-os-entry-output{padding-left:0;color:#bdc8c0}
+.frank-os-editorial .frank-os-command-line{color:#a4d6b4;font-size:13px}
+.frank-os-editorial .frank-os-command-table,.frank-os-editorial .frank-os-project-list{border-color:#303a34;background:#0e1210}
+.frank-os-editorial .frank-os-project{border-color:#27312b}
+.frank-os-editorial .frank-os-action{border-color:#536e5b;color:#a4d6b4}
+.frank-os-editorial-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:22px 0 8px;border-top:1px solid #222b25;color:#68736c;font-size:12px}
+.frank-os-editorial-footer a{color:#a4d6b4;text-decoration:none}
+.frank-os-editorial-footer a:hover{text-decoration:underline}
+@media(max-width:640px){
+ .frank-os-editorial{padding:0 20px 24px}
+ .frank-os-topbar{height:62px}
+ .frank-os-nav{min-height:54px;gap:23px;margin:0 -20px;padding:0 20px}
+ .frank-os-nav button,.frank-os-nav a{font-size:10px;padding:18px 0}
+ .frank-os-hero{min-height:390px;padding:60px 0 52px}
+ .frank-os-system-status{margin-bottom:48px;font-size:10px}
+ .frank-os-wordmark{font-size:clamp(31px,8.2vw,54px);letter-spacing:-.105em}
+ .frank-os-hero-name{font-size:11px;letter-spacing:.28em;margin-top:20px}
+ .frank-os-hero-rule{width:64%;margin:28px 0}
+ .frank-os-role,.frank-os-focus{font-size:11px;letter-spacing:.08em}
+ .frank-os-focus i{padding:0 3px}
+ .frank-os-console .frank-os-input-line{font-size:14px}
+ .frank-os-console-hint{font-size:10px;line-height:1.7}
+ .frank-os-console-hint span{padding:0 5px}
+ .frank-os-editorial-footer{font-size:10px;gap:10px 16px}
+}
+@media(max-width:370px){.frank-os-wordmark{font-size:29px}.frank-os-nav{gap:17px}.frank-os-nav button,.frank-os-nav a{font-size:9px}}
