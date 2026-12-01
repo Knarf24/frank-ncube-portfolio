@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { achievements } from "@/data/achievements";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
@@ -53,6 +54,7 @@ export function FrankOsTerminal({
   email,
   resumeUrl,
 }: Props) {
+  const router = useRouter();
   const [input, setInput] = useState("");
   const [entries, setEntries] = useState<Entry[]>([]);
   const [history, setHistory] = useState<string[]>([]);
@@ -208,7 +210,7 @@ export function FrankOsTerminal({
         );
         break;
       case "classic":
-        window.location.assign("/classic");
+        router.push("/classic");
         return;
       default:
         output = (
