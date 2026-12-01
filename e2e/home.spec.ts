@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('homepage presents the approved content hierarchy', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   await expect(
     page.getByRole('heading', {
@@ -32,7 +32,7 @@ test('homepage presents the approved content hierarchy', async ({ page }) => {
 })
 
 test('hero portrait renders with meaningful alt text', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   const portrait = page.getByRole('img', { name: 'Portrait of Frank Ncube' })
   await expect(portrait).toBeVisible()
@@ -43,7 +43,7 @@ test('hero portrait renders with meaningful alt text', async ({ page }) => {
 })
 
 test('contact links point to the verified profiles', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   const contactSection = page.locator('#contact')
   await expect(contactSection).toBeAttached()
@@ -172,7 +172,7 @@ test('resume route falls back to explicit open/download actions on narrow mobile
 test('homepage lists projects in the recruiter-facing order', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   // The six strongest: three case studies, then three live apps. The rest
   // are on the Project Hub.
@@ -189,7 +189,7 @@ test('homepage lists projects in the recruiter-facing order', async ({
 })
 
 test('experience entries show their dates', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   const experience = page.locator('#experience')
   await expect(experience.getByText('May 2024 — Present')).toBeVisible()
@@ -197,7 +197,7 @@ test('experience entries show their dates', async ({ page }) => {
 })
 
 test('the footer links to the portfolio source repository', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/classic')
 
   await expect(
     page.locator('footer').getByRole('link', { name: /source code on GitHub/i }),
