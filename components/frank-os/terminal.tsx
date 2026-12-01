@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { achievements } from "@/data/achievements";
 import { education } from "@/data/education";
@@ -43,7 +44,6 @@ const commandHelp = [
   ["clear", "Clear the terminal"],
 ];
 
-const quickCommands = ["help", "projects", "hub", "about"];
 
 export function FrankOsTerminal({
   projects,
@@ -246,7 +246,7 @@ export function FrankOsTerminal({
   return (
     <main className="frank-os-shell frank-os-editorial" id="top">
       <header className="frank-os-topbar">
-        <a className="frank-os-brand" href="/" aria-label="FRANK.OS home">FRANK<span>.OS</span></a>
+        <Link className="frank-os-brand" href="/" aria-label="FRANK.OS home">FRANK<span>.OS</span></Link>
         <span className="frank-os-online"><i /> ONLINE</span>
       </header>
 
