@@ -11,7 +11,7 @@ describe("SiteHeader", () => {
 
     expect(screen.getByRole("link", { name: "Frank Ncube" })).toHaveAttribute(
       "href",
-      "/#top",
+      "/classic#top",
     );
 
     const navigation = screen.getByRole("navigation", {
@@ -20,25 +20,25 @@ describe("SiteHeader", () => {
 
     expect(within(navigation).getByRole("link", { name: "Home" })).toHaveAttribute(
       "href",
-      "/#top",
+      "/classic#top",
     );
     expect(within(navigation).getByRole("link", { name: "Projects" })).toHaveAttribute(
       "href",
-      "/#work",
+      "/classic#work",
     );
     expect(
       within(navigation).getByRole("link", { name: "Education" }),
-    ).toHaveAttribute("href", "/#education");
+    ).toHaveAttribute("href", "/classic#education");
     expect(within(navigation).getByRole("link", { name: "About" })).toHaveAttribute(
       "href",
-      "/#about",
+      "/classic#about",
     );
     expect(
       within(navigation).getByRole("link", { name: "Experience" }),
-    ).toHaveAttribute("href", "/#experience");
+    ).toHaveAttribute("href", "/classic#experience");
     expect(
       within(navigation).getByRole("link", { name: "Contact" }),
-    ).toHaveAttribute("href", "/#contact");
+    ).toHaveAttribute("href", "/classic#contact");
     expect(
       screen.getByRole("link", { name: "Project Hub (opens in a new tab)" }),
     ).toHaveAttribute("href", "https://knarf24.github.io/project-hub/");
