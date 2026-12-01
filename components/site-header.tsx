@@ -10,7 +10,7 @@ export function SiteHeader() {
     <header className="pointer-events-none sticky top-0 z-50">
       <div className="mx-auto flex max-w-[var(--max-width)] items-center justify-between gap-4 px-5 py-3 md:px-8">
         <Link
-          href="/#top"
+          href="/classic#top"
           className="pointer-events-auto inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[color:rgba(30,27,75,0.88)] py-1.5 pl-1.5 pr-4 font-bold tracking-tight text-white shadow-lg shadow-black/10 backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:#67e8f9]"
         >
           <span
