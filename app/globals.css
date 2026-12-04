@@ -135,9 +135,17 @@ body:has(.frank-os-shell) > header{display:none}
 .frank-os-nav button:hover,.frank-os-nav a:hover{color:#a4d6b4}
 .frank-os-hero{min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 0 60px}
 .frank-os-system-status{margin:0 0 54px;color:#a4d6b4;font-size:12px}
-.frank-os-wordmark{margin:0;max-width:100%;color:#e1e8e3;font-family:var(--font-geist-mono),monospace;font-size:clamp(35px,8.2vw,112px);font-weight:800;line-height:1.05;letter-spacing:-.095em;white-space:nowrap;text-shadow:2px 2px 0 #65736a,-1px -1px 0 #dfe7e1}
-.frank-os-wordmark span{color:#dce4df}
-.frank-os-wordmark b{color:#a4d6b4;font-weight:800}
+.frank-os-wordmark{margin:0;width:100%;display:flex;justify-content:center}
+.frank-os-banner{display:block;width:min(100%,1040px);height:auto;overflow:visible}
+.frank-os-banner-stacked{display:none}
+.frank-os-banner-depth rect{fill:none;stroke:#4f6056;stroke-width:.07}
+.frank-os-banner-face rect{fill:#e3ebe5;stroke:#9fb3a5;stroke-width:.05;animation:frank-os-pixel-on .5s steps(2,end) both;animation-delay:calc(var(--col) * 14ms + var(--row) * 22ms)}
+.frank-os-banner-face rect.is-accent{fill:#8de2a2;stroke:#8de2a2;filter:drop-shadow(0 0 .35px rgba(141,226,162,.9))}
+.frank-os-banner-cursor{fill:#8de2a2;animation:frank-os-cursor 1.05s steps(1,end) infinite}
+@keyframes frank-os-pixel-on{0%{opacity:0}50%{opacity:.35;fill:#8de2a2}100%{opacity:1}}
+@keyframes frank-os-cursor{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.frank-os-banner-face rect,.frank-os-banner-cursor{animation:none}}
+@media(max-width:640px){.frank-os-banner-wide{display:none}.frank-os-banner-stacked{display:block;width:min(100%,360px)}}
 .frank-os-hero-name{margin:22px 0 0;color:#d8e1da;font-size:clamp(12px,1.5vw,17px);letter-spacing:.38em}
 .frank-os-hero-rule{width:min(52vw,520px);height:1px;margin:32px 0;background:#38423c}
 .frank-os-role,.frank-os-focus{margin:0;color:#8e9991;font-size:clamp(12px,1.5vw,17px);letter-spacing:.13em}
@@ -169,7 +177,6 @@ body:has(.frank-os-shell) > header{display:none}
  .frank-os-nav button,.frank-os-nav a{font-size:10px;padding:18px 0}
  .frank-os-hero{min-height:390px;padding:60px 0 52px}
  .frank-os-system-status{margin-bottom:48px;font-size:10px}
- .frank-os-wordmark{font-size:clamp(31px,8.2vw,54px);letter-spacing:-.105em}
  .frank-os-hero-name{font-size:11px;letter-spacing:.28em;margin-top:20px}
  .frank-os-hero-rule{width:64%;margin:28px 0}
  .frank-os-role,.frank-os-focus{font-size:11px;letter-spacing:.08em}
@@ -179,4 +186,4 @@ body:has(.frank-os-shell) > header{display:none}
  .frank-os-console-hint span{padding:0 5px}
  .frank-os-editorial-footer{font-size:10px;gap:10px 16px}
 }
-@media(max-width:370px){.frank-os-wordmark{font-size:29px}.frank-os-nav{gap:17px}.frank-os-nav button,.frank-os-nav a{font-size:9px}}
+@media(max-width:370px){.frank-os-nav{gap:17px}.frank-os-nav button,.frank-os-nav a{font-size:9px}}
