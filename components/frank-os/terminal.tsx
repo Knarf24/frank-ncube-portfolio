@@ -7,6 +7,7 @@ import { achievements } from "@/data/achievements";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { skillGroups } from "@/data/skills";
+import { BlockBanner } from "./block-banner";
 
 export type TerminalProject = {
   title: string;
@@ -229,6 +230,15 @@ export function FrankOsTerminal({
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Tab" && input.trim()) {
+      const typed = input.trim().toLowerCase();
+      const names = ["help", ...commandHelp.map(([name]) => name)];
+      const match = names.filter((name) => name.startsWith(typed));
+      if (match.length === 1) {
+        event.preventDefault();
+        setInput(match[0]);
+      }
+    }
     if (event.key === "ArrowUp") {
       event.preventDefault();
       const next = historyIndex < 0 ? history.length - 1 : Math.max(0, historyIndex - 1);
@@ -265,8 +275,8 @@ export function FrankOsTerminal({
 
       <section className="frank-os-hero" aria-labelledby="frank-os-hero-title">
         <p className="frank-os-system-status"><i /> SYSTEM ONLINE</p>
-        <h1 id="frank-os-hero-title" className="frank-os-wordmark">FRANK<span>.NCUBE</span><b>.OS</b></h1>
-        <p className="frank-os-hero-name">FRANK NCUBE</p>
+        <BlockBanner id="frank-os-hero-title" />
+        <p className="frank-os-hero-name">FRANK DUMOLUHLE NCUBE</p>
         <div className="frank-os-hero-rule" />
         <p className="frank-os-role">COMPUTER INFORMATION SCIENCES</p>
         <p className="frank-os-focus">AI <i>·</i> WEB <i>·</i> CLOUD <i>·</i> SYSTEMS</p>
