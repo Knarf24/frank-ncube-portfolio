@@ -6,6 +6,8 @@ export const education: EducationRecord = {
   graduation: "December 2029",
   gpa: "4.0 / 4.0",
   coursework: [
+    "Data Structures & Algorithms",
+    "Object-Oriented Programming",
     "Programming Fundamentals",
     "Computer Information Systems",
     "Networks & Telecommunications",
