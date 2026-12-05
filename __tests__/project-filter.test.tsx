@@ -64,7 +64,7 @@ describe('ProjectFilter', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('gives EtenMall Try live demo as its action, opening the public demo entry in a new tab, with no case-study link', () => {
+  it('gives EtenMall Try live demo, opening the public demo entry in a new tab, next to its case-study link', () => {
     render(<ProjectFilter projects={projects} />)
 
     const demo = screen.getByRole('link', { name: /Try the EtenMall live demo/i })
@@ -72,7 +72,7 @@ describe('ProjectFilter', () => {
     expect(demo).toHaveAttribute('target', '_blank')
     expect(demo).toHaveTextContent('Try live demo')
     expect(screen.queryByText('Coming soon')).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /Read the EtenMall case study/i })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Read the EtenMall case study/i })).toHaveAttribute('href', '/projects/etenmall')
     expect(document.querySelector('a[href="https://app.etenmall.com/login"]')).toBeNull()
   })
 

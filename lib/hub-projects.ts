@@ -177,3 +177,18 @@ export async function getHubProjects(): Promise<HubProject[]> {
 export async function getHubProject(slug: string): Promise<HubProject | undefined> {
   return (await getHubProjects()).find((project) => project.slug === slug);
 }
+
+// Previous and next app for the footer of an app page, in hub order, among
+// the apps that have a write-up on this site.
+export function getAdjacentHubProjects(
+  apps: HubProject[],
+  slug: string,
+): { previous: HubProject; next: HubProject } | null {
+  const withPages = apps.filter((app) => app.writeup);
+  const index = withPages.findIndex((app) => app.slug === slug);
+  if (index === -1 || withPages.length < 2) return null;
+  return {
+    previous: withPages[(index - 1 + withPages.length) % withPages.length],
+    next: withPages[(index + 1) % withPages.length],
+  };
+}

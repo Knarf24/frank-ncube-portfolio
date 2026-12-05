@@ -34,9 +34,8 @@ describe("project ordering helpers", () => {
       previous: { slug: "streetwise" },
       next: { slug: "triage360" },
     });
-    // EtenMall has no case-study page, so prev/next skip it.
     expect(getAdjacentProjects("streetwise")).toMatchObject({
-      previous: { slug: "horizon-desk" },
+      previous: { slug: "etenmall" },
       next: { slug: "shopaccess-ai" },
     });
   });
@@ -78,12 +77,13 @@ describe("case-study data accuracy guards", () => {
     expect(horizon?.devpostUrl).toBe("https://devpost.com/software/nexa-j9g8ys");
   });
 
-  it("presents EtenMall like a live app: no case study, with Try live demo opening the public /demo entry", () => {
+  it("gives EtenMall a case study, with Try live demo opening the public /demo entry", () => {
     const etenmall = getProjectBySlug("etenmall");
 
     expect(etenmall?.status).toBe("In development");
-    expect(etenmall?.caseStudyPage).toBe(false);
-    expect(etenmall?.caseStudy).toEqual([]);
+    expect(etenmall?.caseStudyPage).toBeUndefined();
+    expect(etenmall?.caseStudy.map((section) => section.heading)).toEqual(["Problem", "The system"]);
+    expect(etenmall?.limits).toContain("In development: online payments are not live yet.");
     expect(etenmall?.demo).toEqual({ url: "https://app.etenmall.com/demo", enabled: true });
     expect(etenmall?.liveUrl).toBeUndefined();
     expect(etenmall?.githubUrl).toBeUndefined();
@@ -232,10 +232,10 @@ describe("Triage360 product walkthrough", () => {
     ).toBe(true);
   });
 
-  it("only Triage360 and ShopAccess AI have a walkthrough, and no project uses the single header preview", () => {
+  it("only Triage360, ShopAccess AI and EtenMall have a walkthrough, and no project uses the single header preview", () => {
     for (const project of projects) {
       expect(Boolean(project.walkthrough)).toBe(
-        ["triage360", "shopaccess-ai"].includes(project.slug),
+        ["triage360", "shopaccess-ai", "etenmall"].includes(project.slug),
       );
       expect(project.preview).toBeUndefined();
     }

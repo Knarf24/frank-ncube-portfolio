@@ -92,7 +92,7 @@ test('previous/next navigation goes to deterministic neighbours', async ({
   ).toHaveAttribute('href', '/projects/shopaccess-ai')
   await expect(
     page.locator('main footer').getByRole('link', { name: /Previous project/ }),
-  ).toHaveAttribute('href', '/projects/horizon-desk')
+  ).toHaveAttribute('href', '/projects/etenmall')
 
   await page.locator('main footer').getByRole('link', { name: /Next project/ }).click()
   await expect(page).toHaveURL(/\/projects\/shopaccess-ai$/)
@@ -168,12 +168,19 @@ test('Horizon Desk lists all three teammates and no GitHub or live-demo link', a
   ).toBeVisible()
 })
 
-test('EtenMall has no case-study page', async ({ page }) => {
+test('EtenMall has a case-study page that keeps Try live demo and never links its private repository', async ({ page }) => {
   const response = await page.goto('/projects/etenmall')
-  expect(response?.status()).toBe(404)
+  expect(response?.status()).toBe(200)
+  await expect(page.getByRole('heading', { level: 1, name: 'EtenMall' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Problem' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Product walkthrough' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Architecture' })).toBeVisible()
+  const demo = page.getByRole('link', { name: /Try the EtenMall live demo/ })
+  await expect(demo).toHaveAttribute('href', 'https://app.etenmall.com/demo')
+  await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0)
 })
 
-test('the EtenMall card: Try live demo is its only action and opens the public /demo entry in a new tab', async ({ page }) => {
+test('the EtenMall card: Try live demo opens the public /demo entry in a new tab, next to the case study', async ({ page }) => {
   await page.goto('/projects')
   const card = page.locator('article').filter({ has: page.getByRole('heading', { name: 'EtenMall' }) })
   await expect(card).toContainText('In development')
@@ -185,7 +192,8 @@ test('the EtenMall card: Try live demo is its only action and opens the public /
   await expect(demo).toHaveText(/Try live demo/)
   await expect(demo).toHaveAttribute('href', 'https://app.etenmall.com/demo')
   await expect(demo).toHaveAttribute('target', '_blank')
-  await expect(card.locator('a')).toHaveCount(1)
+  await expect(card.getByRole('link', { name: /Read the EtenMall case study/ })).toHaveAttribute('href', '/projects/etenmall')
+  await expect(card.locator('a')).toHaveCount(2)
   await expect(card).not.toContainText('Coming soon')
 })
 
