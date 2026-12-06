@@ -67,6 +67,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Staff plan per shift",
         "Cost and time-on-site report",
       ],
+      diagram: {
+        light: "/images/apps/trafficflow/architecture-light.svg",
+        dark: "/images/apps/trafficflow/architecture-dark.svg",
+        width: 944,
+        height: 884,
+        alt: "TrafficFlow architecture: the site manager opens the web page served by GitHub Pages. The page sends messages to a web worker, which runs the trafficflow Python package (simulation, forecast, planner) with Pyodide and, on demand, the OpenCV car counter with the NanoDet-Plus detector. The worker loads the practice data and trained models at start; training scripts run on a desktop write those models. The page fetches live weather from Open-Meteo.",
+        interactive: "/architecture/trafficflow.html",
+      },
     },
     decisions: [
       {
@@ -134,6 +142,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Clip recording",
         "Telegram photo and clip",
       ],
+      diagram: {
+        light: "/images/apps/security-watch/architecture-light.svg",
+        dark: "/images/apps/security-watch/architecture-dark.svg",
+        width: 1046,
+        height: 600,
+        alt: "Security Watch architecture: frames from a camera, a video file or the built-in sample go to the web page served by GitHub Pages. The page sends each frame to a web worker, which runs watch.py (motion detection, NanoDet-Plus or HOG detection, alarm rules) with OpenCV in Pyodide; the detector model is loaded once. The page saves settings and the bot token in localStorage and sends a snapshot and clip to the owner's Telegram bot. desktop.py runs the same watch.py on a computer.",
+        interactive: "/architecture/security-watch.html",
+      },
     },
     decisions: [
       {
@@ -193,6 +209,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Stats on the device",
         "Offline with a service worker",
       ],
+      diagram: {
+        light: "/images/apps/brain-games-arcade/architecture-light.svg",
+        dark: "/images/apps/brain-games-arcade/architecture-dark.svg",
+        width: 967,
+        height: 838,
+        alt: "Architecture diagram of Brain Games Arcade: the player's moves go to the page, which sends each one as a JSON command to call() in arcade.py; Python runs the four games, the coach, the daily puzzles and stats, and the page keeps stats in the browser and copies results to share.",
+        interactive: "/architecture/brain-games-arcade.html",
+      },
     },
     decisions: [
       {
@@ -249,6 +273,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "VADER plus business words",
         "Mood score, trends and warnings",
       ],
+      diagram: {
+        light: "/images/apps/brand-monitor/architecture-light.svg",
+        dark: "/images/apps/brand-monitor/architecture-dark.svg",
+        width: 646,
+        height: 848,
+        alt: "Brand Monitor architecture: a small business types a brand name on the web page served by GitHub Pages. The page asks monitor.py with VADER (in Pyodide) for search links, fetches GDELT, Reddit, Hacker News and Mastodon live from the browser, and sends the replies back to Python for mood scoring. Twice a day a GitHub Actions job runs collect.py for the watchlist with the same monitor.py, also reads Google News, and writes the mood history that is published with the site.",
+        interactive: "/architecture/brand-monitor.html",
+      },
     },
     decisions: [
       {
@@ -302,6 +334,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Find the details (patterns and keywords)",
         "vCard or CSV",
       ],
+      diagram: {
+        light: "/images/apps/business-card-scanner/architecture-light.svg",
+        dark: "/images/apps/business-card-scanner/architecture-dark.svg",
+        width: 823,
+        height: 922,
+        alt: "Architecture diagram of the Business Card Scanner: a card photo goes to the page, card.py in Pyodide cleans it, Tesseract.js reads the text, card.py finds the contact details, and the page saves them in the browser or downloads a vCard or CSV.",
+        interactive: "/architecture/business-card-scanner.html",
+      },
     },
     decisions: [
       {
@@ -353,6 +393,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Calibration to the driver",
         "Siren, voice and flashing screen",
       ],
+      diagram: {
+        light: "/images/apps/driver-drowsiness-alert/architecture-light.svg",
+        dark: "/images/apps/driver-drowsiness-alert/architecture-dark.svg",
+        width: 975,
+        height: 510,
+        alt: "Architecture diagram of Driver Drowsiness Alert: webcam frames go to the bundled MediaPipe Face Landmarker, app.js checks eye closure, head pose, yawns and PERCLOS, and raises a siren, spoken warning and red screen, all inside the browser.",
+        interactive: "/architecture/driver-drowsiness-alert.html",
+      },
     },
     decisions: [
       {
@@ -402,6 +450,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Match to enrolled students",
         "Dated register and CSV",
       ],
+      diagram: {
+        light: "/images/apps/face-attendance/architecture-light.svg",
+        dark: "/images/apps/face-attendance/architecture-dark.svg",
+        width: 895,
+        height: 666,
+        alt: "Face Attendance architecture: the teacher takes a webcam or class photo on the web page served by GitHub Pages. The page calls register.py, which keeps the class list and dated register and uses attendance.py to detect faces with YuNet, fingerprint them with SFace, match them to students and group new faces. The two ONNX models are loaded once. The register is saved only in the browser's localStorage, and an on-device cache keeps Python saved.",
+        interactive: "/architecture/face-attendance.html",
+      },
     },
     decisions: [
       {
@@ -453,6 +509,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Hold to press",
         "Menu action",
       ],
+      diagram: {
+        light: "/images/apps/gesture-kiosk/architecture-light.svg",
+        dark: "/images/apps/gesture-kiosk/architecture-dark.svg",
+        width: 1105,
+        height: 762,
+        alt: "Architecture diagram of the Touchless Gesture Kiosk: webcam frames (or demo hands) go to the bundled MediaPipe hand model; the page sends the hand points to kiosk.py, which counts fingers, handles hold-to-press and brightness, and walks the menu from kiosk.json; desktop.py runs the same Python on a computer.",
+        interactive: "/architecture/gesture-kiosk.html",
+      },
     },
     decisions: [
       {
@@ -497,6 +561,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Room inside?",
         "Spoken result and log",
       ],
+      diagram: {
+        light: "/images/apps/safe-entry-checkpoint/architecture-light.svg",
+        dark: "/images/apps/safe-entry-checkpoint/architecture-dark.svg",
+        width: 816,
+        height: 728,
+        alt: "Architecture diagram of Safe Entry Checkpoint: the door camera photo goes to the web page, which asks door.py to check it; checkpoint.py finds faces with YuNet, checks masks with MobileNetV2 and a trained head, decides, and speaks the result with the browser voice, all inside the browser.",
+        interactive: "/architecture/safe-entry-checkpoint.html",
+      },
     },
     decisions: [
       {
@@ -552,6 +624,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Yield rules at the crosswalk",
         "Evidence log and CSV",
       ],
+      diagram: {
+        light: "/images/apps/smart-crosswalk-monitor/architecture-light.svg",
+        dark: "/images/apps/smart-crosswalk-monitor/architecture-dark.svg",
+        width: 805,
+        height: 896,
+        alt: "Architecture diagram of Smart Crosswalk Monitor: video frames go to the bundled MediaPipe object detector and to background subtraction; app.js tracks people and vehicles, applies the yield rules inside the drawn crosswalk, logs evidence with an optional Tesseract.js plate reading, and exports a CSV report, all in the browser.",
+        interactive: "/architecture/smart-crosswalk-monitor.html",
+      },
     },
     decisions: [
       {
@@ -657,6 +737,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Wikipedia, Open-Meteo or calculator",
         "Translate back and speak",
       ],
+      diagram: {
+        light: "/images/apps/voice-helper/architecture-light.svg",
+        dark: "/images/apps/voice-helper/architecture-dark.svg",
+        width: 1065,
+        height: 724,
+        alt: "Architecture diagram of the Multilingual Voice Helper: the browser turns speech into text, the page sends it to helper.py in Pyodide, which translates with MyMemory, looks things up on Wikipedia or Open-Meteo, and the page reads the answer aloud with the browser's voices.",
+        interactive: "/architecture/voice-helper.html",
+      },
     },
     decisions: [
       {
@@ -704,6 +792,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Short brief",
         "Web page or scheduled notification",
       ],
+      diagram: {
+        light: "/images/apps/weather-brief/architecture-light.svg",
+        dark: "/images/apps/weather-brief/architecture-dark.svg",
+        width: 793,
+        height: 712,
+        alt: "Weather Brief architecture: the visitor types a city on the web page served by GitHub Pages. The page runs brief.py in Pyodide, which fetches geocoding, forecast and air-quality data from Open-Meteo through one get_json function. Separately, an hourly GitHub Actions job runs send_brief.py, which uses the same brief.py and sends a 3-line message to ntfy, Telegram or WhatsApp at the chosen hours.",
+        interactive: "/architecture/weather-brief.html",
+      },
     },
     decisions: [
       {
@@ -754,6 +850,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Item-based prediction and reasons",
         "Group shortlist and ranked vote",
       ],
+      diagram: {
+        light: "/images/apps/movie-recommender/architecture-light.svg",
+        dark: "/images/apps/movie-recommender/architecture-dark.svg",
+        width: 599,
+        height: 916,
+        alt: "Movie Recommender architecture: build_model.py reads the MovieLens CSV files once and writes the similarity model, model.json, which GitHub Pages publishes with the site. On the visitor's device the web page calls the recommender (recommender.py in Pyodide) for picks, group shortlists, votes and comment checks, saves ratings, movie nights and comments in localStorage, and registers an on-device cache.",
+        interactive: "/architecture/movie-recommender.html",
+      },
     },
     decisions: [
       {
@@ -814,6 +918,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Scorecard on 2 unseen years",
         "JSON for the site",
       ],
+      diagram: {
+        light: "/images/apps/stock-signal/architecture-light.svg",
+        dark: "/images/apps/stock-signal/architecture-dark.svg",
+        width: 815,
+        height: 818,
+        alt: "Stock Signal architecture: a GitHub Action runs update.py every weekday after the close. It downloads prices, company profiles and news from Yahoo Finance or Stooq, falling back to saved copies, then the LSTM pipeline retrains a PyTorch ensemble and writes the site's JSON files; plain-English company cards use Google Gemini when a key is set. GitHub Pages serves those files to the web page, which keeps the practice portfolio in localStorage.",
+        interactive: "/architecture/stock-signal.html",
+      },
     },
     decisions: [
       {
@@ -866,6 +978,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Life-event simulator",
         "AI lessons and answers",
       ],
+      diagram: {
+        light: "/images/apps/lifemap-ai/architecture-light.svg",
+        dark: "/images/apps/lifemap-ai/architecture-dark.svg",
+        width: 942,
+        height: 796,
+        alt: "Architecture diagram of LifeMap AI: the visitor uses the web app hosted on Vercel, which posts to one Python API handler with size and rate limits; it routes chat and intake to the AI layer (Google Gemini, with Ollama as a fallback), lessons to learning.py, and calculations to the team reference calculator.",
+        interactive: "/architecture/lifemap-ai.html",
+      },
     },
     decisions: [
       {
