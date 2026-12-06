@@ -27,11 +27,21 @@ export function getGlanceItems(project: Project): GlanceItem[] {
 }
 
 export function ProjectGlance({ project }: ProjectGlanceProps) {
-  const items = getGlanceItems(project);
+  return <GlanceStrip title={project.title} items={getGlanceItems(project)} />;
+}
 
+// The Year / Status / Stack panel under a case-study title. Shared by the
+// case-study pages and the live-app pages.
+export function GlanceStrip({
+  title,
+  items,
+}: {
+  title: string;
+  items: GlanceItem[];
+}) {
   return (
     <dl
-      aria-label={`${project.title} at a glance`}
+      aria-label={`${title} at a glance`}
       className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 sm:px-5 md:flex md:flex-wrap md:gap-x-5 md:gap-y-4 md:py-4"
     >
       {items.map((item) => {

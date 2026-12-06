@@ -1,0 +1,881 @@
+import type { AppCaseStudy } from "@/lib/app-case-study-types";
+import type { ProjectPreview } from "@/lib/portfolio-types";
+
+// Full case-study write-ups for the live apps on the Project Hub, shown on
+// /apps/[slug] next to the short write-ups in hub-writeups.ts. Every
+// statement comes from the app's public repository (README and code) at
+// github.com/Knarf24/<slug>. Screenshots were taken from each app's own code
+// running locally, with the sample data, demo modes or test fixtures that
+// ship in its repository.
+
+function shot(
+  slug: string,
+  name: string,
+  alt: string,
+  caption: string,
+  size: { width: number; height: number } = { width: 2400, height: 1500 },
+): ProjectPreview {
+  return { src: `/images/apps/${slug}/${name}.webp`, alt, caption, ...size };
+}
+
+const PYODIDE_LOCAL =
+  "The app running locally from its public repository, with the sample data that ships with it.";
+
+export const appCaseStudies: Record<string, AppCaseStudy> = {
+  trafficflow: {
+    stack: ["Python", "Pyodide", "NumPy", "OpenCV", "scikit-learn", "JavaScript", "GitHub Pages"],
+    system: [
+      "TrafficFlow is for vehicle queues on business property: drive-throughs, parking-lot exits and pickup lanes. It has four tools in one page: a car-by-car queue simulator, a machine-learning arrival forecast, a staff planner and a car counter for video. It continues my earlier JavaScript prototype, FlowLab, which estimated average queue size with a fluid model.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: PYODIDE_LOCAL,
+      items: [
+        shot(
+          "trafficflow",
+          "simulate",
+          "TrafficFlow comparison results table: current and proposed drive-through setups over 30 runs, with average time on site, slowest 5% of cars, cars lost and cars queued on the street.",
+          "Simulate: a current and a proposed setup run on exactly the same random customers, 30 times each. Each measure shows the average, the range that 90% of runs fell in, and how many runs the proposal was better in.",
+        ),
+        shot(
+          "trafficflow",
+          "forecast",
+          "TrafficFlow forecast chart comparing predicted and actual cars per 15 minutes on a held-out test day, with a shaded low-to-high range.",
+          "Forecast (ML): the chosen model against what actually happened on a test day it never saw, with its 10 to 90% range. The data is synthetic.",
+        ),
+        shot(
+          "trafficflow",
+          "staff-planner",
+          "TrafficFlow staff planner showing recommended order takers and kitchen crew for each shift, with staff-hours, wages, average time on site and total cost against a fixed rota.",
+          "Staff planner: order takers and kitchen crew chosen for each shift by simulating every allowed option against the forecast.",
+        ),
+        shot(
+          "trafficflow",
+          "car-counter",
+          "TrafficFlow car counter part-way through the sample intersection video, with a running count of cars.",
+          "Car counter: a pretrained NanoDet-Plus detector finds vehicles in the sample clip and counts each one once as it crosses a line.",
+        ),
+      ],
+    },
+    architecture: {
+      caption:
+        "Everything in the page runs as Python in the browser through Pyodide, in a background worker. The forecast models are trained offline with scikit-learn and exported to JSON; the browser only scores them.",
+      steps: [
+        "Arrivals: forecast, video count or typed rate",
+        "Car-by-car simulation with finite waiting spaces",
+        "Comparison over repeated runs",
+        "Staff plan per shift",
+        "Cost and time-on-site report",
+      ],
+    },
+    decisions: [
+      {
+        title: "Simulate each car, not an average queue",
+        body: "Every car gets its own arrival, order, preparation and merge time, and stages have a fixed number of waiting spaces. A car with no room ahead blocks its spot, so a full pickup lane stops the order point and a busy road stops the window. That is what FlowLab's average-queue model could not show.",
+      },
+      {
+        title: "Score models against simple guesses on held-out weeks",
+        body: "Linear regression, random forest and gradient boosting are compared with \"same time last week\" and \"average of the last 4 weeks\" on test weeks 13 and 14, which were never used for training or choosing. The model was chosen on separate validation weeks, and both results are reported as they came out.",
+      },
+      {
+        title: "Report the result that did not work",
+        body: "Planning staff from the ML forecast was compared with planning from last week's counts on 14 held-out days. The forecast was more accurate but not yet cheaper, so the app and its README say so instead of hiding it.",
+      },
+    ],
+    evidence: {
+      heading: "Results",
+      body: [
+        "From the repository's held-out tests. The forecasting data is synthetic, so these numbers show that the method works, not how accurate it would be at a real site.",
+      ],
+      items: [
+        "Day-ahead forecast: random forest error of 2.76 cars per 15 minutes against 2.98 for the best simple guess (7.6% less).",
+        "Next 15 minutes: 2.80 against 3.75 for \"same as the last 15 minutes\" (24% less).",
+        "Planning from any forecast cut the modelled cost by about 22% compared with a flat rota.",
+      ],
+    },
+    limits: [
+      "Service times and site sizes are assumptions you can change, not measurements. Nothing has been calibrated against a real site.",
+      "The car counter's detector was used as is. Overhead views, night, rain and hidden cars cause missed or double counts.",
+      "The planner works greedily, shift by shift, and ignores breaks and minimum shift lengths.",
+    ],
+  },
+
+  "security-watch": {
+    stack: ["Python", "Pyodide", "OpenCV", "NumPy", "Web Worker", "MediaRecorder", "Telegram Bot API"],
+    system: [
+      "Security Watch turns a camera into a watch for a small shop. Motion is found with background subtraction, a detector looks for people and for knives or bats, and alarm rules decide when to record a clip and send it to the owner's phone. A sample video is built in, so it works without a camera.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally on the sample video that ships with it (Intel IoT DevKit sample, CC BY 4.0).",
+      items: [
+        shot(
+          "security-watch",
+          "watching",
+          "Security Watch watching the sample video: a person is boxed in the camera view, the armed dial shows the alarm is on, and an incident report has been logged.",
+          "A person walks in while the shop is closed: the detector boxes them, the alarm fires and an incident with a recorded clip is logged.",
+        ),
+        shot(
+          "security-watch",
+          "settings",
+          "Security Watch incident report, Telegram phone alert setup and fine-tuning settings for the detector, confidence and motion threshold.",
+          "Phone alerts go to the owner's own Telegram bot. The detector, confidence and motion threshold can be tuned.",
+        ),
+      ],
+    },
+    architecture: {
+      caption:
+        "Python runs in a background thread (a Web Worker with Pyodide) so the video stays smooth. Only the Telegram alert the owner sets up leaves the device.",
+      steps: [
+        "Camera or sample video",
+        "MOG2 background subtraction",
+        "NanoDet-Plus or HOG detection",
+        "Alarm rules (always, after hours, off)",
+        "Clip recording",
+        "Telegram photo and clip",
+      ],
+    },
+    decisions: [
+      {
+        title: "Detect only when something moves",
+        body: "NanoDet-Plus takes about 0.6 seconds a frame in the browser, so MOG2 background subtraction runs first on a small copy of each frame. The detector only runs when something moves, every few seconds, or while people are in view.",
+      },
+      {
+        title: "Python in a background thread",
+        body: "Running the Python in a Web Worker keeps the video and the page responsive while frames are analysed.",
+      },
+      {
+        title: "Honest about what the model can see",
+        body: "The GeeksforGeeks gun detector used a home-made Haar cascade with many false alarms. This app uses NanoDet, trained on the 80 COCO everyday objects, which include knives and baseball bats but not guns, and the page says so.",
+      },
+    ],
+    limits: [
+      "The detector does not detect guns. A model trained on gun images would be needed, and watch.py has a table where its classes can be added.",
+      "The HOG option is faster but finds only upright people.",
+    ],
+  },
+
+  "brain-games-arcade": {
+    stack: ["Python", "Pyodide", "JavaScript", "Service worker", "GitHub Pages"],
+    system: [
+      "Four classic brain games in one installable page: 2048, Mastermind, Hangman and Cows and Bulls. All game rules, scoring, daily puzzles, the coach and stats are Python (arcade.py, standard library only) running in the browser.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally from its public repository.",
+      items: [
+        shot(
+          "brain-games-arcade",
+          "2048",
+          "Brain Games Arcade playing 2048 with a score, best tile, move count and an undo button.",
+          "2048 with score, best tile and one-step undo.",
+        ),
+        shot(
+          "brain-games-arcade",
+          "mastermind",
+          "Brain Games Arcade Mastermind board with two guesses and their exact and near clue pegs.",
+          "Mastermind: each guess gets exact and near clues. The coach counts the codes that still fit.",
+        ),
+        shot(
+          "brain-games-arcade",
+          "hangman",
+          "Brain Games Arcade Hangman with a food-topic word partly revealed and an on-screen keyboard.",
+          "Hangman with 75 words in 5 topics and a clue that costs a life.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "The page draws the boards and handles taps and keys; every rule lives in one Python module.",
+      steps: [
+        "Tap, swipe or key",
+        "Python game rules (arcade.py)",
+        "Coach and daily puzzle",
+        "Stats on the device",
+        "Offline with a service worker",
+      ],
+    },
+    decisions: [
+      {
+        title: "A coach that teaches instead of solving",
+        body: "In Mastermind and Cows and Bulls the coach counts the codes still possible and can suggest the guess that narrows things down most (Knuth's minimax idea). Hints cost points, so players still do the thinking.",
+      },
+      {
+        title: "Same daily puzzle for everyone",
+        body: "Daily puzzles are seeded by date, so a class or family gets the same four puzzles and can compare. Shared results use an emoji grid without spoilers.",
+      },
+      {
+        title: "No accounts, no network",
+        body: "Stats and streaks stay in the browser's local storage and the app keeps working offline after the first visit.",
+      },
+    ],
+    evidence: {
+      heading: "Testing",
+      body: [
+        "tests/test_arcade.py checks the game rules, including the coach solving 15 random codes of each code game.",
+      ],
+    },
+  },
+
+  "brand-monitor": {
+    stack: ["Python", "Pyodide", "VADER", "GitHub Actions", "JavaScript"],
+    system: [
+      "Type a brand, product or name and the app gathers recent mentions from news sites (GDELT), Reddit, Hacker News and Mastodon, scores each one by mood and sums it up. A scheduled GitHub Actions job also checks a watchlist twice a day (adding Google News) and keeps the history, so the mood can be followed over weeks.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally with the tracked-brand data that its scheduled job saved in the repository.",
+      items: [
+        shot(
+          "brand-monitor",
+          "summary",
+          "Brand Monitor summary for a tracked brand: mood score out of 100, share of positive, neutral and negative mentions, and summary tiles.",
+          "A tracked brand's mood score, mix of positive, neutral and negative mentions, and summary tiles.",
+        ),
+        shot(
+          "brand-monitor",
+          "details",
+          "Brand Monitor detail view with mood by source, mood by day and what people praise and complain about.",
+          "Mood per source and per day, and the words people use when they praise or complain.",
+        ),
+      ],
+    },
+    architecture: {
+      caption:
+        "The same Python module (monitor.py) runs in the browser for live searches and in the scheduled job for the watchlist.",
+      steps: [
+        "Brand name",
+        "News, Reddit, Hacker News, Mastodon",
+        "One mention format",
+        "VADER plus business words",
+        "Mood score, trends and warnings",
+      ],
+    },
+    decisions: [
+      {
+        title: "One Python module in two places",
+        body: "monitor.py builds the search links, reads each source's reply into one mention format and scores it. The web page runs it with Pyodide and the scheduled job runs it with normal Python, so both give the same scores.",
+      },
+      {
+        title: "A sentiment model made for social media, plus business words",
+        body: "VADER is bundled and extended with business words it doesn't know, such as recall, lawsuit, outage, layoffs, soars and award.",
+      },
+      {
+        title: "Keep going when a source fails",
+        body: "Free services limit requests and Reddit blocks GitHub's servers. If one source fails, the rest still count, and the page explains what is missing.",
+      },
+    ],
+    limits: [
+      "X (Twitter) is not included because its API is paid. Bluesky's public search now needs a login, so it is left out.",
+      "Mood scoring is English only, news is scored on the headline, and sarcasm fools it.",
+    ],
+  },
+
+  "business-card-scanner": {
+    stack: ["Python", "Pyodide", "NumPy", "Tesseract.js", "vCard", "JavaScript"],
+    system: [
+      "Snap or upload a business card and the app cleans up the photo, reads the text and fills in a contact form to check. Contacts can be added to the phone as a vCard or kept in a searchable list and exported as vCard or CSV. Nothing is uploaded.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally on the sample cards in its repository (made-up people and companies).",
+      items: [
+        shot(
+          "business-card-scanner",
+          "scan",
+          "Business Card Scanner after reading a sample card photographed on a table: the details form is filled in with name, title, company, phones, email, website and address.",
+          "A sample card photographed on a table, read and turned into a contact form to check.",
+        ),
+        shot(
+          "business-card-scanner",
+          "list",
+          "Business Card Scanner saved contacts list with search and export buttons for vCard and CSV.",
+          "Saved contacts can be searched and exported as one vCard file or a CSV spreadsheet.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "Photo clean-up and field extraction are Python (card.py); Tesseract.js reads the text in between.",
+      steps: [
+        "Photo or upload",
+        "Clean up (NumPy)",
+        "Read text (Tesseract.js)",
+        "Find the details (patterns and keywords)",
+        "vCard or CSV",
+      ],
+    },
+    decisions: [
+      {
+        title: "Clean the photo before reading it",
+        body: "The app keeps the colour channel with the most contrast, flips light-on-dark cards, divides by the paper brightness to remove shadows and cuts the card out of the table. Dark, coloured and tabletop photos then read like plain scans.",
+      },
+      {
+        title: "Patterns, keywords and size to find each field",
+        body: "Emails, websites and phones are found by pattern, with common OCR slips fixed. Phones are sorted into mobile, office and fax from their labels. The name is the \"First Last\" line that matches the email and is printed biggest.",
+      },
+      {
+        title: "Exports that open in real apps",
+        body: "The vCard opens straight in Contacts on iPhone and Android, keeps surnames like \"van der Merwe\" together, and the CSV is safe to open in Excel. Scanning the same person twice updates them instead of adding a copy.",
+      },
+    ],
+    limits: ["English-language cards read best, and the details should always be checked before saving."],
+  },
+
+  "driver-drowsiness-alert": {
+    stack: ["JavaScript", "MediaPipe Face Landmarker", "Web Audio", "Web Speech API"],
+    system: [
+      "A webcam co-pilot that watches for long blinks, a dropping head, yawning and looking away from the road, then wakes the driver with a siren, a spoken warning and a flashing screen. It runs entirely in the browser; no video leaves the device.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The first screen running locally, and the alarm screenshot from the project's repository.",
+      items: [
+        shot(
+          "driver-drowsiness-alert",
+          "dashboard",
+          "Driver Drowsiness Alert dashboard before monitoring starts, with alertness and eye-openness gauges, blink and PERCLOS readouts, and vehicle settings.",
+          "The dashboard: gauges for alertness and eye openness, blink rate and PERCLOS, and adjustable thresholds.",
+        ),
+        {
+          src: "/images/apps/driver-drowsiness-alert/alarm.webp",
+          alt: "Driver Drowsiness Alert raising an alarm with a red warning while the driver's eyes are closed.",
+          caption: "The alarm firing after a long eye closure (screenshot from the project's README).",
+          width: 1440,
+          height: 900,
+        },
+      ],
+    },
+    architecture: {
+      caption: "All processing happens in the browser on each webcam frame.",
+      steps: [
+        "Webcam",
+        "478 face landmarks",
+        "Eye, head and mouth measures",
+        "Calibration to the driver",
+        "Siren, voice and flashing screen",
+      ],
+    },
+    decisions: [
+      {
+        title: "Calibrate to each driver",
+        body: "Eye closure uses the eye aspect ratio, calibrated to the driver's own eyes in the first 3 seconds, because open-eye size differs from person to person.",
+      },
+      {
+        title: "Several signs, not just blinks",
+        body: "Head drop and tilt come from the 3D head pose, yawns from mouth opening, and PERCLOS (share of the last minute with eyes closed) feeds an alertness score.",
+      },
+      {
+        title: "Rewritten in JavaScript to run from a link",
+        body: "The GeeksforGeeks originals are desktop Python with OpenCV, dlib and pyttsx3. This version is JavaScript with MediaPipe bundled, so anyone can try it without installing anything.",
+      },
+    ],
+  },
+
+  "face-attendance": {
+    stack: ["Python", "Pyodide", "OpenCV", "NumPy", "YuNet", "SFace"],
+    system: [
+      "Take a photo of the class and the app counts the faces, recognises each enrolled student and marks the register for the date. Faces it doesn't know can be named on the spot, and a class list can be built from a few group photos. Photos and face data stay in the browser.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally. The test photo is the public-domain astronaut image bundled with scikit-image.",
+      items: [
+        shot(
+          "face-attendance",
+          "result",
+          "Face Attendance result after an uploaded photo: the face is found, cropped and shown as a new face with a box to type the student's name.",
+          "An uploaded photo: the face is found, counted and offered as a new student to name.",
+        ),
+        shot(
+          "face-attendance",
+          "register",
+          "Face Attendance register and class list sections with date, CSV export, backup and restore buttons.",
+          "The dated register with attendance rate, CSV export and backup, restore and delete buttons.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "attendance.py does detection, fingerprints, matching and clustering; register.py keeps the class list and register.",
+      steps: [
+        "Class photo",
+        "YuNet face detection and count",
+        "SFace 128-number fingerprint",
+        "Match to enrolled students",
+        "Dated register and CSV",
+      ],
+    },
+    decisions: [
+      {
+        title: "Each student matched at most once per photo",
+        body: "Faces are matched by cosine similarity against up to 8 enrolled fingerprints per student, and a student can only be matched once in a photo. Anything below the threshold is treated as a new face.",
+      },
+      {
+        title: "Build the class list from group photos",
+        body: "DBSCAN-style clustering on cosine distance groups faces from several photos by person, so each name is typed only once.",
+      },
+      {
+        title: "Face data never leaves the device",
+        body: "The class list, small face pictures, fingerprints and register are kept in the browser's local storage, with backup, restore and delete-everything buttons.",
+      },
+    ],
+    limits: ["Ask for consent before enrolling anyone's face."],
+  },
+
+  "gesture-kiosk": {
+    stack: ["Python", "Pyodide", "NumPy", "MediaPipe Hand Landmarker", "JavaScript"],
+    system: [
+      "A self-service kiosk controlled without touching the screen: hold up 1 to 5 fingers to choose, make a fist to go back, pinch with the other hand to change brightness and show two open hands to call staff. Animated demo hands are built in, so it works without a camera.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally with its built-in demo hands.",
+      items: [
+        shot(
+          "gesture-kiosk",
+          "ticket-menu",
+          "Touchless Gesture Kiosk \"Take a ticket\" menu with four options, while the demo right hand holds up 3 fingers and its landmarks are drawn in the camera panel.",
+          "The demo right hand holds up 3 fingers to choose an option in the \"Take a ticket\" menu. The camera panel shows the hand landmarks and the finger count.",
+        ),
+        shot(
+          "gesture-kiosk",
+          "brightness",
+          "Touchless Gesture Kiosk welcome menu while the demo left hand pinches thumb and index finger to set the brightness.",
+          "The other hand pinches thumb and index finger to set the kiosk's brightness.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "MediaPipe finds the hands; all gesture logic is Python (kiosk.py) running in the page.",
+      steps: [
+        "Camera or demo hands",
+        "21 landmarks per hand",
+        "Left or right hand",
+        "Finger count, smoothed",
+        "Hold to press",
+        "Menu action",
+      ],
+    },
+    decisions: [
+      {
+        title: "Hold to press",
+        body: "A gesture must be held for 1 second (adjustable) and released before the next press, so a hand passing by never presses anything.",
+      },
+      {
+        title: "Finger counting that works when the hand is tilted",
+        body: "A finger is up when its tip is clearly farther from the wrist than its middle joint, and counts are smoothed over 5 frames.",
+      },
+      {
+        title: "A menu anyone can edit",
+        body: "The menu is kiosk.json: titles, icons, sub-menus and queue tickets. Editing the file and pushing updates the kiosk.",
+      },
+    ],
+  },
+
+  "safe-entry-checkpoint": {
+    stack: ["Python", "Pyodide", "OpenCV", "MobileNetV2", "Web Speech API"],
+    system: [
+      "A door camera for a clinic, shop or office: it finds every face, checks each one for a mask, keeps count of how many people are inside and says the result out loud. The page is styled like a real entrance, with a door sign, an occupancy plaque and a sign-in sheet.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally. The test photo is the public-domain astronaut image bundled with scikit-image.",
+      items: [
+        shot(
+          "safe-entry-checkpoint",
+          "check",
+          "Safe Entry Checkpoint after checking an uploaded photo: the face is boxed with the mask result, the door sign shows the decision and the occupancy plaque and sign-in sheet update.",
+          "A face without a mask is asked to wait; the door sign, occupancy count and sign-in sheet update.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "checkpoint.py does detection, the mask check and the decision; door.py keeps the count and the log.",
+      steps: [
+        "Webcam or photo",
+        "YuNet face detection",
+        "MobileNetV2 features",
+        "Mask or no mask",
+        "Room inside?",
+        "Spoken result and log",
+      ],
+    },
+    decisions: [
+      {
+        title: "A small trained head on a pretrained network",
+        body: "Each face crop goes through MobileNetV2, and a small logistic-regression head trained on about 4,000 photos decides mask or no mask (99% in 5-fold cross-validation). A mask under the chin counts as no mask.",
+      },
+      {
+        title: "Two rules at the door",
+        body: "A person may enter when they wear a mask (this can be switched off) and there is room inside. People who pass are added to the count, and \"Someone left\" takes one off.",
+      },
+      {
+        title: "Photos stay on the device",
+        body: "The OpenCV models run in the browser with Pyodide, so no image is sent anywhere.",
+      },
+    ],
+    evidence: {
+      heading: "Results",
+      body: ["The mask classifier scored 99% in 5-fold cross-validation on its training photos (from chandrikadeb7/Face-Mask-Detection, MIT)."],
+    },
+  },
+
+  "smart-crosswalk-monitor": {
+    stack: ["JavaScript", "MediaPipe Object Detector", "Tesseract.js", "EfficientDet-Lite"],
+    system: [
+      "Upload traffic footage, draw the crosswalk, and the app reports every vehicle that did not stop for a pedestrian, with a snapshot and a close-up of each one, a yield rate and a CSV report. It runs in the browser and works with uploads, a live camera or the built-in sample clip.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running on its built-in sample clip (Intel, CC BY 4.0).",
+      items: [
+        {
+          src: "/images/apps/smart-crosswalk-monitor/flagged.webp",
+          alt: "Smart Crosswalk Monitor flagging a car that did not yield to a pedestrian on the crosswalk.",
+          caption: "A car flagged for not yielding, with the evidence log (screenshot from the project's README).",
+          width: 2720,
+          height: 1520,
+        },
+        shot(
+          "smart-crosswalk-monitor",
+          "sample",
+          "Smart Crosswalk Monitor after the sample clip: overhead view of the crosswalk, counts of yielded and not-yielded vehicles, and evidence log entries with vehicle close-ups.",
+          "After the sample clip: one vehicle that did not yield and two that did, each with a snapshot and close-up in the evidence log.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "Detection, tracking and the yield rules run on each video frame in the browser.",
+      steps: [
+        "Video, camera or sample",
+        "Detect people and vehicles",
+        "Track each one",
+        "Moving or parked",
+        "Yield rules at the crosswalk",
+        "Evidence log and CSV",
+      ],
+    },
+    decisions: [
+      {
+        title: "Clear yield rules",
+        body: "A moving vehicle that enters the crosswalk while a pedestrian is already on it did not yield; one that waits near the crossing first yielded; one that crosses when it is empty passed clear.",
+      },
+      {
+        title: "Tell moving vehicles from parked ones",
+        body: "A running-average background model separates moving vehicles from parked ones, with a Motion view to check it.",
+      },
+      {
+        title: "Plates the user can correct",
+        body: "Tesseract reads the plate from the vehicle close-up, and the user can always type it in when the video is not sharp enough.",
+      },
+    ],
+    limits: ["Detections can be wrong; the output should not be used on its own to accuse or fine anyone."],
+  },
+
+  "research-compass": {
+    stack: ["Python", "Pyodide", "GitHub Actions", "NSF Award Search API", "Vercel", "Gemini"],
+    system: [
+      "Research Compass helps US undergraduates find paid research. A short profile ranks open programs with the reasons each one fits, a professor finder matches researchers with active NSF grants, an email writer drafts the first message, and a tracker keeps every deadline. The ranking, matching, reminders and calendar file are Python running in the browser.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The site running locally with the program data saved in its repository.",
+      items: [
+        shot(
+          "research-compass",
+          "programs",
+          "Research Compass program list with counts of open programs and funded professors, filters for field, state and type, and program cards with deadlines.",
+          "Programs: open research opportunities with filters, deadlines and eligibility labels.",
+        ),
+        shot(
+          "research-compass",
+          "professors",
+          "Research Compass professor finder listing researchers with active NSF grants.",
+          "Professor finder: researchers at US universities with an active NSF grant, linking to the public award page.",
+        ),
+      ],
+    },
+    architecture: {
+      caption:
+        "A weekly GitHub Action refreshes the data and republishes the site. The only server is a small Vercel function that keeps the Gemini key for the optional email writer.",
+      steps: [
+        "Weekly data refresh (NSF, curated lists)",
+        "Expired listings removed",
+        "Profile in the browser",
+        "Python ranking and matching",
+        "Email writer and tracker",
+      ],
+    },
+    decisions: [
+      {
+        title: "Only say \"open\" after a dated check",
+        body: "International-student eligibility shows \"yes\" only after a dated hand check that quotes the official page. Anything unconfirmed says to check the official page, and submissions never publish as \"yes\" on their own.",
+      },
+      {
+        title: "Keep the last good copy of each source",
+        body: "If a source is down during the weekly refresh, the last good copy is kept, so one bad week never empties the site.",
+      },
+      {
+        title: "Reviewed community submissions",
+        body: "Submitted links are checked automatically (official .edu or .gov page, real future deadline, no personal details) and only publish after the owner approves them.",
+      },
+    ],
+    limits: [
+      "An independent student project, not affiliated with NSF or any program listed. Details should be confirmed on the official page before applying.",
+    ],
+  },
+
+  "voice-helper": {
+    stack: ["Python", "Pyodide", "Web Speech API", "Wikipedia", "Open-Meteo", "MyMemory"],
+    system: [
+      "Ask a question out loud in your own language and hear the answer in that language: facts from Wikipedia, weather with an umbrella tip, sums said in words, time and date, translations and switching language by voice. You can also type.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally, answering typed questions that need no network.",
+      items: [
+        shot(
+          "voice-helper",
+          "sums",
+          "Multilingual Voice Helper conversation answering \"What is 15 percent of 240?\" and \"two hundred and fifty times four\".",
+          "Sums said in words are parsed and worked out with a safe calculator.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "helper.py decides what was asked; network access goes through one function, so the same code runs in the browser and on a PC.",
+      steps: [
+        "Listen (browser speech)",
+        "Translate to English",
+        "Understand the question",
+        "Wikipedia, Open-Meteo or calculator",
+        "Translate back and speak",
+      ],
+    },
+    decisions: [
+      {
+        title: "A safe calculator, no eval",
+        body: "Sums like \"two hundred and fifty times four\" are parsed from words and worked out with a safe expression calculator instead of eval.",
+      },
+      {
+        title: "Text instead of a wrong voice",
+        body: "If the device has no voice for a language, the answer is shown as text rather than being mispronounced by an English voice.",
+      },
+      {
+        title: "Testable without the internet",
+        body: "All network access goes through one function passed in, so the tests run offline with canned replies.",
+      },
+    ],
+    limits: [
+      "Listening works in Chrome, Edge and Safari; Firefox can type and read aloud only.",
+      "The free translator allows about 5,000 characters a day per visitor.",
+    ],
+  },
+
+  "weather-brief": {
+    stack: ["Python", "Pyodide", "Open-Meteo", "GitHub Actions", "ntfy", "Telegram"],
+    system: [
+      "A short weather and air brief for a city: umbrella or not and when, what to wear, how clean the air is and the best time to be outside. The same Python file runs in the web page and in a scheduled GitHub Actions job that sends the brief as a phone notification.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally with the forecast fixtures from its test folder (a rainy day in Durban).",
+      items: [
+        shot(
+          "weather-brief",
+          "brief",
+          "Weather Brief radar-clock view for Durban with the 24-hour rain and air-quality dial, an umbrella-day verdict and the brief lines for clothing, sun, wind, air quality, best time outside and tomorrow.",
+          "The brief for a rainy day: the 24-hour dial shows rain chance and air quality hour by hour, next to the umbrella window, what to wear, the air quality and the best time to be outside.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "brief.py does everything: finding the place, fetching the forecast, the AQI maths and writing the brief.",
+      steps: [
+        "City",
+        "Open-Meteo forecast and air quality",
+        "Rain window and AQI (Python)",
+        "Short brief",
+        "Web page or scheduled notification",
+      ],
+    },
+    decisions: [
+      {
+        title: "Work out the AQI from pollutant levels",
+        body: "The Air Quality Index is computed from PM2.5, PM10, ozone and NO2 forecasts with the US EPA breakpoint formula, and the main pollutant is named.",
+      },
+      {
+        title: "No server",
+        body: "The page runs brief.py in the browser and the daily message is sent by GitHub Actions, so nothing has to stay running.",
+      },
+      {
+        title: "Short by default",
+        body: "The scheduled message is three lines (conditions, umbrella, air), with a setting for the full brief.",
+      },
+    ],
+    limits: ["Forecasts can be wrong; for severe weather, follow the national weather service."],
+  },
+
+  "movie-recommender": {
+    stack: ["Python", "Pyodide", "MovieLens", "JavaScript", "GitHub Pages"],
+    system: [
+      "Rate a few movies and get picks with the reason each was chosen. For movie night, everyone adds favourites, the app builds a shortlist that suits the whole group and a secret ranked vote picks the winner. Recommending, group shortlists, vote counting and comment checks are Python running in the browser.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The app running locally with the model built from MovieLens data in its repository.",
+      items: [
+        shot(
+          "movie-recommender",
+          "picks",
+          "Movie Recommender picks after rating a few movies, each with a predicted star rating, match percent and reason.",
+          "Picks after a few ratings, with predicted stars, a match percent and \"Because you liked…\".",
+        ),
+        shot(
+          "movie-recommender",
+          "movie-night",
+          "Movie Recommender movie-night shortlist for three people, with a bar for how much each person should enjoy each movie.",
+          "Movie night (demo group): a shortlist for the whole group, with a bar for how much each person should enjoy each movie.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "build_model.py turns the MovieLens ratings into a 1.2 MB model file; recommender.py uses it in the browser.",
+      steps: [
+        "MovieLens ratings",
+        "Adjusted cosine similarity, 40 neighbours",
+        "Your ratings",
+        "Item-based prediction and reasons",
+        "Group shortlist and ranked vote",
+      ],
+    },
+    decisions: [
+      {
+        title: "Fair averages and shrunk similarities",
+        body: "Each movie gets a Bayesian average so 3 five-star ratings don't beat 300 four-and-a-half-star ones, and similarities are shrunk towards zero when few people rated both movies.",
+      },
+      {
+        title: "Explain every pick",
+        body: "The recommender remembers which of your movies led to each pick, so every card can say why it was chosen.",
+      },
+      {
+        title: "Fair group choices",
+        body: "Groups can pick by a fair average with a penalty for disagreement, the highest average, or \"no one suffers\". The vote is counted by instant runoff or Borda count, with every round shown.",
+      },
+    ],
+    limits: [
+      "The data stops in 2018 and covers 2,269 well-known movies.",
+      "Ratings, movie nights and comments are saved in this browser only.",
+    ],
+  },
+
+  "stock-signal": {
+    stack: ["Python", "PyTorch", "LSTM", "GitHub Actions", "Gemini", "JavaScript"],
+    system: [
+      "A free place to learn investing: discover 49 well-known companies and index funds, read plain-English company pages and news, and practise with a $10,000 pretend-money portfolio. An LSTM makes an up-or-down call for the next week on 11 stocks and the S&P 500, and every call comes with an honest scorecard against simple guesses. Not financial advice.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The site running locally with the data saved in its repository.",
+      items: [
+        shot(
+          "stock-signal",
+          "company",
+          "Stock Signal company page for Apple with its price and a plain-English explanation of what the business does, how it makes money and who pays for it.",
+          "A company page: what the business does, what it sells, how it makes money and who pays for it, written in plain English from the public company profile, then key numbers.",
+        ),
+        shot(
+          "stock-signal",
+          "predictions",
+          "Stock Signal predictions view with each stock's chance of closing higher next week and its test hit rate.",
+          "Predictions: each stock's chance of closing higher in 5 trading days, next to how often the method was right on test data.",
+        ),
+        shot(
+          "stock-signal",
+          "practice",
+          "Stock Signal practice portfolio with $10,000 of pretend money compared with the S&P 500.",
+          "Practice: a $10,000 pretend-money portfolio at real closing prices, compared with simply buying the S&P 500.",
+        ),
+      ],
+    },
+    architecture: {
+      caption:
+        "A GitHub Action runs every weekday after the close, retrains, saves JSON and redeploys. The page is plain HTML, CSS and JavaScript reading that JSON.",
+      steps: [
+        "Daily prices (Yahoo, Stooq fallback)",
+        "60-day features",
+        "LSTM, 3 averaged copies",
+        "Scorecard on 2 unseen years",
+        "JSON for the site",
+      ],
+    },
+    decisions: [
+      {
+        title: "Predict direction, not price",
+        body: "A price line that hugs reality is easy without skill, because \"tomorrow = today\" hugs it too. The app predicts whether the price is higher in a week, and shows the tutorial's price test to prove the point.",
+      },
+      {
+        title: "No test leakage",
+        body: "Data is split by date into train, validation and test, with a 5-day gap so week-long labels can't leak. Validation picks the stopping point; the last two years are only scored.",
+      },
+      {
+        title: "Always compared with simple guesses",
+        body: "The LSTM is scored next to \"always up\", momentum and the tutorial's averages, with the 95% margin of error and a plain-English verdict.",
+      },
+    ],
+    limits: [
+      "For learning only. Not financial advice. Past hit rates do not promise future ones.",
+      "The AI writes explanations only, never buy or sell opinions or price targets.",
+    ],
+  },
+
+  "lifemap-ai": {
+    glance: [
+      { label: "Event", value: "codeLinc 11" },
+      { label: "Role", value: "Backend developer" },
+    ],
+    stack: ["Python", "JavaScript", "Gemini", "Vercel"],
+    system: [
+      "LifeMap AI was built by a team at codeLinc 11 (Lincoln Financial, Greensboro NC, October 3 to 4, 2026). It teaches life-insurance basics with AI-generated lessons, collects planning details through a conversational intake that the user confirms, and runs the team's reference calculator and a life-event simulator. I was the team's backend developer: I connected the backend to the frontend and integrated the AI. This copy uses Google's Gemini API.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "Screens in the Trail Map look that my deployed copy uses.",
+      items: [
+        {
+          src: "/images/apps/lifemap-ai/screens.webp",
+          alt: "Six LifeMap AI screens: the landing page, the welcome screen with Learn the Basics and Build My Plan, the lesson list, the Review Your Information form, the life-event simulator start screen and the landing page's call to action.",
+          caption: "Landing page, welcome screen, AI lessons, the review form where every detail can be edited, and the life-event simulator.",
+          width: 2400,
+          height: 1025,
+        },
+      ],
+    },
+    architecture: {
+      caption: "AI never invents the numbers: the calculator owns every financial result, and the AI explains it.",
+      steps: [
+        "Conversational intake",
+        "User confirms each fact",
+        "Team reference calculator",
+        "Life-event simulator",
+        "AI lessons and answers",
+      ],
+    },
+    decisions: [
+      {
+        title: "Facts are proposed, then confirmed",
+        body: "The intake extracts stated facts, including corrections, and proposes them for explicit confirmation before they are saved.",
+      },
+      {
+        title: "The calculator owns the numbers",
+        body: "No insurance-needs formula is implemented in the frontend or AI layer. AI explanations use the calculator's exact results, and lesson claims with numbers are rejected in favour of prepared content.",
+      },
+      {
+        title: "Guarded API",
+        body: "The server limits message length, conversation size and request size, keeps provider errors and visitor addresses out of logs, and limits requests per client.",
+      },
+    ],
+    limits: [
+      "A team hackathon project. My repository is a copy of the team's project with the full commit history kept, so every teammate's work stays credited.",
+      "No account or saved data: planning details stay in the tab and reset on reload.",
+    ],
+  },
+};

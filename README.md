@@ -70,8 +70,8 @@ The `hub` command and the sidebar link open Project Hub in a new tab. Project Hu
 - `/` — FRANK.OS terminal homepage
 - `/classic` — traditional editorial portfolio
 - `/projects` — filterable project archive
-- `/projects/[slug]` — case studies: `shopaccess-ai`, `triage360`, `horizon-desk`, `streetwise`. Streetwise remains labelled as an archived prototype.
-- `/apps/[slug]` — Project Hub application details
+- `/projects/[slug]` — case studies: `shopaccess-ai`, `triage360`, `horizon-desk`, `etenmall`, `streetwise`. Streetwise remains labelled as an archived prototype. EtenMall links only to its public demo; its homepage card still opens the demo.
+- `/apps/[slug]` — Project Hub app case studies in the same layout (glance panel, problem, system, walkthrough, architecture, decisions, limits), from `data/hub-writeups.ts` and `data/app-case-studies.ts`. Screenshots live in `public/images/apps/<slug>/`.
 - `/resume` — embedded résumé viewer with open and download actions; PDF remains at `/resume/Frank_Dumoluhle_Ncube_Resume.pdf`
 
 ## Content architecture

@@ -67,3 +67,37 @@ describe("toHubProjects", () => {
     expect(project.image).toBe("/images/hub/research-compass.webp");
   });
 });
+
+describe("app case studies", () => {
+  it("has a write-up for every case study, and every screenshot exists", async () => {
+    const { appCaseStudies } = await import("@/data/app-case-studies");
+    const { hubWriteups } = await import("@/data/hub-writeups");
+    const { existsSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    for (const [slug, study] of Object.entries(appCaseStudies)) {
+      expect(hubWriteups[slug], slug).toBeDefined();
+      expect(study.stack.length, slug).toBeGreaterThan(0);
+      expect((study.decisions ?? []).length, slug).toBeLessThanOrEqual(3);
+      for (const item of study.walkthrough?.items ?? []) {
+        expect(existsSync(join("public", item.src)), item.src).toBe(true);
+        expect(item.caption.trim(), item.src).not.toBe("");
+      }
+    }
+  });
+
+  it("finds the previous and next app among apps with a write-up, wrapping around", async () => {
+    const { getAdjacentHubProjects, toHubProjects } = await import("@/lib/hub-projects");
+    const repo = (name: string) => ({
+      name,
+      description: `${name} description`,
+      homepage: `https://knarf24.github.io/${name}/`,
+      html_url: `https://github.com/Knarf24/${name}`,
+    });
+    const apps = toHubProjects([repo("trafficflow"), repo("no-writeup"), repo("security-watch"), repo("weather-brief")]);
+    expect(getAdjacentHubProjects(apps, "trafficflow")).toMatchObject({
+      previous: { slug: "weather-brief" },
+      next: { slug: "security-watch" },
+    });
+    expect(getAdjacentHubProjects(apps, "no-writeup")).toBeNull();
+  });
+});

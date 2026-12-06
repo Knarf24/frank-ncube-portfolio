@@ -45,7 +45,7 @@ export const hubWriteups: Record<string, HubWriteup> = {
     problem:
       "Small businesses rarely know what people say about them online, and checking every news site and forum by hand takes hours.",
     overview:
-      "Type a brand, product or name and the app gathers what news sites, Reddit, Hacker News, Bluesky and Mastodon said about it, then scores every mention by mood.",
+      "Type a brand, product or name and the app gathers what news sites, Reddit, Hacker News and Mastodon said about it, then scores every mention by mood.",
     features: [
       "Mood score from 0 to 100, with the share of positive, neutral and negative mentions",
       "Mood per source and per day, plus what people praise and complain about",
@@ -247,5 +247,59 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Free daily message on Telegram or WhatsApp through GitHub Actions",
     ],
     combines: ["Scraping Weather Data for an Umbrella Reminder", "Predicting Air Quality Index", "Automate WhatsApp Messages"],
+  },
+  "stock-signal": {
+    title: "Stock Signal",
+    category: "Python · ML",
+    date: "Nov 2026",
+    builtWith: "Python and PyTorch in a weekday GitHub Actions job, with a plain HTML, CSS and JavaScript page",
+    problem:
+      "Stock prediction tutorials show a neural network's price line hugging the real price and call it a success, but guessing \"tomorrow = today\" hugs it just as well. Beginners are left with no honest idea of what these models can and can't do, and nowhere simple to learn investing.",
+    overview:
+      "A free place to learn investing with no sign-up, plus an LSTM that makes an up-or-down call for the next week on 11 well-known stocks and the S&P 500, each with an honest scorecard. Not financial advice.",
+    features: [
+      "Discover 49 well-known companies and index funds by sector, with filters and sorting",
+      "Company pages in plain English and summarised news, written by Google Gemini's free tier (explanations only, never recommendations)",
+      "A $10,000 pretend-money portfolio at real closing prices, compared with buying the S&P 500",
+      "Weekly up-or-down calls with each stock's test hit rate next to simple guesses like \"always up\"",
+      "A live record: every weekday's call is saved and checked a week later",
+    ],
+    combines: [],
+    note: "For learning only. Not financial advice.",
+  },
+  "movie-recommender": {
+    title: "Movie Recommender",
+    category: "Python · Recommender",
+    date: "Nov 2026",
+    builtWith: "Python (standard library) in the browser with Pyodide, using the MovieLens dataset",
+    problem:
+      "\"What should we watch?\" Streaming apps push what they want to promote, and when friends or family watch together nobody can agree.",
+    overview:
+      "Rate a few movies and get picks you'll like, each with the reason it was chosen. Then run a movie night: everyone adds favourites, the app builds a shortlist for the whole group and a secret ranked vote picks the winner.",
+    features: [
+      "Picks with a predicted star rating, a match percent and \"Because you liked…\", filtered by genre and era",
+      "Movie details with average rating, tags, links out and \"More like this\"",
+      "Movie night for up to 8 people with three ways to pick fairly for a group",
+      "Secret ranked ballot counted by instant runoff or Borda count, with every round shown",
+      "Comment threads with likes and spoiler hiding",
+    ],
+    combines: ["Movie Recommendation System", "Voting System", "Comments System"],
+  },
+  "lifemap-ai": {
+    title: "LifeMap AI",
+    category: "Team project · AI",
+    date: "Oct 2026",
+    builtWith: "Python on Vercel with Google's Gemini API, and a JavaScript frontend",
+    problem:
+      "The codeLinc 11 Life Insurance challenge: help people work out how much coverage they might need through a conversational needs assessment, with calm explanations, personalised maths and no sales pressure.",
+    overview:
+      "A life-insurance learning and planning app built by a team at codeLinc 11. AI lessons explain the basics, a conversational intake collects details the user confirms, and a calculator and life-event simulator show the remaining need.",
+    features: [
+      "AI-generated mini-lessons with an example, a comprehension check and follow-up questions",
+      "Conversational intake that proposes facts for the user to confirm before saving",
+      "The team's reference calculator and a simulator for life events such as a new child or a new home",
+      "No account: planning details stay in the tab and reset on reload",
+    ],
+    combines: [],
   },
 };
