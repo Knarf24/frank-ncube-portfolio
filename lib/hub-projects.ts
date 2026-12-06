@@ -100,6 +100,19 @@ function isHttpUrl(value: string | null | undefined): value is string {
   }
 }
 
+// The live address and summary for a repo. A write-up fills in what the
+// repo's About fields leave empty, the same way the hub's config.js overrides
+// do, so an app with a blank About still counts as live.
+function demoFor(repo: HubRepo): string | null {
+  const pinned = hubWriteups[repo.name]?.demoUrl;
+  if (isHttpUrl(pinned)) return pinned;
+  return isHttpUrl(repo.homepage) ? repo.homepage : null;
+}
+
+function descriptionFor(repo: HubRepo): string {
+  return repo.description || hubWriteups[repo.name]?.overview || "";
+}
+
 // Turns raw repos into the live apps shown on the portfolio: only public,
 // non-archived repos with a working demo link, featured first, newest next.
 export function toHubProjects(repos: HubRepo[]): HubProject[] {
@@ -110,8 +123,8 @@ export function toHubProjects(repos: HubRepo[]): HubProject[] {
         !repo.archived &&
         !EXCLUDED.has(repo.name.toLowerCase()) &&
         !(repo.topics ?? []).includes("hide-from-showcase") &&
-        isHttpUrl(repo.homepage) &&
-        Boolean(repo.description),
+        demoFor(repo) !== null &&
+        Boolean(descriptionFor(repo)),
     )
     .sort((a, b) => {
       const fa = (a.topics ?? []).includes("featured") ? 0 : 1;
@@ -131,9 +144,9 @@ export function toHubProjects(repos: HubRepo[]): HubProject[] {
       return {
         slug: repo.name,
         title: writeup?.title ?? titleFromSlug(repo.name),
-        description: repo.description ?? "",
+        description: descriptionFor(repo),
         // A write-up can pin the public address (e.g. a custom domain).
-        demoUrl: writeup?.demoUrl ?? (repo.homepage as string),
+        demoUrl: demoFor(repo) as string,
         codeUrl: repo.html_url,
         tags,
         featured: topics.includes("featured"),

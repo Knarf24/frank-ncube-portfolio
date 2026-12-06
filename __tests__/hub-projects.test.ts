@@ -101,3 +101,22 @@ describe("app case studies", () => {
     expect(getAdjacentHubProjects(apps, "no-writeup")).toBeNull();
   });
 });
+
+describe("toHubProjects with a blank About", () => {
+  it("uses the write-up's address when the repo has no website", () => {
+    const [project] = toHubProjects([
+      repo({ name: "weather-brief", homepage: null, description: null }),
+    ]);
+    expect(project.demoUrl).toBe("https://knarf24.github.io/weather-brief/");
+    expect(project.description).toMatch(/brief/);
+  });
+
+  it("uses the write-up's overview when the repo has no description", () => {
+    const [project] = toHubProjects([
+      repo({ name: "lifemap-ai", homepage: "https://lifemap-planner.vercel.app", description: null }),
+    ]);
+    expect(project.title).toBe("LifeMap AI");
+    expect(project.demoUrl).toBe("https://lifemap-planner.vercel.app");
+    expect(project.description.length).toBeGreaterThan(0);
+  });
+});

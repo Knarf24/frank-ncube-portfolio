@@ -234,6 +234,8 @@ export const hubWriteups: Record<string, HubWriteup> = {
     combines: ["Speech Recognition using Google Speech API", "Voice Search Wikipedia", "Language Translator using Google API", "Text To Speech with pyttsx3"],
   },
   "weather-brief": {
+    // The repo's About website is empty; this is the address the hub links to.
+    demoUrl: "https://knarf24.github.io/weather-brief/",
     category: "Python · Data",
     date: "Nov 2026",
     builtWith: "Python in the browser with Pyodide, and a daily GitHub Actions job",
