@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
+import { ArchitectureDiagram } from "@/components/case-study/architecture-diagram";
 import { ArchitectureFlow } from "@/components/case-study/architecture-flow";
 import { CaseStudySection } from "@/components/case-study/case-study-section";
 import { EngineeringDecisions } from "@/components/case-study/engineering-decisions";
@@ -213,7 +214,11 @@ export default async function HubAppPage(props: PageProps<"/apps/[slug]">) {
                       body={[study.architecture.caption]}
                     />
                     <div className="mt-6 max-w-[var(--max-width)]">
-                      <ArchitectureFlow labels={study.architecture.steps} />
+                      {study.architecture.diagram ? (
+                        <ArchitectureDiagram diagram={study.architecture.diagram} />
+                      ) : (
+                        <ArchitectureFlow labels={study.architecture.steps} />
+                      )}
                     </div>
                   </div>
                 ) : null}

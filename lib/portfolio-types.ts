@@ -86,6 +86,19 @@ export type ProjectEvent = {
 export type ProjectArchitecture = {
   caption: string;
   steps: string[];
+  // A source-checked architecture diagram (made with Archify from the app's
+  // public repository). When present it is shown in place of the steps.
+  diagram?: ArchitectureDiagram;
+};
+
+export type ArchitectureDiagram = {
+  light: string;
+  dark: string;
+  width: number;
+  height: number;
+  alt: string;
+  // Interactive version, where every box links to the code it describes.
+  interactive?: string;
 };
 
 // A public, interactive demo. While `enabled` is false the action is shown
