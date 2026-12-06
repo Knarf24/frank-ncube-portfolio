@@ -603,6 +603,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Python ranking and matching",
         "Email writer and tracker",
       ],
+      diagram: {
+        light: "/images/apps/research-compass/architecture-light.svg",
+        dark: "/images/apps/research-compass/architecture-dark.svg",
+        width: 696,
+        height: 1306,
+        alt: "Research Compass architecture. The student opens the web page, served by the static site on GitHub Pages or Vercel. The page calls the Python engine (compass.py in Pyodide) in the browser and registers an on-device cache. A weekly GitHub Action fetches the NSF and USAJOBS APIs, merges the hand-checked lists and writes the weekly data that is published with the site. For email, résumé and link requests the page calls the AI proxy on Vercel, which prompts Google Gemini and opens GitHub issues; submission checks add a listing only after the owner's approval label.",
+        interactive: "/architecture/research-compass.html",
+      },
     },
     decisions: [
       {

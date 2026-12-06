@@ -12,6 +12,7 @@ import { noBreakTerms } from "@/components/case-study/no-break-terms";
 import { EventSection } from "@/components/case-study/event-section";
 import { ProductWalkthrough } from "@/components/case-study/product-walkthrough";
 import { ScopeLimits } from "@/components/case-study/scope-limits";
+import { ArchitectureDiagram } from "@/components/case-study/architecture-diagram";
 import { ArchitectureFlow } from "@/components/case-study/architecture-flow";
 import type { Project } from "@/lib/portfolio-types";
 
@@ -288,6 +289,37 @@ describe("ArchitectureFlow", () => {
       expect(connector.textContent).toBe("↓");
       expect(connector.className).toContain("sm:hidden");
     }
+  });
+});
+
+describe("ArchitectureDiagram", () => {
+  const diagram = {
+    light: "/images/apps/x/architecture-light.svg",
+    dark: "/images/apps/x/architecture-dark.svg",
+    width: 600,
+    height: 900,
+    alt: "How x fits together.",
+    interactive: "/architecture/x.html",
+  };
+
+  it("shows the light image with a dark-mode source and a link to the interactive version", () => {
+    const { container } = render(<ArchitectureDiagram diagram={diagram} />);
+
+    const img = screen.getByRole("img", { name: "How x fits together." });
+    expect(img).toHaveAttribute("src", diagram.light);
+    expect(img).toHaveAttribute("width", "600");
+    const source = container.querySelector("source");
+    expect(source).toHaveAttribute("media", "(prefers-color-scheme: dark)");
+    expect(source).toHaveAttribute("srcset", diagram.dark);
+    expect(screen.getByRole("link", { name: "Open the interactive diagram" })).toHaveAttribute(
+      "href",
+      diagram.interactive,
+    );
+  });
+
+  it("leaves the link out when there is no interactive version", () => {
+    render(<ArchitectureDiagram diagram={{ ...diagram, interactive: undefined }} />);
+    expect(screen.queryByRole("link")).toBeNull();
   });
 });
 
