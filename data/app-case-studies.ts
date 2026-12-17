@@ -162,7 +162,7 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
       },
       {
         title: "Honest about what the model can see",
-        body: "The GeeksforGeeks gun detector used a home-made Haar cascade with many false alarms. This app uses NanoDet, trained on the 80 COCO everyday objects, which include knives and baseball bats but not guns, and the page says so.",
+        body: "This app uses NanoDet, trained on the 80 COCO everyday objects, which include knives and baseball bats but not guns, and the page says so.",
       },
     ],
     limits: [
@@ -413,7 +413,7 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
       },
       {
         title: "Rewritten in JavaScript to run from a link",
-        body: "The GeeksforGeeks originals are desktop Python with OpenCV, dlib and pyttsx3. This version is JavaScript with MediaPipe bundled, so anyone can try it without installing anything.",
+        body: "This version is JavaScript with MediaPipe bundled, so anyone can try it without installing anything.",
       },
     ],
   },

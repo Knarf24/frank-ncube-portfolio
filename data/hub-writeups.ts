@@ -15,9 +15,6 @@ export type HubWriteup = {
   overview: string;
   features: string[];
   howItWorks?: string[];
-  // GeeksforGeeks Python projects that were combined into this app (empty
-  // for apps built from scratch).
-  combines: string[];
   note?: string;
 };
 
@@ -36,7 +33,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "A coach in Mastermind and Cows and Bulls that counts the codes still possible and suggests the most useful guess (Knuth's minimax idea)",
       "Daily streak, wins and best scores, saved only on your device",
     ],
-    combines: ["2048 Game", "Mastermind Game", "Hangman Game", "Cows and Bulls game"],
   },
   "brand-monitor": {
     category: "Python · NLP",
@@ -53,7 +49,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Tracked brands are checked twice a day so the mood can be followed over weeks",
       "Paste your own reviews to score text from sites the app can't read, and download every mention as CSV",
     ],
-    combines: ["Twitter Sentiment Analysis", "Scraping Reddit", "Scrape Most Reviewed News"],
     note: "X (Twitter) is not included because its API is paid. Mood scoring is English only.",
   },
   "business-card-scanner": {
@@ -75,7 +70,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Read the text with Tesseract",
       "Find the details by pattern and keyword: emails, phones (mobile, office, fax), address, title, company and name",
     ],
-    combines: ["Visiting Card Scanner GUI", "Text Detection and Extraction using OpenCV and OCR", "Email Id Extractor"],
   },
   "driver-drowsiness-alert": {
     category: "JavaScript · Computer vision",
@@ -91,7 +85,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Head drop, tilt and yawn detection, and a warning when you look away from the road",
       "Siren, spoken warning and a flashing screen, plus an alertness score and PERCLOS",
     ],
-    combines: ["Face Detection with Webcam", "Eye Blink Detection", "Determine Face Tilt", "Convert Text to Speech"],
     note: "A demo and a safety aid, not a substitute for rest.",
   },
   "face-attendance": {
@@ -108,7 +101,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Dated register, attendance rate per student and CSV export",
       "Photos and face data never leave the device",
     ],
-    combines: ["Face Detection with Webcam", "Count Number of Faces", "Unsupervised Face Clustering Pipeline", "Simple Attendance Tracker"],
   },
   "gesture-kiosk": {
     category: "Python · Computer vision",
@@ -124,7 +116,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Hold-to-press, so a hand passing by never presses anything",
       "The menu is a simple JSON file anyone can edit",
     ],
-    combines: ["Right and Left Hand Detection", "Finger Counter", "Brightness Control With Hand Detection"],
   },
   "safe-entry-checkpoint": {
     category: "Python · Computer vision",
@@ -140,7 +131,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Occupancy count, with a button for when someone leaves",
       "Spoken result for every person at the door",
     ],
-    combines: ["Face Mask Detection", "Face Detection with Webcam", "Count Number of Faces", "Convert Text to Speech"],
   },
   "security-watch": {
     category: "Python · Computer vision",
@@ -156,7 +146,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Clip recording and a Telegram alert with a snapshot and the clip",
       "Video is analysed on the device and never uploaded",
     ],
-    combines: ["Background subtraction", "Pedestrian Detection", "Gun Detection", "Saving Operated Video from a Webcam", "Send Message to Telegram User"],
     note: "The detector is trained on everyday objects that include knives and baseball bats but not guns.",
   },
   "smart-crosswalk-monitor": {
@@ -173,7 +162,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Did-not-yield, yielded and passed-clear rules, with an evidence log",
       "Number plate reading you can correct, a yield rate and a CSV report",
     ],
-    combines: ["Pedestrian Detection", "Vehicle Detection in a Video frame", "Detect and Recognize Car License Plate", "Background subtraction", "Extract Frames"],
     note: "A data-gathering tool: detections can be wrong, so its output should not be used on its own to accuse anyone.",
   },
   "research-compass": {
@@ -194,7 +182,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Paste-a-link submissions that are checked automatically and published only after the owner approves them",
       "Tracker with stages, follow-up reminders and a calendar file of every deadline",
     ],
-    combines: [],
     note: "An independent student project, not affiliated with NSF or any program listed. Always confirm details on the official page before applying.",
   },
   trafficflow: {
@@ -214,7 +201,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Car counter that detects, tracks and counts vehicles in a video with a pretrained NanoDet-Plus model",
       "Live weather for any city from Open-Meteo",
     ],
-    combines: ["Vehicle Detection in a Video frame", "Scraping Weather Data"],
     note: "The forecasting data is synthetic (14 weeks from a documented, made-up process). The scores show the method works on held-out data, not how accurate it would be at a real site. Planning from the ML forecast was not yet cheaper than planning from last week's counts.",
   },
   "voice-helper": {
@@ -231,7 +217,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Translations, time and date, and switching language by voice",
       "No API keys and nothing saved",
     ],
-    combines: ["Speech Recognition using Google Speech API", "Voice Search Wikipedia", "Language Translator using Google API", "Text To Speech with pyttsx3"],
   },
   "weather-brief": {
     // The repo's About website is empty; this is the address the hub links to.
@@ -248,7 +233,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Warnings for strong sun, wind and heat, and a one-line look at tomorrow",
       "Free daily message on Telegram or WhatsApp through GitHub Actions",
     ],
-    combines: ["Scraping Weather Data for an Umbrella Reminder", "Predicting Air Quality Index", "Automate WhatsApp Messages"],
   },
   "stock-signal": {
     title: "Stock Signal",
@@ -266,7 +250,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Weekly up-or-down calls with each stock's test hit rate next to simple guesses like \"always up\"",
       "A live record: every weekday's call is saved and checked a week later",
     ],
-    combines: [],
     note: "For learning only. Not financial advice.",
   },
   "movie-recommender": {
@@ -285,7 +268,6 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "Secret ranked ballot counted by instant runoff or Borda count, with every round shown",
       "Comment threads with likes and spoiler hiding",
     ],
-    combines: ["Movie Recommendation System", "Voting System", "Comments System"],
   },
   "lifemap-ai": {
     title: "LifeMap AI",
@@ -302,6 +284,5 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "The team's reference calculator and a simulator for life events such as a new child or a new home",
       "No account: planning details stay in the tab and reset on reload",
     ],
-    combines: [],
   },
 };

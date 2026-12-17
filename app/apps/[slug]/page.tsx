@@ -170,9 +170,6 @@ export default async function HubAppPage(props: PageProps<"/apps/[slug]">) {
                         {noBreakTerms(paragraph)}
                       </p>
                     ))}
-                    <p className={bodyClassName}>
-                      Developed using {writeup.builtWith}.
-                    </p>
                   </div>
                   <h3 className="mt-6 text-base font-medium text-[var(--text)]">
                     What it does
@@ -233,25 +230,10 @@ export default async function HubAppPage(props: PageProps<"/apps/[slug]">) {
                   />
                 ) : null}
 
-                {writeup.combines.length > 0 ? (
-                  <section className="max-w-2xl">
-                    <h2 className={sectionHeadingClassName}>Built by combining</h2>
-                    <p className={`mt-4 ${bodyClassName}`}>
-                      {writeup.combines.length} GeeksforGeeks Python projects, turned into one
-                      app that solves a real problem:
-                    </p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {writeup.combines.map((source) => (
-                        <li
-                          key={source}
-                          className="rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-sm text-[var(--muted)]"
-                        >
-                          {source}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ) : null}
+                <section className="max-w-2xl">
+                  <h2 className={sectionHeadingClassName}>Tools used</h2>
+                  <p className={`mt-4 ${bodyClassName}`}>{writeup.builtWith}.</p>
+                </section>
 
                 <ScopeLimits
                   limits={[
