@@ -7,6 +7,10 @@ test.use({ javaScriptEnabled: false })
 test('every revealed section is visible with JavaScript disabled', async ({
   page,
 }) => {
+  // Without JavaScript every image loads at once, and a slow one can stall the
+  // page load. This test only checks headings and sections, so skip them.
+  await page.route('**/_next/image**', (route) => route.abort())
+
   await page.goto('/classic')
 
   for (const name of [

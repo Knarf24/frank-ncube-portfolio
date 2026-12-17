@@ -5,6 +5,9 @@ const baseURL = "http://127.0.0.1:3100";
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
+  // One retry in CI, so a failure records a trace. Playwright reports a pass on
+  // retry as "flaky".
+  retries: process.env.CI ? 1 : 0,
   use: {
     baseURL,
     trace: "on-first-retry",
