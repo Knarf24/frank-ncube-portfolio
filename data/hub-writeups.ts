@@ -285,4 +285,19 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "No account: planning details stay in the tab and reset on reload",
     ],
   },
+  "ship-log": {
+    category: "JavaScript · Developer tools",
+    date: "Dec 2026",
+    builtWith: "JavaScript with no dependencies, in the browser and in Node, with GitHub Actions and GitHub Pages",
+    problem:
+      "Build-in-public posts about a project often get their numbers wrong: commits, lines changed and dates are written from memory, and nobody checks them before they are posted.",
+    overview:
+      "Reads a public GitHub repo's commits, turns them into facts, and checks that a post only uses numbers and dates from those facts. The same facts become eight share-ready card formats you can download as images.",
+    features: [
+      "Facts from the GitHub REST API: commits, active days, lines added and removed, files touched, merged pull requests and releases",
+      "A fact sheet with writing rules, so a post can be drafted in any tool, then a checker that fails any number or date that is not in the facts",
+      "Eight card formats to choose from: terminal, tape sleeve, trading card, arcade, boarding pass, receipt, magazine cover and heatmap poster, plus a wide link-preview card",
+      "PNG downloads made in the browser, and a time zone setting so days follow your clock",
+    ],
+  },
 };

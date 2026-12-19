@@ -32,6 +32,7 @@ const SCREENSHOTS = new Set([
   "gesture-kiosk",
   "research-compass",
   "security-watch",
+  "ship-log",
   "smart-crosswalk-monitor",
   "trafficflow",
   "voice-helper",

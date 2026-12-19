@@ -1006,4 +1006,92 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
       "No account or saved data: planning details stay in the tab and reset on reload.",
     ],
   },
+  "ship-log": {
+    stack: ["JavaScript", "Node.js", "GitHub REST API", "GitHub Actions", "GitHub Pages", "Playwright"],
+    system: [
+      "Ship Log reads a public GitHub repo and turns its commits into facts: how many commits, active days, lines added and removed, files touched, merged pull requests and releases. It picks an angle for a post (Bug Hunt, Cleanup or Shipped) with keyword rules, and writes a fact sheet with rules for whoever drafts the post.",
+      "The draft can be written anywhere, including in an AI assistant. A plain-code checker then fails the draft if any number or date in it is not in the facts. The same facts also become eight card formats and a wide link-preview card, so the post has an image that shows the same checked numbers.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro: "The live demo page and card renders for my own gesture-kiosk repo, made by the tool itself.",
+      items: [
+        shot(
+          "ship-log",
+          "demo",
+          "Ship Log demo page after reading the gesture-kiosk repo: repo, since and time zone fields, the Shipped angle, and number boxes for 7 commits, 5 active days, 4,669 lines added, 48 lines removed and 38 files touched.",
+          "Read a repo: any public repo and, optionally, a start date and a time zone. The numbers come straight from the commits.",
+          { width: 2200, height: 1520 },
+        ),
+        shot(
+          "ship-log",
+          "card-picker",
+          "Ship Log card picker showing previews of the terminal, tape sleeve, trading card, arcade, boarding pass and receipt formats, each with a Download PNG button.",
+          "Pick a card: every format is built from the same checked numbers, and each can be downloaded as a PNG made in the browser.",
+          { width: 1896, height: 1440 },
+        ),
+        shot(
+          "ship-log",
+          "terminal",
+          "Ship Log terminal card for gesture-kiosk, styled like a command line window, with a stats table, a commits-per-day chart and the developer type The Steady Builder.",
+          "Terminal format: the same look as the terminal on my portfolio home page.",
+          { width: 1080, height: 1350 },
+        ),
+        shot(
+          "ship-log",
+          "boarding-pass",
+          "Ship Log boarding pass card for gesture-kiosk, flying from November to December, with commits, active days, lines added and the busiest day.",
+          "Boarding pass format: first commit month to last, with the busiest day as the gate.",
+          { width: 1080, height: 1350 },
+        ),
+        shot(
+          "ship-log",
+          "receipt",
+          "Ship Log receipt card for gesture-kiosk listing commits, active days, lines added and removed and files touched, with a total of 4,717 lines changed.",
+          "Receipt format: itemised numbers and a total of lines changed.",
+          { width: 1080, height: 1350 },
+        ),
+      ],
+    },
+    architecture: {
+      caption: "Plain code from the GitHub API to the checker and the cards, so every step can be tested offline.",
+      steps: [
+        "Public repo",
+        "GitHub REST API",
+        "Facts (commits, files, pull requests, releases)",
+        "Summary and angle rules",
+        "Fact sheet and writing rules",
+        "Draft written anywhere",
+        "Checker: every number and date must be in the facts",
+        "Cards and PNG downloads",
+      ],
+    },
+    decisions: [
+      {
+        title: "Check the draft, do not trust the writer",
+        body: "Whoever writes the post, a person or an AI assistant, the checker is plain code. It fails any number or date that is not in the facts, and it fails spelled-out numbers such as \"seven\" on purpose so they cannot slip past.",
+      },
+      {
+        title: "Cards only show numbers from the commits",
+        body: "A test runs the text of every card through the same checker, so a card can never show a number that is not in the data. The developer type comes from stated rules and the card shows the numbers behind it.",
+      },
+      {
+        title: "One code base for the command line and the page",
+        body: "The page reuses the same modules as the command line. A test fails if one of them starts to rely on something a browser does not have, so the demo cannot drift from the real code.",
+      },
+    ],
+    evidence: {
+      heading: "Testing",
+      body: [
+        "The facts, angle rules, checker and cards are tested offline with fixed example commits. A GitHub Actions workflow runs the tests and a live check on every push, and a second workflow publishes the demo page.",
+        "I tested the demo page in headless Chromium, including the PNG downloads. Every card was compared with its command-line render.",
+      ],
+    },
+    limits: [
+      "Only public repos, and only commit data: there are no language or activity statistics across all of a person's repos.",
+      "The demo reads at most the newest 30 commits and uses GitHub's anonymous limit of 60 requests an hour per visitor.",
+      "The checker only catches numbers and dates. A wrong claim that has no number in it is not caught.",
+      "PNG downloads were tested in Chromium only.",
+    ],
+  },
 };
