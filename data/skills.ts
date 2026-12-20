@@ -1,7 +1,7 @@
 import type { SkillGroup } from "@/lib/portfolio-types";
 
 export const skillGroups: SkillGroup[] = [
-  { label: "Languages", skills: ["Python", "JavaScript", "HTML", "CSS"] },
+  { label: "Languages", skills: ["Python", "Java", "JavaScript", "HTML", "CSS"] },
   {
     label: "Web & application",
     skills: ["Next.js", "React", "REST APIs", "Tailwind CSS"],
