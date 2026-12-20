@@ -1009,8 +1009,8 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
   "ship-log": {
     stack: ["JavaScript", "Node.js", "GitHub REST API", "GitHub Actions", "GitHub Pages", "Playwright"],
     system: [
-      "Ship Log reads a public GitHub repo and turns its commits into facts: how many commits, active days, lines added and removed, files touched, merged pull requests and releases. It picks an angle for a post (Bug Hunt, Cleanup or Shipped) with keyword rules, and writes a fact sheet with rules for whoever drafts the post.",
-      "The draft can be written anywhere, including in an AI assistant. A plain-code checker then fails the draft if any number or date in it is not in the facts. The same facts also become eight card formats and a wide link-preview card, so the post has an image that shows the same checked numbers.",
+      "Ship Log helps write a build-in-public post and then checks its numbers. It reads a repo once through the GitHub REST API and keeps those raw facts apart from everything that interprets them, so each later step is plain code that can be tested offline.",
+      "From the facts it picks an angle for the post with keyword rules, writes a fact sheet for whoever drafts it, a person or an AI assistant, and draws the share cards. When the draft is finished, the checker reads it against the same facts.",
     ],
     walkthrough: {
       heading: "Product walkthrough",
@@ -1065,6 +1065,14 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
         "Checker: every number and date must be in the facts",
         "Cards and PNG downloads",
       ],
+      diagram: {
+        light: "/images/apps/ship-log/architecture-light.svg",
+        dark: "/images/apps/ship-log/architecture-dark.svg",
+        width: 1039,
+        height: 794,
+        alt: "Architecture diagram of Ship Log: the GitHub REST API gives commits, pull requests and releases to facts.js; the summary and angle rules turn them into numbers and an angle, which feed the fact sheet, the checker and the cards; a draft written anywhere from the fact sheet goes to the checker for PASS or FAIL; the demo page and the command line run the same code, and GitHub Pages serves the page.",
+        interactive: "/architecture/ship-log.html",
+      },
     },
     decisions: [
       {
