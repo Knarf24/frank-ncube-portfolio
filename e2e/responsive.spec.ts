@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test'
 
 for (const width of [320, 375, 430, 768, 1024, 1440]) {
-  test(`homepage has no horizontal overflow at ${width}px`, async ({
+  for (const route of ['/', '/classic'])
+  test(`${route} has no horizontal overflow at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 })
-    await page.goto('/')
+    await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
 
     const overflow = await page.evaluate(

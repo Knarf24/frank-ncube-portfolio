@@ -1,34 +1,26 @@
 import { expect, test } from '@playwright/test'
 
-test('homepage presents the approved content hierarchy', async ({ page }) => {
+test('the classic page has every section, under one h1', async ({ page }) => {
   await page.goto('/classic')
 
-  await expect(
-    page.getByRole('heading', {
-      name: 'I build technology around real problems.',
-    }),
-  ).toBeVisible()
-
-  const educationSection = page.locator('section', {
-    has: page.getByRole('heading', { name: 'Education & achievements' }),
-  })
-  const toolkitSection = page.locator('section', {
-    has: page.getByRole('heading', { name: 'Tools I build with' }),
-  })
-
-  await expect(
-    educationSection.getByText('Livingstone College', { exact: true }),
-  ).toBeVisible()
-  await expect(page.getByText('Generative AI Foundations')).toBeVisible()
-  // "Python" is conveyed to sighted users via the logo marquee and stays
-  // available to assistive technology through an always-present text list.
-  await expect(
-    toolkitSection.getByText('Python', { exact: true }),
-  ).toBeAttached()
-
-  await expect(page.locator('#about')).toBeAttached()
-  await expect(page.locator('#experience')).toBeAttached()
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+  for (const name of [
+    'Founder first, then engineer',
+    'Six projects to start with',
+    'One question, carried across an ocean',
+    'The project map',
+    'Work, study and skills',
+    'Say hello',
+  ]) {
+    await expect(page.getByRole('heading', { level: 2, name })).toBeAttached()
+  }
+
+  await expect(page.locator('#education').getByText('Livingstone College', { exact: true })).toBeAttached()
+  await expect(page.getByText('Generative AI Foundations')).toBeAttached()
+  await expect(page.locator('#skills')).toContainText('Python')
+  for (const id of ['about', 'experience', 'contact']) {
+    await expect(page.locator(`#${id}`)).toBeAttached()
+  }
 })
 
 test('hero portrait renders with meaningful alt text', async ({ page }) => {
@@ -79,15 +71,15 @@ test('header navigation from a non-home route returns to homepage sections', asy
 }) => {
   await page.goto('/projects')
 
-  await page.getByRole('link', { name: 'Projects', exact: true }).click()
+  await page.getByRole('link', { name: 'Best work' }).click()
   await expect(page).toHaveURL(/\/classic#work$/)
   await expect(page.locator('#work')).toBeAttached()
 
   await page.goto('/resume')
 
-  await page.getByRole('link', { name: 'Contact', exact: true }).click()
-  await expect(page).toHaveURL(/\/classic#contact$/)
-  await expect(page.locator('#contact')).toBeAttached()
+  await page.getByRole('link', { name: 'My story' }).click()
+  await expect(page).toHaveURL(/\/classic#story$/)
+  await expect(page.locator('#story')).toBeAttached()
 })
 
 test('resume route offers the permanent resume PDF for viewing and download', async ({
@@ -169,21 +161,19 @@ test('resume route falls back to explicit open/download actions on narrow mobile
   ).toBeVisible()
 })
 
-test('homepage lists projects in the recruiter-facing order', async ({
-  page,
-}) => {
+test('six projects are listed, and the rest are one step away', async ({ page }) => {
   await page.goto('/classic')
 
-  // The six strongest: two case studies, then four live apps. The rest
-  // are on the Project Hub.
-  const headings = await page.locator('section#work h3').allTextContents()
-  expect(headings).toHaveLength(6)
-  expect(headings.slice(0, 2)).toEqual([
+  await expect(page.locator('#work').getByRole('heading', { level: 3 })).toHaveText([
+    'TrafficFlow',
+    'EtenMall',
+    'Potluck',
     'ShopAccess AI',
+    'Security Watch',
     'Horizon Desk',
   ])
   await expect(
-    page.locator('#work').getByRole('link', { name: /See all projects on the Project Hub/ }),
+    page.locator('#map').getByRole('link', { name: 'Open the project map' }),
   ).toHaveAttribute('href', 'https://knarf24.github.io/project-hub/')
 })
 

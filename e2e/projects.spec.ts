@@ -195,19 +195,9 @@ test('an unknown project slug renders the not-found page', async ({
   ).not.toBeVisible()
 })
 
-test('homepage leads with ShopAccess AI and moves Streetwise to the archive', async ({
-  page,
-}) => {
+test('Streetwise is only in the archive', async ({ page }) => {
   await page.goto('/classic')
-
-  const work = page.locator('#work')
-  const titles = await work.getByRole('heading', { level: 3 }).allTextContents()
-
-  // The live apps from the Project Hub follow the two case studies and EtenMall.
-  expect(titles.slice(0, 2)).toEqual([
-    'ShopAccess AI',
-    'Horizon Desk',
-  ])
+  await expect(page.getByText('Streetwise')).toHaveCount(0)
 
   await page.goto('/projects')
   await expect(page.getByRole('heading', { name: 'Streetwise' })).toBeVisible()

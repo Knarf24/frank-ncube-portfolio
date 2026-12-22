@@ -5,7 +5,7 @@ import { generateMetadata } from "@/app/projects/[slug]/page";
 import { generateMetadata as projectsMetadata } from "@/app/projects/page";
 import { generateMetadata as resumeMetadata } from "@/app/resume/page";
 import { ProjectCard } from "@/components/projects/project-card";
-import { ExperienceSection } from "@/components/sections/experience-section";
+import { Background } from "@/components/night/background";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { experience } from "@/data/experience";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -34,8 +34,8 @@ describe("experience entries", () => {
     expect(hotspot?.summary).not.toMatch(/employees/i);
   });
 
-  it("renders the dates on the homepage", () => {
-    render(<ExperienceSection />);
+  it("renders the dates on the classic page", () => {
+    render(<Background />);
 
     expect(screen.getByText("May 2024 — Present")).toBeInTheDocument();
     expect(screen.getByText("Feb 2026 — Present")).toBeInTheDocument();

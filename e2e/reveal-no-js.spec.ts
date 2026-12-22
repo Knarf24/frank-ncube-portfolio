@@ -14,11 +14,13 @@ test('every revealed section is visible with JavaScript disabled', async ({
   await page.goto('/classic')
 
   for (const name of [
-    'Projects built around real problems.',
-    'I build technology around real problems.',
-    'Education & achievements',
-    'Tools I build with',
-    'Have an internship, project, or interesting problem?',
+    'Six projects to start with',
+    'Founder first, then engineer',
+    'Work, study and skills',
+    'Say hello',
+    // Without JavaScript the story shows every chapter, not only the first.
+    'My first company was a WiFi hotspot',
+    'Next, machine learning scientist',
   ]) {
     await expect(page.getByRole('heading', { name })).toBeVisible()
   }
@@ -39,6 +41,6 @@ test('every revealed section is visible with JavaScript disabled', async ({
 
   // The project links are real, clickable links without any script.
   await expect(
-    page.getByRole('link', { name: 'Read the ShopAccess AI case study' }),
+    page.getByRole('link', { name: 'ShopAccess AI: why I built it and what it does' }),
   ).toHaveAttribute('href', '/projects/shopaccess-ai')
 })

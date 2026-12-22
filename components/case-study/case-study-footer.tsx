@@ -85,7 +85,7 @@ export function CaseStudyFooter({ project }: CaseStudyFooterProps) {
             Devpost <span aria-hidden="true" className="ml-1">↗</span>
           </a>
         ) : null}
-        <Link href="/#contact" className={linkClassName}>
+        <Link href="/classic#contact" className={linkClassName}>
           Contact me
         </Link>
       </div>

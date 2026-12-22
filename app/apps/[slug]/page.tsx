@@ -94,7 +94,7 @@ export default async function HubAppPage(props: PageProps<"/apps/[slug]">) {
       <main className="flex-1 px-5 py-14 sm:py-20 md:px-8 md:py-24">
         <article className="mx-auto w-full max-w-[var(--max-width)]">
           <Link
-            href="/#work"
+            href="/classic#work"
             className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--accent)]"
           >
             <span aria-hidden="true" className="mr-1">←</span> Back to projects
@@ -298,7 +298,7 @@ export default async function HubAppPage(props: PageProps<"/apps/[slug]">) {
               >
                 See all apps on the Project Hub <span aria-hidden="true" className="ml-1">↗</span>
               </a>
-              <Link href="/#contact" className={linkClassName}>
+              <Link href="/classic#contact" className={linkClassName}>
                 Contact me
               </Link>
             </div>

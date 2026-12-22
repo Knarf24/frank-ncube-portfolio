@@ -1,49 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  /* The Journey palette: paper, ink and signal red by day. Shared by the
-     classic page and every page it leads to. */
-  --background: #fbf0d8;
-  --surface: #fffaee;
-  --surface-elevated: #f6e8c9;
-  --text: #2b1a24;
-  --muted: #604a54;
-  --border: #e2cfa4;
-  --accent: #a92a22;
-  --accent-strong: #861d17;
-  --accent-soft: #fbe3cf;
-  --accent-line: rgba(169, 42, 34, 0.4);
-  --chip: #f6e8c9;
-  --on-accent: #ffffff;
-  --card-shadow: 0 1px 2px rgba(43, 26, 36, 0.05), 0 8px 24px rgba(43, 26, 36, 0.09);
-  /* Dark departure-board ground, for light text. */
-  --hub-gradient: linear-gradient(135deg, #1b2030 0%, #262d3f 60%, #3a2a3a 100%);
+  color-scheme: dark;
+  /* Night sky, stone and lamplight. Shared by the classic page and every page
+     it leads to. */
+  --background: #0b1018;
+  --surface: #101824;
+  --surface-elevated: #162330;
+  --text: #dfe8ee;
+  --muted: #a9b8c4;
+  --border: #2a3d4b;
+  --accent: #7fe3d8;
+  --accent-strong: #aef0e8;
+  --accent-soft: #12303a;
+  --accent-line: rgba(127, 227, 216, 0.5);
+  --chip: #162330;
+  --on-accent: #08131a;
+  --card-shadow: none;
+  --hub-gradient: linear-gradient(135deg, #10242b 0%, #1c4b50 100%);
+  --pale: #dffaf6;
+  --gold: #e6bd55;
+  /* One colour for each kind of project. */
+  --tone-ml: #7fe3d8;
+  --tone-web: #e6bd55;
+  --tone-cam: #b1a4ec;
+  --tone-team: #9cc4ee;
   --max-width: 1180px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* The same station at night. */
-    --background: #0f1629;
-    --surface: #18213a;
-    --surface-elevated: #212c4a;
-    --text: #fbf1da;
-    --muted: #b7bccd;
-    --border: #313d5e;
-    --accent: #ffc14d;
-    --accent-strong: #ffd27f;
-    --accent-soft: #33304a;
-    --accent-line: rgba(255, 193, 77, 0.45);
-    --chip: #212c4a;
-    --on-accent: #1f1608;
-    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--text);
-  --font-sans: var(--font-figtree);
+  --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -56,6 +44,18 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), serif;
+}
+
+/* The terminal homepage keeps its own type. */
+.frank-os-shell :is(h1, h2, h3),
+.frank-os-editorial :is(h1, h2, h3) {
+  font-family: inherit;
 }
 
 ::selection {

@@ -4,23 +4,22 @@ type ArchitectureDiagramProps = {
   diagram: Diagram;
 };
 
-// A static architecture diagram that follows the light or dark color scheme,
-// with a link to the interactive version.
+// A static architecture diagram in its dark version, to match the site, with
+// a link to the interactive version.
 export function ArchitectureDiagram({ diagram }: ArchitectureDiagramProps) {
   return (
     <figure className="max-w-2xl">
       <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcSet={diagram.dark} />
-          <img
-            src={diagram.light}
-            alt={diagram.alt}
-            width={diagram.width}
-            height={diagram.height}
-            loading="lazy"
-            className="block h-auto w-full"
-          />
-        </picture>
+        {/* An SVG gains nothing from the image optimizer. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={diagram.dark}
+          alt={diagram.alt}
+          width={diagram.width}
+          height={diagram.height}
+          loading="lazy"
+          className="block h-auto w-full"
+        />
       </div>
       {diagram.interactive ? (
         <figcaption className="mt-3 text-sm text-[var(--muted)]">
