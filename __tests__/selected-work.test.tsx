@@ -16,6 +16,7 @@ const hubData = {
   repos: [
     app("voice-helper", "2026-11-25T00:00:00Z"),
     app("security-watch", "2026-11-01T00:00:00Z"),
+    app("potluck", "2026-10-20T00:00:00Z"),
     app("trafficflow", "2026-10-15T00:00:00Z"),
     app("research-compass", "2026-10-01T00:00:00Z"),
     {
@@ -53,21 +54,21 @@ async function renderWork() {
 }
 
 describe("SelectedWork", () => {
-  it("shows six projects: three case studies, EtenMall, the chosen apps, then the rest of the hub", async () => {
+  it("shows six projects: two case studies, EtenMall, the chosen apps, then the rest of the hub", async () => {
     const section = await renderWork();
 
     const headings = within(section).getAllByRole("heading", { level: 3 });
-    // EtenMall comes after the case studies; TrafficFlow and Security Watch
-    // are chosen, in that order, ahead of newer and featured hub apps.
+    // EtenMall comes after the case studies; Potluck, TrafficFlow
+    // and Security Watch are chosen, in that order, ahead of newer and featured hub apps.
     expect(headings.map((heading) => heading.textContent)).toEqual([
       "ShopAccess AI",
-      "Triage360",
       "Horizon Desk",
       "EtenMall",
+      "Potluck",
       "TrafficFlow",
       "Security Watch",
     ]);
-    for (const name of ["Streetwise", "Research Compass", "New Idea", "Brain Games Arcade"]) {
+    for (const name of ["Streetwise", "Triage360", "Research Compass", "New Idea", "Brain Games Arcade"]) {
       expect(within(section).queryByRole("heading", { name })).not.toBeInTheDocument();
     }
   });
@@ -88,19 +89,19 @@ describe("SelectedWork", () => {
   it("links case studies and hub apps to their own pages, with chips", async () => {
     const section = await renderWork();
 
-    expect(within(section).getByRole("link", { name: "Read the Triage360 case study" })).toHaveAttribute(
+    expect(within(section).getByRole("link", { name: "Read the Horizon Desk case study" })).toHaveAttribute(
       "href",
-      "/projects/triage360",
+      "/projects/horizon-desk",
     );
     expect(
       within(section).getByRole("link", { name: "TrafficFlow: read more and try it" }),
     ).toHaveAttribute("href", "/apps/trafficflow");
 
-    const security = within(section)
-      .getByRole("link", { name: "Security Watch: read more and try it" })
+    const potluck = within(section)
+      .getByRole("link", { name: "Potluck: read more and try it" })
       .closest("article") as HTMLElement;
-    expect(within(security).getByText("Python · Computer vision")).toBeInTheDocument();
-    expect(within(security).getByText("Nov 2026")).toBeInTheDocument();
+    expect(within(potluck).getByText("Web · Collaboration")).toBeInTheDocument();
+    expect(within(potluck).getByText("Dec 2026")).toBeInTheDocument();
   });
 
   it("opens EtenMall's public demo in a new tab and labels it in development", async () => {
@@ -124,15 +125,15 @@ describe("SelectedWork", () => {
     const section = await renderWork();
 
     const toggle = within(section).getByRole("button", {
-      name: "Show summary of Triage360",
+      name: "Show summary of Horizon Desk",
     });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     await user.click(toggle);
     expect(
-      screen.getByRole("button", { name: "Hide summary of Triage360" }),
+      screen.getByRole("button", { name: "Hide summary of Horizon Desk" }),
     ).toHaveAttribute("aria-expanded", "true");
     expect(
-      within(section).getByText(/multi-domain support triage system/i),
+      within(section).getByText(/three-person team at SteelHacks XIII/i),
     ).toBeVisible();
   });
 });

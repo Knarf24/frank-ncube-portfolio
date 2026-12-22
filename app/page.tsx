@@ -4,8 +4,8 @@ import { getHubProjects, HUB_URL } from "@/lib/hub-projects";
 import { getFeaturedProjects } from "@/lib/project-utils";
 import { siteConfig } from "@/lib/site-config";
 
-const SHOWCASE_CASE_STUDIES = ["shopaccess-ai", "triage360", "horizon-desk"];
-const SHOWCASE_APPS = ["trafficflow", "security-watch"];
+const SHOWCASE_CASE_STUDIES = ["shopaccess-ai", "horizon-desk"];
+const SHOWCASE_APPS = ["potluck", "trafficflow", "security-watch"];
 
 export default async function Home() {
   const caseStudies = getFeaturedProjects().filter((project) =>

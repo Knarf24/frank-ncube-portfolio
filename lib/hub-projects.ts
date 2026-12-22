@@ -30,6 +30,7 @@ const SCREENSHOTS = new Set([
   "driver-drowsiness-alert",
   "face-attendance",
   "gesture-kiosk",
+  "potluck",
   "research-compass",
   "security-watch",
   "ship-log",

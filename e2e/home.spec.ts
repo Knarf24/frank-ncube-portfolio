@@ -174,13 +174,12 @@ test('homepage lists projects in the recruiter-facing order', async ({
 }) => {
   await page.goto('/classic')
 
-  // The six strongest: three case studies, then three live apps. The rest
+  // The six strongest: two case studies, then four live apps. The rest
   // are on the Project Hub.
   const headings = await page.locator('section#work h3').allTextContents()
   expect(headings).toHaveLength(6)
-  expect(headings.slice(0, 3)).toEqual([
+  expect(headings.slice(0, 2)).toEqual([
     'ShopAccess AI',
-    'Triage360',
     'Horizon Desk',
   ])
   await expect(

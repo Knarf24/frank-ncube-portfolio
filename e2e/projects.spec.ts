@@ -203,10 +203,9 @@ test('homepage leads with ShopAccess AI and moves Streetwise to the archive', as
   const work = page.locator('#work')
   const titles = await work.getByRole('heading', { level: 3 }).allTextContents()
 
-  // The live apps from the Project Hub follow the three case studies.
-  expect(titles.slice(0, 3)).toEqual([
+  // The live apps from the Project Hub follow the two case studies and EtenMall.
+  expect(titles.slice(0, 2)).toEqual([
     'ShopAccess AI',
-    'Triage360',
     'Horizon Desk',
   ])
 
