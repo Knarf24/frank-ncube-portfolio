@@ -6,11 +6,11 @@ import { getHubProjects, HUB_URL } from "@/lib/hub-projects";
 import { etenMall } from "@/data/etenmall";
 import { getFeaturedProjects } from "@/lib/project-utils";
 
-// The homepage shows only the strongest work: three case studies, EtenMall
-// (in development, with a public demo) and two live apps. The full catalogue
+// The homepage shows only the strongest work: two case studies, EtenMall
+// (in development, with a public demo) and three live apps. The full catalogue
 // lives on the Project Hub.
-const SHOWCASE_CASE_STUDIES = ["shopaccess-ai", "triage360", "horizon-desk"];
-const SHOWCASE_APPS = ["potluck", "trafficflow"];
+const SHOWCASE_CASE_STUDIES = ["shopaccess-ai", "horizon-desk"];
+const SHOWCASE_APPS = ["potluck", "trafficflow", "security-watch"];
 const SHOWCASE_SIZE = 6;
 
 export async function SelectedWork() {

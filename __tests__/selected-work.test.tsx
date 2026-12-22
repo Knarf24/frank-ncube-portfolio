@@ -54,21 +54,21 @@ async function renderWork() {
 }
 
 describe("SelectedWork", () => {
-  it("shows six projects: three case studies, EtenMall, the chosen apps, then the rest of the hub", async () => {
+  it("shows six projects: two case studies, EtenMall, the chosen apps, then the rest of the hub", async () => {
     const section = await renderWork();
 
     const headings = within(section).getAllByRole("heading", { level: 3 });
-    // EtenMall comes after the case studies; Potluck and TrafficFlow
-    // are chosen, in that order, ahead of newer and featured hub apps.
+    // EtenMall comes after the case studies; Potluck, TrafficFlow
+    // and Security Watch are chosen, in that order, ahead of newer and featured hub apps.
     expect(headings.map((heading) => heading.textContent)).toEqual([
       "ShopAccess AI",
-      "Triage360",
       "Horizon Desk",
       "EtenMall",
       "Potluck",
       "TrafficFlow",
+      "Security Watch",
     ]);
-    for (const name of ["Streetwise", "Security Watch", "Research Compass", "New Idea", "Brain Games Arcade"]) {
+    for (const name of ["Streetwise", "Triage360", "Research Compass", "New Idea", "Brain Games Arcade"]) {
       expect(within(section).queryByRole("heading", { name })).not.toBeInTheDocument();
     }
   });
@@ -89,9 +89,9 @@ describe("SelectedWork", () => {
   it("links case studies and hub apps to their own pages, with chips", async () => {
     const section = await renderWork();
 
-    expect(within(section).getByRole("link", { name: "Read the Triage360 case study" })).toHaveAttribute(
+    expect(within(section).getByRole("link", { name: "Read the Horizon Desk case study" })).toHaveAttribute(
       "href",
-      "/projects/triage360",
+      "/projects/horizon-desk",
     );
     expect(
       within(section).getByRole("link", { name: "TrafficFlow: read more and try it" }),
@@ -125,15 +125,15 @@ describe("SelectedWork", () => {
     const section = await renderWork();
 
     const toggle = within(section).getByRole("button", {
-      name: "Show summary of Triage360",
+      name: "Show summary of Horizon Desk",
     });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     await user.click(toggle);
     expect(
-      screen.getByRole("button", { name: "Hide summary of Triage360" }),
+      screen.getByRole("button", { name: "Hide summary of Horizon Desk" }),
     ).toHaveAttribute("aria-expanded", "true");
     expect(
-      within(section).getByText(/multi-domain support triage system/i),
+      within(section).getByText(/three-person team at SteelHacks XIII/i),
     ).toBeVisible();
   });
 });

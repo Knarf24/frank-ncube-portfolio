@@ -61,7 +61,7 @@ The terminal includes a visible help guide, clickable quick-start commands, unkn
 
 ### Selected projects and Project Hub
 
-The terminal's `projects` command uses the same curated homepage selection as the previous portfolio: three case studies (ShopAccess AI, Triage360 and Horizon Desk), EtenMall, and two live applications selected from the Project Hub feed. It does not turn the homepage into a full project catalogue.
+The terminal's `projects` command uses the same curated homepage selection as the previous portfolio: two case studies (ShopAccess AI and Horizon Desk), EtenMall, and three live applications (Potluck, TrafficFlow and Security Watch) selected from the Project Hub feed. It does not turn the homepage into a full project catalogue.
 
 The `hub` command and the sidebar link open Project Hub in a new tab. Project Hub remains the growing catalogue. The portfolio reads its `projects.json` feed through `lib/hub-projects.ts`, re-fetching at most every six hours and falling back to the GitHub API if the feed is unavailable. New eligible public repositories can appear without manually adding them to the curated homepage. Eligibility requires a public, non-archived, non-fork repository with a description and Website URL; the `featured` topic sorts an app first and `hide-from-showcase` excludes it.
 
