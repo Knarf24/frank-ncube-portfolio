@@ -244,7 +244,7 @@ test("Livingstone College logo stays decorative beside the visible institution n
   ).toBeVisible();
 });
 
-test("technical toolkit marquee keeps technology names accessible and hides the decorative visual", async ({
+test("technical toolkit logos are decorative and every name is real text", async ({
   page,
 }) => {
   await page.goto("/classic");
@@ -253,15 +253,12 @@ test("technical toolkit marquee keeps technology names accessible and hides the 
     has: page.getByRole("heading", { name: "Tools I build with" }),
   });
 
-  await expect(
-    toolkitSection.getByText("Python", { exact: true }),
-  ).toBeAttached();
-  await expect(
-    toolkitSection.getByText("PostgreSQL", { exact: true }),
-  ).toBeAttached();
-
-  const marquee = toolkitSection.locator('[aria-hidden="true"]').first();
-  await expect(marquee).toHaveAttribute("aria-hidden", "true");
+  await expect(toolkitSection.getByText("Python", { exact: true })).toBeVisible();
+  await expect(toolkitSection.getByText("PostgreSQL", { exact: true })).toBeVisible();
+  await expect(toolkitSection.locator("svg").first()).toBeAttached();
+  for (const logo of await toolkitSection.locator("svg").all()) {
+    expect(await logo.evaluate((el) => el.closest('[aria-hidden="true"]') !== null)).toBe(true);
+  }
 });
 
 test("technical toolkit keeps non-logo skills visible and recruiter-readable", async ({
@@ -273,7 +270,7 @@ test("technical toolkit keeps non-logo skills visible and recruiter-readable", a
     has: page.getByRole("heading", { name: "Tools I build with" }),
   });
 
-  // Every skill group is a visible, labelled row, not only the logo marquee.
+  // Every skill group is a visible, labelled row, not only a logo.
   for (const group of ["Languages", "AI & data systems", "Currently deepening"]) {
     await expect(toolkitSection.getByText(group, { exact: true })).toBeVisible();
   }
@@ -287,28 +284,6 @@ test("technical toolkit keeps non-logo skills visible and recruiter-readable", a
   ]) {
     await expect(toolkitSection.getByText(skill, { exact: true })).toBeVisible();
   }
-});
-
-test("reduced motion swaps the technical toolkit marquee for a static grid", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/classic");
-
-  const toolkitSection = page.locator("section", {
-    has: page.getByRole("heading", { name: "Tools I build with" }),
-  });
-
-  const decorativeLayers = toolkitSection.locator('[aria-hidden="true"]');
-  const marqueeDisplay = await decorativeLayers
-    .first()
-    .evaluate((el) => getComputedStyle(el).display);
-  expect(marqueeDisplay).toBe("none");
-
-  const staticGridDisplay = await decorativeLayers
-    .nth(1)
-    .evaluate((el) => getComputedStyle(el).display);
-  expect(staticGridDisplay).not.toBe("none");
 });
 
 test("project archive filter buttons meet the 44px touch-target minimum", async ({

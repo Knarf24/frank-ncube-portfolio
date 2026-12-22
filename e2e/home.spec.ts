@@ -20,8 +20,6 @@ test('homepage presents the approved content hierarchy', async ({ page }) => {
     educationSection.getByText('Livingstone College', { exact: true }),
   ).toBeVisible()
   await expect(page.getByText('Generative AI Foundations')).toBeVisible()
-  // "Python" is conveyed to sighted users via the logo marquee and stays
-  // available to assistive technology through an always-present text list.
   await expect(
     toolkitSection.getByText('Python', { exact: true }),
   ).toBeAttached()

@@ -24,17 +24,14 @@ export async function HeroStats() {
   ];
 
   return (
-    <div className="relative z-10 -mt-12 px-5 md:px-8">
-      <ul className="mx-auto grid w-full max-w-[var(--max-width)] grid-cols-2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--card-shadow)] lg:grid-cols-4">
+    <div className="px-5 pb-16 md:px-8 md:pb-24">
+      <ul className="mx-auto grid w-full max-w-[var(--max-width)] grid-cols-2 gap-x-8 gap-y-8 border-t border-[var(--border)] pt-8 lg:grid-cols-4">
         {stats.map((stat) => (
-          <li
-            key={stat.label}
-            className="border-[var(--border)] px-5 py-5 [&:not(:last-child)]:border-b sm:px-7 lg:border-b-0 lg:[&:not(:last-child)]:border-r"
-          >
-            <p className="text-3xl font-bold tracking-tight text-[var(--text)]">
+          <li key={stat.label}>
+            <p className="journey-display text-4xl text-[var(--text)]">
               {stat.href ? <a href={stat.href} className="hover:text-[var(--accent)]">{stat.value}</a> : stat.value}
             </p>
-            <p className="mt-1 text-sm leading-5 text-[var(--muted)]">{stat.label}</p>
+            <p className="mt-1.5 max-w-[15rem] text-sm leading-5 text-[var(--muted)]">{stat.label}</p>
           </li>
         ))}
       </ul>

@@ -18,7 +18,7 @@ export function MobileMenu() {
         aria-controls="mobile-navigation"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-[#fff5de] text-[#6d1620] shadow-lg shadow-black/20 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--accent)]"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text)] transition-colors hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--accent)]"
       >
         {open ? (
           <X aria-hidden="true" size={18} strokeWidth={1.75} />
@@ -31,7 +31,7 @@ export function MobileMenu() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="absolute left-4 right-4 top-20 z-50 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3 shadow-2xl shadow-black/30"
+          className="absolute left-4 right-4 top-[4.5rem] z-50 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--card-shadow)]"
         >
           <ul className="space-y-1">
             {sectionLinks.map(([label, href]) => (

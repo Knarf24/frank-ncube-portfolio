@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Figtree, Geist_Mono, Shrikhand } from "next/font/google";
+import { Besley, Figtree, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -11,9 +11,8 @@ const figtree = Figtree({
   subsets: ["latin"],
 });
 
-const shrikhand = Shrikhand({
+const besley = Besley({
   variable: "--font-display",
-  weight: "400",
   subsets: ["latin"],
 });
 
@@ -42,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body
-        className={`${figtree.variable} ${shrikhand.variable} ${geistMono.variable} ${figtree.className} flex min-h-full flex-col`}
+        className={`${figtree.variable} ${besley.variable} ${geistMono.variable} ${figtree.className} flex min-h-full flex-col`}
       >
         <SiteHeader />
         {children}

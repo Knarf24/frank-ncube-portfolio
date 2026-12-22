@@ -1,77 +1,44 @@
 import Image from "next/image";
 import { achievements } from "@/data/achievements";
 import { education } from "@/data/education";
-import { SectionHeading } from "@/components/section-heading";
+import { Chapter } from "@/components/section-heading";
 
 export function EducationAchievements() {
   return (
-    <section id="education" className="scroll-mt-24 px-5 py-16 sm:py-24 md:px-8">
-      <div className="mx-auto w-full max-w-[var(--max-width)]">
-        <SectionHeading eyebrow="Education" title="Education & achievements" sign />
-
-        <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-8">
-          <div className="journey-ticket p-6 sm:p-8">
-            <p className="text-sm font-bold text-[var(--accent)]">
-              {education.graduation}
-            </p>
-            <div className="mt-3 flex items-center gap-3">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 sm:h-12 sm:w-12">
-                <Image
-                  src="/logos/livingstone-college.png"
-                  alt=""
-                  aria-hidden="true"
-                  width={64}
-                  height={64}
-                  className="h-full w-full object-contain"
-                />
-              </span>
-              <h3 className="font-[family-name:var(--font-display)] text-3xl leading-tight text-[var(--text)] sm:text-4xl">
-                {education.institution}
-              </h3>
-            </div>
-            <p className="mt-2 text-base text-[var(--muted)]">{education.degree}</p>
-
-            <p className="mt-5 text-sm text-[var(--muted)]">
-              GPA <span className="text-[var(--text)]">{education.gpa}</span>
-            </p>
-
-            <ul
-              className="mt-6 flex flex-wrap gap-2"
-              aria-label="Relevant coursework"
-            >
-              {education.coursework.map((course) => (
-                <li
-                  key={course}
-                  className="rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs text-[var(--muted)]"
-                >
-                  {course}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="journey-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold text-[var(--text)]">
-              Achievements
-            </h3>
-
-            <ul className="mt-4 divide-y divide-[var(--border)]">
-              {achievements.map((achievement) => (
-                <li key={achievement.title} className="py-4">
-                  <p className="text-base font-medium text-[var(--text)]">
-                    {achievement.title}
-                  </p>
-                  <p className="mt-1 text-sm text-[var(--muted)]">
-                    {[achievement.issuer, achievement.status ?? achievement.year]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <Chapter id="education" title="Education & achievements">
+      <div className="flex items-start gap-5">
+        <Image
+          src="/logos/livingstone-college.png"
+          alt=""
+          aria-hidden="true"
+          width={64}
+          height={64}
+          className="h-14 w-14 shrink-0 object-contain"
+        />
+        <div>
+          <h3 className="text-2xl font-semibold tracking-tight">{education.institution}</h3>
+          <p className="mt-1 text-base text-[var(--muted)]">
+            {education.degree} · {education.graduation} · GPA {education.gpa}
+          </p>
         </div>
       </div>
-    </section>
+      <ul aria-label="Relevant coursework" className="mt-6 grid gap-x-8 gap-y-2 text-base sm:grid-cols-2">
+        {education.coursework.map((course) => (
+          <li key={course}>{course}</li>
+        ))}
+      </ul>
+
+      <h3 className="mt-12 text-lg font-semibold">Achievements</h3>
+      <ul className="mt-3 grid gap-x-8 border-t border-[var(--border)] sm:grid-cols-2">
+        {achievements.map((achievement) => (
+          <li key={achievement.title} className="border-b border-[var(--border)] py-4">
+            <p className="font-medium">{achievement.title}</p>
+            <p className="mt-0.5 text-sm text-[var(--muted)]">
+              {[achievement.issuer, achievement.status ?? achievement.year].filter(Boolean).join(" · ")}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Chapter>
   );
 }

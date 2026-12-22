@@ -67,10 +67,13 @@ The `hub` command and the sidebar link open Project Hub in a new tab. Project Hu
 
 ### The train journey (`/classic`)
 
-`/classic` is a trip from Zimbabwe to the USA through painted scenes. The train leaves Victoria Falls, where the water moves, and crosses the savanna. A plane carries the trip over the Atlantic. The train then runs on through the Carolina hills and a treehouse in the forest to a station at night. The scenery is decorative (`aria-hidden`) and fixed behind the page; every word and link is ordinary page content on solid cards, so the page reads the same without JavaScript or with reduced motion.
+`/classic` is a trip from Zimbabwe to the USA. Painted scenes and reading take turns: Victoria Falls, where the water moves, then a sheet about me; a plane over the Atlantic, then education and work; the Carolina hills, then projects and tools; a treehouse in the forest, then contact; and a station at night.
 
-- `components/journey/journey-stage.tsx` — the scenes, train and treehouse, moved by scroll position. Each scene names the section it starts at, and its artwork loads shortly before it is needed.
-- `components/journey/journey-stops.tsx` — the departure from Victoria Falls and the flight, two stops with only a sign so the scenery has the screen to itself.
+Three depths keep them apart. The paintings are fixed at the back, solid sheets of content slide over them, and the train runs in its own lane along the foot of the screen, in front of both. Text scrolls out of sight at the top of the lane, so nothing ever covers the train; `e2e/journey.spec.ts` walks the page and checks that. The scenery is decorative (`aria-hidden`) and every word and link is ordinary page content, so the page reads the same without JavaScript or with reduced motion.
+
+- `components/journey/sheet.tsx` — a sheet of content with the train's lane at its foot. New sections go inside one.
+- `components/journey/journey-stage.tsx` — the paintings, train, plane and treehouse, moved by scroll position. Artwork loads shortly before it is needed.
+- `components/journey/journey-stops.tsx` — the open stretches between sheets. Each names its painting with `data-scene-from`. Text in one is marked `data-in-scene`, which keeps it hidden until it is clear of the train and plane.
 - `components/journey/treehouse-stop.tsx` — the stop where the train runs through the treehouse. "Step inside" opens Project Hub, which is drawn as the inside of the same treehouse and links back to `/classic#treehouse`. Keep that id.
 - `app/classic/journey.css` — the page's palette and scenery styles.
 - `public/images/journey/` — the painted artwork, each with a `-small` size for phones. Both are served as they are, without the image optimizer.

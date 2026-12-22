@@ -1,32 +1,35 @@
-type SectionHeadingProps = {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  align?: "left" | "center";
-  // On the painted classic page a heading outside a card sits on its own sign.
-  sign?: boolean;
-};
+import type { ReactNode } from "react";
 
-export function SectionHeading({
-  eyebrow,
+// Every section on the classic page shares one frame: the heading in a left
+// column and the content in a wide right column, lined up from sheet to sheet.
+export function Chapter({
+  id,
   title,
-  description,
-  align = "left",
-  sign = false,
-}: SectionHeadingProps) {
+  intro,
+  children,
+}: {
+  id?: string;
+  title: string;
+  intro?: string;
+  children: ReactNode;
+}) {
   return (
-    <div
-      className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""} ${sign ? "journey-card journey-sign" : ""}`}
-    >
-      <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">{eyebrow}</p>
-      <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl leading-[1.08] text-[var(--text)] text-balance md:text-5xl">
+    <section id={id} className="px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto grid w-full max-w-[var(--max-width)] gap-x-14 gap-y-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <SectionHeading title={title} intro={intro} />
+        <div>{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export function SectionHeading({ title, intro }: { title: string; intro?: string }) {
+  return (
+    <div className="max-w-2xl">
+      <h2 className="journey-display text-3xl leading-[1.15] text-[var(--text)] text-balance md:text-[2.125rem]">
         {title}
       </h2>
-      {description ? (
-        <p className="mt-4 text-base leading-7 text-[var(--muted)]">
-          {description}
-        </p>
-      ) : null}
+      {intro ? <p className="mt-3 text-base leading-7 text-[var(--muted)]">{intro}</p> : null}
     </div>
   );
 }

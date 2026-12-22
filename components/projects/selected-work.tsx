@@ -87,21 +87,14 @@ export async function SelectedWork() {
   ];
 
   return (
-    <section id="work" className="scroll-mt-24 px-5 py-16 sm:py-24 md:px-8">
+    <section id="work" className="px-5 pb-14 pt-20 md:px-8 md:pb-20 md:pt-28">
       <div className="mx-auto w-full max-w-[var(--max-width)]">
-        <div className="journey-card journey-sign is-centered max-w-2xl text-center">
-          <SectionHeading
-            eyebrow="Selected work"
-            title="Projects built around real problems."
-            align="center"
-          />
-          <p className="mt-4 text-base leading-7 text-[var(--muted)]">
-            In-depth case studies and live apps you can try in your browser.
-            Open any card for the full write-up.
-          </p>
-        </div>
+        <SectionHeading
+          title="Projects built around real problems."
+          intro="Case studies and live apps. Open any one for the full write-up."
+        />
 
-        <div id="live-apps" className="mt-10 grid scroll-mt-24 gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div id="live-apps" className="mt-10 grid gap-x-7 gap-y-11 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(({ item, slug }) => (
             <WorkCard
               key={item.key}
@@ -111,20 +104,17 @@ export async function SelectedWork() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+        <div className="mt-12 flex flex-wrap gap-3">
           <a
             href={HUB_URL}
             target="_blank"
             rel="noreferrer"
             aria-label="See all projects on the Project Hub (opens in a new tab)"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--accent)] px-7 text-sm font-semibold text-[var(--on-accent)] shadow-[var(--card-shadow)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="journey-button"
           >
-            See all projects <span aria-hidden="true" className="ml-1.5">↗</span>
+            See all projects
           </a>
-          <Link
-            href="/projects"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent-line)] hover:text-[var(--accent)]"
-          >
+          <Link href="/projects" className="journey-button-quiet">
             View all case studies
           </Link>
         </div>

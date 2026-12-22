@@ -21,8 +21,8 @@ export type WorkItem = {
   image?: { src: string; alt: string; objectPosition?: string } | null;
 };
 
-// One card in the "Selected work" grid: picture, title, category and date
-// chips, and a chevron that expands a short summary in place. The picture and
+// One card in the "Selected work" grid: picture, title, category and
+// date, and a chevron that expands a short summary in place. The picture and
 // title open the project's own page.
 function CardLink({
   item,
@@ -57,13 +57,13 @@ export function WorkCard({ item, visual }: { item: WorkItem; visual?: ReactNode 
   return (
     <article
       data-work-kind={item.kind}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--card-shadow)] transition-[transform,border-color] duration-300 motion-safe:hover:-translate-y-1 hover:border-[var(--accent-line)]"
+      className="group flex flex-col"
     >
       <CardLink
         item={item}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-[16/10] overflow-hidden bg-[var(--surface-elevated)]"
+        className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]"
       >
         {item.image ? (
           <Image
@@ -89,7 +89,7 @@ export function WorkCard({ item, visual }: { item: WorkItem; visual?: ReactNode 
         </span>
       </CardLink>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col pt-4">
         <h3 className="text-lg font-semibold leading-snug text-[var(--text)]">
           <CardLink
             item={item}
@@ -106,15 +106,10 @@ export function WorkCard({ item, visual }: { item: WorkItem; visual?: ReactNode 
           </CardLink>
         </h3>
 
-        <div className="mt-3 flex items-start justify-between gap-3">
-          <ul className="flex flex-wrap gap-1.5" aria-label="Category and date">
+        <div className="mt-1 flex items-center justify-between gap-3">
+          <ul className="flex flex-wrap gap-x-4 text-sm text-[var(--muted)]" aria-label="Category and date">
             {[item.category, item.date].filter(Boolean).map((chip) => (
-              <li
-                key={chip}
-                className="rounded-full border border-[var(--border)] bg-[var(--chip)] px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-[var(--muted)]"
-              >
-                {chip}
-              </li>
+              <li key={chip}>{chip}</li>
             ))}
           </ul>
           <button
@@ -133,7 +128,7 @@ export function WorkCard({ item, visual }: { item: WorkItem; visual?: ReactNode 
           </button>
         </div>
 
-        <div id={summaryId} hidden={!open} className="mt-4">
+        <div id={summaryId} hidden={!open} className="mt-2">
           <p className="text-sm leading-6 text-[var(--muted)]">{item.summary}</p>
           <CardLink
             item={item}

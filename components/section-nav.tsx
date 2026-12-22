@@ -45,11 +45,8 @@ export function SectionNav() {
   }, [pathname]);
 
   return (
-    <nav
-      aria-label="Primary navigation"
-      className="pointer-events-auto hidden rounded-xl bg-[#fff5de] px-4 shadow-lg shadow-black/20 max-lg:mx-auto md:block"
-    >
-      <ul className="relative flex items-stretch text-sm font-semibold text-[#2b1a24] before:absolute before:inset-x-6 before:top-[0.8rem] before:h-1 before:rounded-full before:bg-[#dfc793]">
+    <nav aria-label="Primary navigation" className="hidden h-full max-lg:mx-auto md:block">
+      <ul className="relative flex h-full items-stretch text-sm font-medium before:absolute before:inset-x-9 before:top-[1.55rem] before:h-px before:bg-[var(--border)]">
         {sectionLinks.map(([label, href, id]) => {
           const isActive = pathname === "/classic" && active === id;
           return (
@@ -57,13 +54,13 @@ export function SectionNav() {
               <Link
                 href={href}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative flex min-h-12 flex-col items-center justify-end gap-0.5 px-2.5 pb-1.5 pt-1 transition-colors hover:text-[#a92a22] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:[outline-color:#a92a22] lg:px-3 ${
-                  isActive ? "text-[#a92a22]" : ""
+                className={`relative flex h-full flex-col items-center justify-end gap-1 px-2.5 pb-2.5 transition-colors hover:text-[var(--accent)] focus-visible:-outline-offset-2 lg:px-3.5 ${
+                  isActive ? "text-[var(--accent)]" : "text-[var(--muted)]"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`h-4 w-4 rounded-full border-[3px] border-[#a92a22] ${isActive ? "bg-[#a92a22]" : "bg-[#fff5de]"}`}
+                  className={`h-2.5 w-2.5 rounded-full border-2 ${isActive ? "border-[var(--accent)] bg-[var(--accent)]" : "border-[var(--muted)] bg-[var(--surface)]"}`}
                 />
                 {label}
               </Link>

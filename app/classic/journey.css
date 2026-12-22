@@ -1,60 +1,81 @@
-/* The Journey: painted scenery and train behind the classic portfolio. The
-   scenes have their own light, so this page keeps one palette in both themes. */
-.journey {
-  --background: #fff8e7;
-  --surface: #fff5de;
-  --surface-elevated: #f6e4bd;
-  --text: #2b1a24;
-  --muted: #604a54;
-  --border: #dfc793;
-  --accent: #a92a22;
-  --accent-strong: #861d17;
-  --accent-soft: #fbe0c8;
-  --accent-line: rgba(169, 42, 34, 0.5);
-  --chip: #f6e4bd;
+/* The Journey: the classic portfolio as a train ride. Paintings at the back,
+   solid sheets of content sliding over them, and the train in a lane of its own
+   in front of both. The paintings have their own light, so this page keeps one
+   palette in both themes. */
+:root:has(.journey) {
+  --background: #ffffff;
+  --surface: #f4f4ef;
+  --surface-elevated: #e9eae3;
+  --text: #1d2a2a;
+  --muted: #55625f;
+  --border: #d3d6cd;
+  --accent: #1f5b57;
+  --accent-strong: #164441;
+  --accent-soft: #dde8e3;
+  --accent-line: rgba(31, 91, 87, 0.45);
+  --chip: #e9eae3;
   --on-accent: #ffffff;
-  --card-shadow: 0 16px 44px rgba(20, 10, 16, 0.3);
+  --card-shadow: 0 12px 32px rgba(14, 26, 28, 0.22);
   color-scheme: light;
+  scroll-padding-top: 4rem;
+  scroll-padding-bottom: 7.5rem;
+}
+.journey {
+  --train: clamp(300px, 33vw, 620px);
+  --rail: clamp(15px, 1.7vw, 30px);
+  --lane: calc(var(--train) * 0.1637 + var(--rail) * 0.8 + 14px);
   color: var(--text);
   overflow-x: clip;
 }
 .journey > main,
 .journey > footer { position: relative; z-index: 1; }
-.journey > footer { background: var(--surface); }
+.journey > footer { background: #16262a; border-color: #2c4145; }
+.journey > footer * { color: #cfd9d4; }
 
-.journey-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
-.journey-card { background: var(--surface); border-radius: 16px; box-shadow: var(--card-shadow); }
-.journey-sign { width: fit-content; max-width: 100%; padding: 1.4rem 1.75rem 1.5rem; }
-.journey-sign.is-centered { margin-inline: auto; }
-
-/* A train ticket: punched edge and a tear line. */
-.journey-ticket {
-  position: relative;
-  padding-left: 4.25rem !important;
-  border-radius: 16px;
-  background: var(--surface);
-  -webkit-mask: radial-gradient(circle 11px at 0 22px, #0000 97%, #000) 0 0 / 100% 44px;
-  mask: radial-gradient(circle 11px at 0 22px, #0000 97%, #000) 0 0 / 100% 44px;
+.journey-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; }
+.journey-card { background: var(--surface); border-radius: 14px; box-shadow: var(--card-shadow); }
+.journey-button,
+.journey-button-quiet {
+  display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0 1.25rem;
+  border-radius: 8px; border: 1px solid var(--accent); font-size: 0.9375rem; font-weight: 600; transition: background-color 0.15s, border-color 0.15s;
 }
-.journey-ticket::before { content: ""; position: absolute; inset-block: 0; left: 2.4rem; border-left: 3px dashed var(--border); }
+.journey-button { background: var(--accent); color: var(--on-accent); }
+.journey-button:hover { background: var(--accent-strong); }
+.journey-button-quiet { border-color: var(--border); color: var(--text); }
+.journey-button-quiet:hover { border-color: var(--accent); color: var(--accent); }
 
-/* A departure board: the one dark surface, for roles and direct contact. */
-.journey-board {
-  --surface: #1f2430;
-  --text: #fdf3da;
-  --muted: #d3cdbf;
-  --border: #434b60;
-  --accent: #ffc14d;
-  --chip: #2c3344;
-  background: #1f2430;
-  color: var(--text);
-  border-radius: 16px;
-  box-shadow: var(--card-shadow);
+/* Sheets and the lane at their foot. */
+.journey-sheet { background: var(--surface); color: var(--text); min-height: 100vh; min-height: 100svh; }
+.journey-night {
+  --background: #1d3136;
+  --surface: #16262a;
+  --surface-elevated: #20363b;
+  --text: #eef2ec;
+  --muted: #a9bab6;
+  --border: #34494e;
+  --accent: #a8cfc3;
+  --accent-strong: #c3e0d7;
+  --accent-soft: #24403f;
+  --accent-line: rgba(168, 207, 195, 0.5);
+  --on-accent: #12211f;
 }
+.journey-lane { position: sticky; bottom: 0; z-index: 2; height: var(--lane); background: var(--surface); pointer-events: none; }
+.journey-lane::before { content: ""; position: absolute; inset: auto 0 100%; height: 36px; background: linear-gradient(to top, var(--surface), transparent); }
 
-.journey-stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #f2a65a; --rail: max(26px, 3.6vw); }
-.journey-scene { position: absolute; inset: 0 -12% 0 0; will-change: transform, opacity; }
-.journey-scene img { object-fit: cover; object-position: 50% 100%; }
+/* Keyboard focus always shows what it lands on. */
+.journey [data-in-scene]:focus-within { opacity: 1 !important; }
+
+/* The one line of text in an open scene. */
+.journey-place { width: fit-content; max-width: 100%; border-radius: 10px; background: var(--surface); padding: 0.8rem 1.15rem 0.85rem; box-shadow: var(--card-shadow); }
+.journey-place strong { display: block; font: 600 1.25rem/1.3 var(--font-display); letter-spacing: -0.01em; }
+.journey-place span { font-size: 0.9375rem; color: var(--muted); }
+
+.journey-stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.journey-scene { position: absolute; inset: 0; background: #16262a; }
+.journey-scene > img { object-fit: cover; object-position: 50% 100%; }
+/* The station stands on the track, so it goes up with it as the footer arrives. */
+.journey-scene[data-scene="station"] { transform: translate3d(0, calc(-1 * var(--lift, 0px)), 0); }
+.journey-scene[data-scene="station"] > img { object-position: 82% 100%; }
 /* Victoria Falls: the picture keeps its shape, so the moving water stays on it. */
 .journey-falls { position: absolute; left: 50%; bottom: 0; width: max(100%, 177.2vh); aspect-ratio: 2200 / 1242; transform: translateX(-50%); }
 .journey-water {
@@ -63,77 +84,71 @@
 }
 .journey-water i {
   position: absolute; inset: -60% 0 0; background: url(/images/journey/falls-streaks.webp) 0 0 / auto 40%;
-  animation: journey-fall 1.7s linear infinite; opacity: 0.8;
+  animation: journey-fall 2.1s linear infinite; opacity: 0.7;
 }
-.journey-water i:nth-child(2) { background-position: 37% 0; transform: scaleX(-1); animation-name: journey-fall-back; animation-duration: 2.6s; opacity: 0.55; }
+.journey-water i:nth-child(2) { background-position: 37% 0; transform: scaleX(-1); animation-name: journey-fall-back; animation-duration: 3.1s; opacity: 0.45; }
 .journey-mist {
   position: absolute; left: 4%; bottom: 14%; width: 52%; height: 40%; background: url(/images/journey/mist.webp) 0 0 / 100% 100%;
-  animation: journey-mist 9s ease-in-out infinite;
+  animation: journey-mist 11s ease-in-out infinite;
 }
-.journey-mist:nth-of-type(2) { left: 34%; bottom: 20%; animation-delay: -3s; animation-duration: 11s; }
-.journey-mist:nth-of-type(3) { left: 60%; bottom: 14%; animation-delay: -6s; animation-duration: 10s; }
+.journey-mist:nth-of-type(2) { left: 34%; bottom: 20%; animation-delay: -3s; animation-duration: 13s; }
+.journey-mist:nth-of-type(3) { left: 60%; bottom: 14%; animation-delay: -6s; animation-duration: 12s; }
 
-/* The flight: the plane passes behind a nearer bank of cloud. */
-.journey-sky { position: absolute; inset: 0; }
+/* The flight: the plane has the open sky, and only cloud passes below it. */
+.journey-sky { position: absolute; inset: 0; visibility: hidden; }
 .journey-plane {
-  position: absolute; left: 0; top: 36vh; width: min(58vw, 1000px); will-change: transform;
-  transform: translate3d(var(--plane-x, 0), var(--plane-y, 0), 0) rotate(var(--plane-tilt, 0));
+  position: absolute; left: 0; top: max(34vh, 12.5rem); width: min(50vw, 900px); will-change: transform;
+  transform: translate3d(var(--plane-x, -60vw), var(--plane-y, 0), 0) rotate(var(--plane-tilt, 0));
 }
-.journey-plane img { display: block; width: 100%; height: auto; animation: journey-float 3.2s ease-in-out infinite alternate; }
+.journey-plane img { display: block; width: 100%; height: auto; animation: journey-float 3.6s ease-in-out infinite alternate; }
 .journey-clouds {
-  position: absolute; left: 0; bottom: -4vh; width: 160vw; height: 34vh; will-change: transform;
+  position: absolute; left: 0; bottom: -6vh; width: 150vw; height: 26vh; will-change: transform;
   background: url(/images/journey/clouds.webp) 0 100% / 100% 100%; transform: translate3d(var(--cloud-x, 0), 0, 0);
 }
-.journey-stop-sign {
-  background: #1f2430; color: #fdf3da; border-radius: 12px; padding: 1rem 1.5rem 1.1rem; font-size: 1.0625rem; box-shadow: var(--card-shadow);
-}
-.journey-stop-sign strong { display: block; font: 400 clamp(1.6rem, 3.4vw, 2.5rem)/1.15 var(--font-display); color: #ffc14d; margin-bottom: 0.25rem; }
-.journey-rail {
-  position: absolute; inset: auto 0 var(--footer, 0px); height: var(--rail);
-  background: url(/images/journey/rail.webp) var(--rail-x, 0) 0 / auto 100% repeat-x; transform: translate3d(0, var(--sink, 0), 0);
-}
-.journey-train {
-  position: absolute; left: 3vw; bottom: calc(var(--rail) * 0.8 + var(--footer, 0px)); width: min(60vw, 1100px);
-  transform: translate3d(var(--train-x, 0), var(--sink, 0), 0);
-}
-.journey-train img { display: block; width: 100%; height: auto; animation: journey-bob 0.5s ease-in-out infinite alternate; }
+
+/* The lane. */
+.journey-front { position: fixed; inset: auto 0 0; z-index: 3; height: var(--lane); pointer-events: none; transform: translate3d(0, calc(var(--sink, 0px) - var(--lift, 0px)), 0); }
+.journey-rail { position: absolute; inset: auto 0 0; height: var(--rail); background: url(/images/journey/rail.webp) var(--rail-x, 0) 0 / auto 100% repeat-x; }
+.journey-train { position: absolute; left: 0; bottom: calc(var(--rail) * 0.8); width: var(--train); transform-origin: 0 100%; transform: translate3d(var(--train-x, 3vw), 0, 0) scale(var(--train-scale, 1.55)); }
+.journey-train > div { animation: journey-bob 0.6s ease-in-out infinite alternate; }
+.journey-train img { display: block; width: 100%; height: auto; }
 .journey-train i {
   position: absolute; left: 91.5%; top: -4%; width: 3%; aspect-ratio: 1; border-radius: 50%;
-  background: #fff; opacity: 0; filter: blur(6px); animation: journey-puff 2.4s linear infinite;
+  background: #dfe5e2; opacity: 0; filter: blur(4px); animation: journey-puff 2.8s linear infinite;
 }
-.journey-train i:nth-child(2) { animation-delay: 0.8s; }
-.journey-train i:nth-child(3) { animation-delay: 1.6s; }
-.journey-tree {
-  position: absolute; bottom: calc(var(--rail) * 0.55); right: 4vw; height: min(94vh, 78vw); aspect-ratio: 1432 / 1957;
-  container-type: inline-size; will-change: transform;
-}
+.journey-train i:nth-child(2) { animation-delay: 0.9s; }
+.journey-train i:nth-child(3) { animation-delay: 1.8s; }
+
+/* The treehouse: its tunnel wall is behind the train, the trunk in front. */
+.journey-trunk { z-index: 4; }
+.journey-tree { position: absolute; bottom: calc(var(--rail) * 0.55); right: 5vw; height: min(88vh, 78vw); aspect-ratio: 1432 / 1957; container-type: inline-size; }
 .journey-tree img { display: block; width: 100%; height: auto; max-width: none; }
 .journey-tree .journey-tunnel { position: absolute; left: 37.01%; top: 79.71%; width: 21.65%; }
 /* Lettering on the blank sign over the tunnel. */
 .journey-tree span {
   position: absolute; left: 38.5%; top: 72.6%; width: 21%; height: 4.6%; display: grid; place-items: center;
-  font: 400 2.9cqw/1 var(--font-display); color: #ffdf9e; white-space: nowrap; text-shadow: 0 0.12em 0 #2b160a;
+  font: 600 2.7cqw/1 var(--font-display); color: #f2dcae; white-space: nowrap; text-shadow: 0 0.1em 0 #2b160a;
 }
 @keyframes journey-fall { to { transform: translateY(40%); } }
 @keyframes journey-fall-back { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateY(40%); } }
 @keyframes journey-mist {
-  0% { transform: translate(-4%, 12%) scale(0.94); opacity: 0.35; }
-  50% { transform: translate(3%, -8%) scale(1.06); opacity: 0.9; }
-  100% { transform: translate(-4%, 12%) scale(0.94); opacity: 0.35; }
+  0% { transform: translate(-4%, 12%) scale(0.94); opacity: 0.3; }
+  50% { transform: translate(3%, -8%) scale(1.06); opacity: 0.75; }
+  100% { transform: translate(-4%, 12%) scale(0.94); opacity: 0.3; }
 }
-@keyframes journey-float { to { transform: translateY(-1.2vh); } }
-@keyframes journey-bob { to { transform: translateY(-1.5px); } }
+@keyframes journey-float { to { transform: translateY(-1vh); } }
+@keyframes journey-bob { to { transform: translateY(-1px); } }
 @keyframes journey-puff {
-  0% { opacity: 0.85; transform: scale(0.6); }
-  100% { opacity: 0; transform: translate(-380%, -260%) scale(3.6); }
+  0% { opacity: 0.7; transform: scale(0.6); }
+  100% { opacity: 0; transform: translate(-300%, -110%) scale(2.6); }
 }
 @media (max-width: 767px) {
-  .journey-train { width: 150vw; left: -54vw; }
-  .journey-plane { width: 105vw; top: 40vh; }
-  .journey-clouds { width: 300vw; height: 26vh; background-image: url(/images/journey/clouds-small.webp); }
-  .journey-tree { height: min(62svh, 150vw); right: -14vw; }
-  .journey-ticket { padding-left: 3.4rem !important; }
-  .journey-ticket::before { left: 1.9rem; }
+  .journey { --train: 230px; --lane: calc(230px * 0.1637 + 15px * 0.8 + 12px); }
+  .journey-plane { width: 88vw; top: max(36vh, 12.5rem); }
+  .journey-clouds { width: 260vw; height: 20vh; background-image: url(/images/journey/clouds-small.webp); }
+  .journey-tree { height: min(56svh, 140vw); right: -30vw; }
 }
-@media (prefers-reduced-motion: reduce) { .journey-stage * { animation: none !important; transition: none !important; } }
-@media print { .journey-stage { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .journey-stage, .journey-stage *, .journey-front, .journey-front *, .journey [data-in-scene] { animation: none !important; transition: none !important; }
+}
+@media print { .journey-stage, .journey-front { display: none; } }
