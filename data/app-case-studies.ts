@@ -97,7 +97,7 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
       ],
       items: [
         "Day-ahead forecast: random forest error of 2.76 cars per 15 minutes against 2.98 for the best simple guess (7.6% less).",
-        "Next 15 minutes: 2.80 against 3.75 for \"same as the last 15 minutes\" (24% less).",
+        "Next 15 minutes: 2.80 against 3.75 for \"same as the last 15 minutes\" (25% less) and 3.70 for \"same time last week\" (24% less).",
         "Planning from any forecast cut the modelled cost by about 22% compared with a flat rota.",
       ],
     },

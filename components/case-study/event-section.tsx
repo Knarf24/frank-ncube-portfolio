@@ -40,7 +40,7 @@ export function EventSection({ event }: EventSectionProps) {
         </div>
       </figure>
 
-      <figure className="mx-auto mt-6 max-w-[16rem] md:mt-8 md:max-w-[18rem]">
+      <figure className="mx-auto mt-6 max-w-[256px] md:mt-8 md:max-w-[288px]">
         <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
           <Image
             src={team.src}

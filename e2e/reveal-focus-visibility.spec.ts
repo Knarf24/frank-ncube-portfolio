@@ -18,7 +18,7 @@ const VIEWPORTS = [
   { name: '320px', width: 320, height: 700 },
 ]
 
-const WORK_LINK = '#work a[aria-label="Read the ShopAccess AI case study"]'
+const WORK_LINK = '#work a[aria-label="ShopAccess AI: why I built it and what it does"]'
 const WORK_LAST_LINK = '#work a[href="/projects"]'
 const CONTACT_LINK = '#contact a[href^="mailto:"]'
 const CONTACT = '#contact'

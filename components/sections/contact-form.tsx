@@ -4,7 +4,7 @@ import { Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 const fieldClassName =
-  "mt-2 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-base text-[var(--text)] outline-none transition-colors placeholder:text-[var(--muted)] focus:border-[var(--accent)]";
+  "mt-2 w-full border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-base text-[var(--text)] outline-none transition-colors placeholder:text-[var(--muted)] focus:border-[var(--accent)]";
 
 // The site has no server, so sending opens the visitor's own email app with
 // the message filled in. Nothing is stored or sent anywhere else.
@@ -49,7 +49,7 @@ export function ContactForm({ email }: { email: string }) {
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="journey-button"
+          data-main className="night-plain-button"
         >
           <Send aria-hidden="true" size={16} /> Send message
         </button>

@@ -21,7 +21,7 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          backgroundColor: "#1e1b4b",
+          backgroundColor: "#0b1018",
           padding: "96px",
         }}
       >
@@ -32,7 +32,7 @@ export default function Image() {
               width: 18,
               height: 18,
               borderRadius: 5,
-              backgroundColor: "#67e8f9",
+              backgroundColor: "#7fe3d8",
               marginRight: 16,
             }}
           />
@@ -40,7 +40,7 @@ export default function Image() {
             style={{
               display: "flex",
               fontSize: 28,
-              color: "#67e8f9",
+              color: "#7fe3d8",
               letterSpacing: 6,
             }}
           >
@@ -54,7 +54,7 @@ export default function Image() {
             marginTop: 40,
             fontSize: 116,
             fontWeight: 600,
-            color: "#ffffff",
+            color: "#dffaf6",
             lineHeight: 1,
           }}
         >
@@ -67,7 +67,7 @@ export default function Image() {
             marginTop: 32,
             maxWidth: 940,
             fontSize: 34,
-            color: "#c7d2fe",
+            color: "#c9d3dc",
             lineHeight: 1.4,
           }}
         >

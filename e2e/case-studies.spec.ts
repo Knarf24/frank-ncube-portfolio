@@ -45,7 +45,7 @@ for (const slug of slugs) {
     )
     await expect(footer.getByRole('link', { name: 'Contact me' })).toHaveAttribute(
       'href',
-      '/#contact',
+      '/classic#contact',
     )
   })
 

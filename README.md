@@ -12,7 +12,7 @@ This repository contains the production implementation of the portfolio, built f
 - Tailwind CSS
 - Motion for React
 - Lucide React
-- Geist and Instrument Serif (via `next/font`)
+- Cinzel, Alegreya Sans and Geist Mono (via `next/font`)
 - Vitest + React Testing Library
 - Playwright
 - Vercel deployment target
@@ -43,7 +43,7 @@ npm run test:e2e
 
 ## Current implementation (FRANK.OS terminal portfolio)
 
-The homepage is a dark, keyboard-accessible terminal-style portfolio. Recruiters can enter commands, select quick-start commands, or use the command history keys. The traditional portfolio is an illustrated train journey at `/classic`.
+The homepage is a dark, keyboard-accessible terminal-style portfolio. Recruiters can enter commands, select quick-start commands, or use the command history keys. The traditional portfolio is an illustrated night city at `/classic`.
 
 ### Terminal commands
 
@@ -65,23 +65,21 @@ The terminal's `projects` command uses the same curated homepage selection as th
 
 The `hub` command and the sidebar link open Project Hub in a new tab. Project Hub remains the growing catalogue. The portfolio reads its `projects.json` feed through `lib/hub-projects.ts`, re-fetching at most every six hours and falling back to the GitHub API if the feed is unavailable. New eligible public repositories can appear without manually adding them to the curated homepage. Eligibility requires a public, non-archived, non-fork repository with a description and Website URL; the `featured` topic sorts an app first and `hide-from-showcase` excludes it.
 
-### The train journey (`/classic`)
+### The night city (`/classic`)
 
-`/classic` is a trip from Zimbabwe to the USA. Painted scenes and reading take turns: Victoria Falls, where the water moves, then a sheet about me; a plane over the Atlantic, then education and work; the Carolina hills, then projects and tools; a treehouse in the forest, then contact; and a station at night.
+`/classic` is one page of ordinary sections under painted night scenes: a stone passage inspired by Great Zimbabwe, a line of light from a Zimbabwean town to an American college for the story, and a city map for the projects. Every other page uses the same colours, type and header.
 
-Three depths keep them apart. The paintings are fixed at the back, solid sheets of content slide over them, and the train runs in its own lane along the foot of the screen, in front of both. Text scrolls out of sight at the top of the lane, so nothing ever covers the train; `e2e/journey.spec.ts` walks the page and checks that. The scenery is decorative (`aria-hidden`) and every word and link is ordinary page content, so the page reads the same without JavaScript or with reduced motion.
-
-- `components/journey/sheet.tsx` — a sheet of content with the train's lane at its foot. New sections go inside one.
-- `components/journey/journey-stage.tsx` — the paintings, train, plane and treehouse, moved by scroll position. Artwork loads shortly before it is needed.
-- `components/journey/journey-stops.tsx` — the open stretches between sheets. Each names its painting with `data-scene-from`. Text in one is marked `data-in-scene`, which keeps it hidden until it is clear of the train and plane.
-- `components/journey/treehouse-stop.tsx` — the stop where the train runs through the treehouse. "Step inside" opens Project Hub, which is drawn as the inside of the same treehouse and links back to `/classic#treehouse`. Keep that id.
-- `app/classic/journey.css` — the page's palette and scenery styles.
-- `public/images/journey/` — the painted artwork, each with a `-small` size for phones. Both are served as they are, without the image optimizer.
+- `app/night.css` — the header, buttons and sketched lines used on every page, then the sections of `/classic`. Colours are in `app/globals.css`, one for each kind of project.
+- `components/night/` — the sections. `sketch.tsx` draws the pen outlines without JavaScript.
+- `data/top-work.ts` — the six projects. A card links to its case study; a normal click opens the short version first.
+- `data/story.ts` — the story, in five chapters. Without JavaScript every chapter shows.
+- `data/project-map.ts` — the lights and districts on the map. Add a light when a project gets a case study (a unit test checks this). Districts link to `#ai-and-data`, `#web-products`, `#cameras-and-sensors` and `#built-with-a-team` on Project Hub, which has the same map.
+- `public/images/night/` — the paintings, each with a `-small` size for phones. Both are served as they are, without the image optimizer.
 
 ### Routes
 
 - `/` — FRANK.OS terminal homepage
-- `/classic` — traditional portfolio, drawn as a train journey
+- `/classic` — traditional portfolio, the night city
 - `/projects` — filterable project archive
 - `/projects/[slug]` — case studies: `shopaccess-ai`, `triage360`, `horizon-desk`, `etenmall`, `streetwise`. Streetwise remains labelled as an archived prototype. EtenMall links only to its public demo; its homepage card still opens the demo.
 - `/apps/[slug]` — Project Hub app case studies in the same layout (glance panel, problem, system, walkthrough, architecture, decisions, limits), from `data/hub-writeups.ts` and `data/app-case-studies.ts`. Screenshots live in `public/images/apps/<slug>/`.

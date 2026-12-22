@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test'
 // hold the JavaScript back, so focus can be set while the page is still
 // unhydrated, and then let hydration run.
 
-const CASE_STUDY_LINK = 'Read the ShopAccess AI case study'
+const CASE_STUDY_LINK = 'ShopAccess AI: why I built it and what it does'
 
 // Holds every Next.js script until release() is called.
 async function holdScripts(page: import('@playwright/test').Page) {
@@ -57,8 +57,8 @@ test('keyboard focus set before hydration survives hydration and the 2.5 second 
   const nextLinkLabel = await page.evaluate(
     () => document.activeElement?.getAttribute('aria-label') ?? null,
   )
-  // The next stop in the card is its summary toggle.
-  expect(nextLinkLabel).toMatch(/summary of ShopAccess AI/i)
+  // The next stop is the card after it.
+  expect(nextLinkLabel).toMatch(/^Security Watch:/)
   await page.evaluate(() => {
     ;(document.activeElement as HTMLElement).dataset.focusProbe = 'original-node'
   })

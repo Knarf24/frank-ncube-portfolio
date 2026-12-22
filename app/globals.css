@@ -1,49 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  /* Paper, ink and engine green. Shared by the classic page and every page it
-     leads to. */
-  --background: #f4f4ef;
-  --surface: #ffffff;
-  --surface-elevated: #e9eae3;
-  --text: #1d2a2a;
-  --muted: #55625f;
-  --border: #d3d6cd;
-  --accent: #1f5b57;
-  --accent-strong: #164441;
-  --accent-soft: #dde8e3;
-  --accent-line: rgba(31, 91, 87, 0.45);
-  --chip: #e9eae3;
-  --on-accent: #ffffff;
-  --card-shadow: 0 1px 2px rgba(20, 34, 34, 0.04), 0 8px 24px rgba(20, 34, 34, 0.07);
-  /* Dark ground for light text. */
-  --hub-gradient: linear-gradient(135deg, #16262a 0%, #1f3a3d 100%);
+  color-scheme: dark;
+  /* Night sky, stone and lamplight. Shared by the classic page and every page
+     it leads to. */
+  --background: #0b1018;
+  --surface: #101824;
+  --surface-elevated: #162330;
+  --text: #dfe8ee;
+  --muted: #a9b8c4;
+  --border: #2a3d4b;
+  --accent: #7fe3d8;
+  --accent-strong: #aef0e8;
+  --accent-soft: #12303a;
+  --accent-line: rgba(127, 227, 216, 0.5);
+  --chip: #162330;
+  --on-accent: #08131a;
+  --card-shadow: none;
+  --hub-gradient: linear-gradient(135deg, #10242b 0%, #1c4b50 100%);
+  --pale: #dffaf6;
+  --gold: #e6bd55;
+  /* One colour for each kind of project. */
+  --tone-ml: #7fe3d8;
+  --tone-web: #e6bd55;
+  --tone-cam: #b1a4ec;
+  --tone-team: #9cc4ee;
   --max-width: 1180px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* The same paper at night. */
-    --background: #122023;
-    --surface: #1a2c30;
-    --surface-elevated: #223a3f;
-    --text: #eef2ec;
-    --muted: #a9bab6;
-    --border: #34494e;
-    --accent: #a8cfc3;
-    --accent-strong: #c3e0d7;
-    --accent-soft: #24403f;
-    --accent-line: rgba(168, 207, 195, 0.5);
-    --chip: #223a3f;
-    --on-accent: #12211f;
-    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--text);
-  --font-sans: var(--font-figtree);
+  --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -56,6 +44,18 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), serif;
+}
+
+/* The terminal homepage keeps its own type. */
+.frank-os-shell :is(h1, h2, h3),
+.frank-os-editorial :is(h1, h2, h3) {
+  font-family: inherit;
 }
 
 ::selection {

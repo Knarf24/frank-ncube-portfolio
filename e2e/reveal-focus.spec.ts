@@ -19,7 +19,7 @@ test('keyboard focus stays on the same link after the 2.5 second reveal fallback
   // A link inside a Reveal-wrapped section (the project grid).
   const link = page
     .locator('#work')
-    .getByRole('link', { name: 'Read the ShopAccess AI case study' })
+    .getByRole('link', { name: 'ShopAccess AI: why I built it and what it does' })
   await link.focus()
   await expect(link).toBeFocused()
 
@@ -42,7 +42,7 @@ test('keyboard focus stays on the same link after the 2.5 second reveal fallback
 
   expect(state.connected).toBe(true)
   expect(state.probe).toBe('original-node')
-  expect(state.label).toBe('Read the ShopAccess AI case study')
+  expect(state.label).toBe('ShopAccess AI: why I built it and what it does')
 })
 
 test('sections far below the fold become visible without any scrolling', async ({

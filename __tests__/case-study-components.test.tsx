@@ -207,7 +207,7 @@ describe("CaseStudyFooter", () => {
     );
     expect(screen.getByRole("link", { name: "Contact me" })).toHaveAttribute(
       "href",
-      "/#contact",
+      "/classic#contact",
     );
   });
 
@@ -302,15 +302,12 @@ describe("ArchitectureDiagram", () => {
     interactive: "/architecture/x.html",
   };
 
-  it("shows the light image with a dark-mode source and a link to the interactive version", () => {
-    const { container } = render(<ArchitectureDiagram diagram={diagram} />);
+  it("shows the dark image, to match the site, and a link to the interactive version", () => {
+    render(<ArchitectureDiagram diagram={diagram} />);
 
     const img = screen.getByRole("img", { name: "How x fits together." });
-    expect(img).toHaveAttribute("src", diagram.light);
+    expect(img).toHaveAttribute("src", diagram.dark);
     expect(img).toHaveAttribute("width", "600");
-    const source = container.querySelector("source");
-    expect(source).toHaveAttribute("media", "(prefers-color-scheme: dark)");
-    expect(source).toHaveAttribute("srcset", diagram.dark);
     expect(screen.getByRole("link", { name: "Open the interactive diagram" })).toHaveAttribute(
       "href",
       diagram.interactive,
