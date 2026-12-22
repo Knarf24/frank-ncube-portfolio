@@ -1,38 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  /* Hub Match palette: shared with the Project Hub (knarf24.github.io/project-hub). */
-  --background: #f6f7fb;
-  --surface: #ffffff;
-  --surface-elevated: #f0f2f8;
-  --text: #141826;
-  --muted: #5d6478;
-  --border: #e3e6ef;
-  --accent: #4f46e5;
-  --accent-strong: #4338ca;
-  --accent-soft: #eef0ff;
-  --accent-line: rgba(79, 70, 229, 0.4);
-  --chip: #f0f2f8;
+  /* The Journey palette: paper, ink and signal red by day. Shared by the
+     classic page and every page it leads to. */
+  --background: #fbf0d8;
+  --surface: #fffaee;
+  --surface-elevated: #f6e8c9;
+  --text: #2b1a24;
+  --muted: #604a54;
+  --border: #e2cfa4;
+  --accent: #a92a22;
+  --accent-strong: #861d17;
+  --accent-soft: #fbe3cf;
+  --accent-line: rgba(169, 42, 34, 0.4);
+  --chip: #f6e8c9;
   --on-accent: #ffffff;
-  --card-shadow: 0 1px 2px rgba(20, 24, 38, 0.04), 0 8px 24px rgba(20, 24, 38, 0.06);
-  --hub-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0e7490 100%);
+  --card-shadow: 0 1px 2px rgba(43, 26, 36, 0.05), 0 8px 24px rgba(43, 26, 36, 0.09);
+  /* Dark departure-board ground, for light text. */
+  --hub-gradient: linear-gradient(135deg, #1b2030 0%, #262d3f 60%, #3a2a3a 100%);
   --max-width: 1180px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0d1017;
-    --surface: #151a24;
-    --surface-elevated: #1c2230;
-    --text: #e8ebf3;
-    --muted: #9aa3b8;
-    --border: #252c3b;
-    --accent: #818cf8;
-    --accent-strong: #a5b4fc;
-    --accent-soft: #1f2240;
-    --accent-line: rgba(129, 140, 248, 0.45);
-    --chip: #1c2230;
-    --on-accent: #0d1017;
+    /* The same station at night. */
+    --background: #0f1629;
+    --surface: #18213a;
+    --surface-elevated: #212c4a;
+    --text: #fbf1da;
+    --muted: #b7bccd;
+    --border: #313d5e;
+    --accent: #ffc14d;
+    --accent-strong: #ffd27f;
+    --accent-soft: #33304a;
+    --accent-line: rgba(255, 193, 77, 0.45);
+    --chip: #212c4a;
+    --on-accent: #1f1608;
     --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
 }
@@ -40,7 +43,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--text);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-figtree);
   --font-mono: var(--font-geist-mono);
 }
 

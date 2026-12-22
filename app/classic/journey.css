@@ -1,0 +1,95 @@
+/* The Journey: painted scenery and train behind the classic portfolio. The
+   scenes have their own light, so this page keeps one palette in both themes. */
+.journey {
+  --background: #fff8e7;
+  --surface: #fff5de;
+  --surface-elevated: #f6e4bd;
+  --text: #2b1a24;
+  --muted: #604a54;
+  --border: #dfc793;
+  --accent: #a92a22;
+  --accent-strong: #861d17;
+  --accent-soft: #fbe0c8;
+  --accent-line: rgba(169, 42, 34, 0.5);
+  --chip: #f6e4bd;
+  --on-accent: #ffffff;
+  --card-shadow: 0 16px 44px rgba(20, 10, 16, 0.3);
+  color-scheme: light;
+  color: var(--text);
+  overflow-x: clip;
+}
+.journey > main,
+.journey > footer { position: relative; z-index: 1; }
+.journey > footer { background: var(--surface); }
+
+.journey-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+.journey-card { background: var(--surface); border-radius: 16px; box-shadow: var(--card-shadow); }
+.journey-sign { width: fit-content; max-width: 100%; padding: 1.4rem 1.75rem 1.5rem; }
+.journey-sign.is-centered { margin-inline: auto; }
+
+/* A train ticket: punched edge and a tear line. */
+.journey-ticket {
+  position: relative;
+  padding-left: 4.25rem !important;
+  border-radius: 16px;
+  background: var(--surface);
+  -webkit-mask: radial-gradient(circle 11px at 0 22px, #0000 97%, #000) 0 0 / 100% 44px;
+  mask: radial-gradient(circle 11px at 0 22px, #0000 97%, #000) 0 0 / 100% 44px;
+}
+.journey-ticket::before { content: ""; position: absolute; inset-block: 0; left: 2.4rem; border-left: 3px dashed var(--border); }
+
+/* A departure board: the one dark surface, for roles and direct contact. */
+.journey-board {
+  --surface: #1f2430;
+  --text: #fdf3da;
+  --muted: #d3cdbf;
+  --border: #434b60;
+  --accent: #ffc14d;
+  --chip: #2c3344;
+  background: #1f2430;
+  color: var(--text);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+.journey-stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #f2a65a; --rail: max(26px, 3.6vw); }
+.journey-scene { position: absolute; inset: 0 -12% 0 0; will-change: transform, opacity; }
+.journey-scene img { object-fit: cover; object-position: 50% 100%; }
+.journey-rail {
+  position: absolute; inset: auto 0 var(--footer, 0px); height: var(--rail);
+  background: url(/images/journey/rail.webp) var(--rail-x, 0) 0 / auto 100% repeat-x;
+}
+.journey-train {
+  position: absolute; left: 3vw; bottom: calc(var(--rail) * 0.8 + var(--footer, 0px)); width: min(60vw, 1100px);
+  transform: translate3d(var(--train-x, 0), 0, 0);
+}
+.journey-train img { display: block; width: 100%; height: auto; animation: journey-bob 0.5s ease-in-out infinite alternate; }
+.journey-train i {
+  position: absolute; left: 91.5%; top: -4%; width: 3%; aspect-ratio: 1; border-radius: 50%;
+  background: #fff; opacity: 0; filter: blur(6px); animation: journey-puff 2.4s linear infinite;
+}
+.journey-train i:nth-child(2) { animation-delay: 0.8s; }
+.journey-train i:nth-child(3) { animation-delay: 1.6s; }
+.journey-tree {
+  position: absolute; bottom: calc(var(--rail) * 0.55); right: 4vw; height: min(94vh, 78vw); aspect-ratio: 1432 / 1957;
+  container-type: inline-size; will-change: transform;
+}
+.journey-tree img { display: block; width: 100%; height: auto; max-width: none; }
+.journey-tree .journey-tunnel { position: absolute; left: 37.01%; top: 79.71%; width: 21.65%; }
+/* Lettering on the blank sign over the tunnel. */
+.journey-tree span {
+  position: absolute; left: 38.5%; top: 72.6%; width: 21%; height: 4.6%; display: grid; place-items: center;
+  font: 400 2.9cqw/1 var(--font-display); color: #ffdf9e; white-space: nowrap; text-shadow: 0 0.12em 0 #2b160a;
+}
+@keyframes journey-bob { to { transform: translateY(-1.5px); } }
+@keyframes journey-puff {
+  0% { opacity: 0.85; transform: scale(0.6); }
+  100% { opacity: 0; transform: translate(-380%, -260%) scale(3.6); }
+}
+@media (max-width: 767px) {
+  .journey-train { width: 150vw; left: -54vw; }
+  .journey-tree { height: min(62svh, 150vw); right: -14vw; }
+  .journey-ticket { padding-left: 3.4rem !important; }
+  .journey-ticket::before { left: 1.9rem; }
+}
+@media print { .journey-stage { display: none; } }

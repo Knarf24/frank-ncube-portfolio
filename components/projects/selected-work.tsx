@@ -89,7 +89,7 @@ export async function SelectedWork() {
   return (
     <section id="work" className="scroll-mt-24 px-5 py-16 sm:py-24 md:px-8">
       <div className="mx-auto w-full max-w-[var(--max-width)]">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="journey-card journey-sign is-centered max-w-2xl text-center">
           <SectionHeading
             eyebrow="Selected work"
             title="Projects built around real problems."
@@ -117,7 +117,7 @@ export async function SelectedWork() {
             target="_blank"
             rel="noreferrer"
             aria-label="See all projects on the Project Hub (opens in a new tab)"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[image:var(--hub-gradient)] px-7 text-sm font-semibold text-white shadow-[var(--card-shadow)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--accent)] px-7 text-sm font-semibold text-[var(--on-accent)] shadow-[var(--card-shadow)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             See all projects <span aria-hidden="true" className="ml-1.5">↗</span>
           </a>

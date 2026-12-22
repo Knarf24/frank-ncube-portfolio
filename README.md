@@ -43,7 +43,7 @@ npm run test:e2e
 
 ## Current implementation (FRANK.OS terminal portfolio)
 
-The homepage is a dark, keyboard-accessible terminal-style portfolio. Recruiters can enter commands, select quick-start commands, or use the command history keys. The traditional editorial portfolio remains available at `/classic`.
+The homepage is a dark, keyboard-accessible terminal-style portfolio. Recruiters can enter commands, select quick-start commands, or use the command history keys. The traditional portfolio is an illustrated train journey at `/classic`.
 
 ### Terminal commands
 
@@ -65,10 +65,19 @@ The terminal's `projects` command uses the same curated homepage selection as th
 
 The `hub` command and the sidebar link open Project Hub in a new tab. Project Hub remains the growing catalogue. The portfolio reads its `projects.json` feed through `lib/hub-projects.ts`, re-fetching at most every six hours and falling back to the GitHub API if the feed is unavailable. New eligible public repositories can appear without manually adding them to the curated homepage. Eligibility requires a public, non-archived, non-fork repository with a description and Website URL; the `featured` topic sorts an app first and `hide-from-showcase` excludes it.
 
+### The train journey (`/classic`)
+
+`/classic` is a train ride through painted scenes: a savanna at sunrise, the Carolina hills, a treehouse in the forest, and a station at night. The scenery is decorative (`aria-hidden`) and fixed behind the page; every word and link is ordinary page content on solid cards, so the page reads the same without JavaScript or with reduced motion.
+
+- `components/journey/journey-stage.tsx` — the scenes, train and treehouse, moved by scroll position. Each scene names the section it starts at.
+- `components/journey/treehouse-stop.tsx` — the stop where the train runs through the treehouse. "Step inside" opens Project Hub, which is drawn as the inside of the same treehouse and links back to `/classic#treehouse`. Keep that id.
+- `app/classic/journey.css` — the page's palette and scenery styles.
+- `public/images/journey/` — the painted artwork.
+
 ### Routes
 
 - `/` — FRANK.OS terminal homepage
-- `/classic` — traditional editorial portfolio
+- `/classic` — traditional portfolio, drawn as a train journey
 - `/projects` — filterable project archive
 - `/projects/[slug]` — case studies: `shopaccess-ai`, `triage360`, `horizon-desk`, `etenmall`, `streetwise`. Streetwise remains labelled as an archived prototype. EtenMall links only to its public demo; its homepage card still opens the demo.
 - `/apps/[slug]` — Project Hub app case studies in the same layout (glance panel, problem, system, walkthrough, architecture, decisions, limits), from `data/hub-writeups.ts` and `data/app-case-studies.ts`. Screenshots live in `public/images/apps/<slug>/`.

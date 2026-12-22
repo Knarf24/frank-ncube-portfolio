@@ -10,10 +10,11 @@ export const sectionLinks = [
   ["Education", "/classic#education", "education"],
   ["Experience", "/classic#experience", "experience"],
   ["Projects", "/classic#work", "work"],
+  ["Treehouse", "/classic#treehouse", "treehouse"],
   ["Contact", "/classic#contact", "contact"],
 ] as const;
 
-// The floating pill menu. On the homepage it highlights the section in view.
+// The train line: one stop per section, filled in at the section in view.
 export function SectionNav() {
   const pathname = usePathname();
   const [active, setActive] = useState<string>("top");
@@ -46,9 +47,9 @@ export function SectionNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="pointer-events-auto hidden rounded-full border border-white/10 bg-[color:rgba(30,27,75,0.88)] p-1.5 shadow-lg shadow-black/10 backdrop-blur-xl md:block"
+      className="pointer-events-auto hidden rounded-xl bg-[#fff5de] px-4 shadow-lg shadow-black/20 max-lg:mx-auto md:block"
     >
-      <ul className="flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-white/75">
+      <ul className="relative flex items-stretch text-sm font-semibold text-[#2b1a24] before:absolute before:inset-x-6 before:top-[0.8rem] before:h-1 before:rounded-full before:bg-[#dfc793]">
         {sectionLinks.map(([label, href, id]) => {
           const isActive = pathname === "/classic" && active === id;
           return (
@@ -56,10 +57,14 @@ export function SectionNav() {
               <Link
                 href={href}
                 aria-current={isActive ? "true" : undefined}
-                className={`inline-flex min-h-9 items-center rounded-full px-3 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:#67e8f9] lg:px-4 ${
-                  isActive ? "bg-white/15 text-white ring-1 ring-white/20" : ""
+                className={`relative flex min-h-12 flex-col items-center justify-end gap-0.5 px-2.5 pb-1.5 pt-1 transition-colors hover:text-[#a92a22] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:[outline-color:#a92a22] lg:px-3 ${
+                  isActive ? "text-[#a92a22]" : ""
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className={`h-4 w-4 rounded-full border-[3px] border-[#a92a22] ${isActive ? "bg-[#a92a22]" : "bg-[#fff5de]"}`}
+                />
                 {label}
               </Link>
             </li>

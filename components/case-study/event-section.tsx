@@ -33,7 +33,7 @@ export function EventSection({ event }: EventSectionProps) {
             >
               {event.title}
             </h2>
-            <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-[#67e8f9]">
+            <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-[#ffc14d]">
               {event.subtitle}
             </p>
           </figcaption>
