@@ -502,5 +502,4 @@ html { font-size: 112.5%; scroll-padding-top: 84px; }
 @media (max-width: 480px) {
   main > div h1,
   main > article h1 { font-size: 36px; line-height: 1.15; }
-  main dl li { white-space: normal; }
 }
