@@ -19,10 +19,10 @@ export function Hero() {
     <section className="relative -mt-[4.5rem] px-4 pb-28 pt-[5.5rem] sm:px-5 sm:pt-28 md:px-8 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-[17vw] xl:pb-[15rem]">
       <div className="mx-auto grid w-full max-w-[var(--max-width)] items-end gap-4 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,24rem)] lg:gap-12">
         <div>
-          <h1 className="journey-display whitespace-nowrap text-[clamp(2.75rem,12.5vw,4.5rem)] leading-none text-[#6d1620] lg:text-[clamp(4.5rem,7.6vw,7rem)]">
-            Frank Ncube
-          </h1>
-          <div className="journey-card mt-4 max-w-xl p-3.5 sm:mt-6 sm:p-7">
+          <div className="journey-card max-w-[40rem] p-3.5 pt-5 sm:p-8">
+            <h1 className="journey-display mb-2 whitespace-nowrap text-[clamp(2.5rem,12vw,4.5rem)] leading-none text-[#6d1620] sm:mb-4 lg:text-[clamp(4rem,5.8vw,5.25rem)]">
+              Frank Ncube
+            </h1>
             <p className="text-base leading-7 text-[var(--text)] sm:text-xl sm:leading-8">
               Computer Information Sciences student building{" "}
               <RotatingRole roles={roles} suffix="." />

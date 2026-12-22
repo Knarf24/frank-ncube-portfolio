@@ -29,3 +29,35 @@ test("the painted scenery stays out of the way", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".journey-stage")).toHaveCount(0);
 });
+
+test("the trip starts at Victoria Falls and flies to the USA", async ({ page }) => {
+  await page.goto("/classic");
+
+  const stage = page.locator(".journey-stage");
+  const plane = stage.locator(".journey-plane");
+  const water = stage.locator(".journey-water i").first();
+  await expect(water).toHaveCSS("animation-name", "journey-fall");
+  // Artwork further down the line is not downloaded with the first screen.
+  await expect(plane).toHaveCount(0);
+
+  await page.locator("#departure").scrollIntoViewIfNeeded();
+  await expect(page.getByText("Victoria Falls, Zimbabwe")).toBeVisible();
+
+  await page.evaluate(() => {
+    const flight = document.getElementById("flight")!;
+    const top = flight.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + window.innerHeight * 0.55, behavior: "instant" });
+  });
+  await expect(page.getByText("Zimbabwe to the USA")).toBeInViewport();
+  await expect(plane.locator("img")).toBeInViewport({ ratio: 0.8 });
+});
+
+test("the scenery holds still for visitors who prefer reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/classic");
+
+  const moving = await page.locator(".journey-stage").evaluate(
+    (stage) => stage.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
+  );
+  expect(moving).toBe(0);
+});

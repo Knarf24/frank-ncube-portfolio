@@ -67,12 +67,13 @@ The `hub` command and the sidebar link open Project Hub in a new tab. Project Hu
 
 ### The train journey (`/classic`)
 
-`/classic` is a train ride through painted scenes: a savanna at sunrise, the Carolina hills, a treehouse in the forest, and a station at night. The scenery is decorative (`aria-hidden`) and fixed behind the page; every word and link is ordinary page content on solid cards, so the page reads the same without JavaScript or with reduced motion.
+`/classic` is a trip from Zimbabwe to the USA through painted scenes. The train leaves Victoria Falls, where the water moves, and crosses the savanna. A plane carries the trip over the Atlantic. The train then runs on through the Carolina hills and a treehouse in the forest to a station at night. The scenery is decorative (`aria-hidden`) and fixed behind the page; every word and link is ordinary page content on solid cards, so the page reads the same without JavaScript or with reduced motion.
 
-- `components/journey/journey-stage.tsx` — the scenes, train and treehouse, moved by scroll position. Each scene names the section it starts at.
+- `components/journey/journey-stage.tsx` — the scenes, train and treehouse, moved by scroll position. Each scene names the section it starts at, and its artwork loads shortly before it is needed.
+- `components/journey/journey-stops.tsx` — the departure from Victoria Falls and the flight, two stops with only a sign so the scenery has the screen to itself.
 - `components/journey/treehouse-stop.tsx` — the stop where the train runs through the treehouse. "Step inside" opens Project Hub, which is drawn as the inside of the same treehouse and links back to `/classic#treehouse`. Keep that id.
 - `app/classic/journey.css` — the page's palette and scenery styles.
-- `public/images/journey/` — the painted artwork.
+- `public/images/journey/` — the painted artwork, each with a `-small` size for phones. Both are served as they are, without the image optimizer.
 
 ### Routes
 

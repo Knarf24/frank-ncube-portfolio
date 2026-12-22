@@ -9,6 +9,7 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { Reveal } from "@/components/reveal";
 import { JourneyStage } from "@/components/journey/journey-stage";
+import { DepartureStop, FlightStop } from "@/components/journey/journey-stops";
 import { TreehouseStop } from "@/components/journey/treehouse-stop";
 import "./journey.css";
 
@@ -19,7 +20,9 @@ export default function ClassicPortfolioPage() {
       <main id="top" className="flex-1">
         <Hero />
         <HeroStats />
+        <DepartureStop />
         <Reveal><AboutSection /></Reveal>
+        <FlightStop />
         <Reveal><EducationAchievements /></Reveal>
         <Reveal><ExperienceSection /></Reveal>
         <Reveal><TechnicalToolkit /></Reveal>
