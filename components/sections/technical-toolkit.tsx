@@ -47,7 +47,7 @@ function MarqueeRow({
 export function TechnicalToolkit() {
   return (
     <section className="scroll-mt-24 px-5 py-20 sm:py-28 md:px-8 md:py-24">
-      <div className="mx-auto w-full max-w-[var(--max-width)]">
+      <div className="journey-card mx-auto w-full max-w-[var(--max-width)] p-6 sm:p-10">
         <SectionHeading eyebrow="Technical toolkit" title="Tools I build with" />
 
         <div

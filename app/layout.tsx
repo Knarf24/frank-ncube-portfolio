@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Figtree, Geist_Mono, Shrikhand } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+});
+
+const shrikhand = Shrikhand({
+  variable: "--font-display",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -36,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body
-        className={`${inter.variable} ${geistMono.variable} ${inter.className} flex min-h-full flex-col`}
+        className={`${figtree.variable} ${shrikhand.variable} ${geistMono.variable} ${figtree.className} flex min-h-full flex-col`}
       >
         <SiteHeader />
         {children}

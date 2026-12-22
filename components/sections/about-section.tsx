@@ -24,7 +24,7 @@ export function AboutSection() {
   return (
     <section id="about" className="scroll-mt-24 px-5 py-16 sm:py-24 md:px-8">
       <div className="mx-auto grid w-full max-w-[var(--max-width)] gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--card-shadow)] sm:p-10">
+        <div className="journey-card p-6 sm:p-10">
           <SectionHeading eyebrow="About me" title="I build technology around real problems." />
 
           <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--muted)] sm:text-lg">
@@ -64,7 +64,7 @@ export function AboutSection() {
 
         <aside
           aria-labelledby="connect-heading"
-          className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--card-shadow)] sm:p-8"
+          className="journey-card p-6 sm:p-8"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
             Contact details

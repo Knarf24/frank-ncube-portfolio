@@ -18,7 +18,7 @@ export function MobileMenu() {
         aria-controls="mobile-navigation"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-[color:rgba(30,27,75,0.88)] text-white shadow-lg shadow-black/10 backdrop-blur-xl transition-colors hover:bg-[color:rgba(49,46,129,0.95)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--accent)]"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-[#fff5de] text-[#6d1620] shadow-lg shadow-black/20 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--accent)]"
       >
         {open ? (
           <X aria-hidden="true" size={18} strokeWidth={1.75} />
