@@ -1102,4 +1102,89 @@ export const appCaseStudies: Record<string, AppCaseStudy> = {
       "PNG downloads were tested in Chromium only.",
     ],
   },
+  potluck: {
+    stack: ["JavaScript", "Node.js", "Model Context Protocol (MCP)", "WebRTC", "Upstash Redis", "Vercel", "Vercel Blob"],
+    system: [
+      "Potluck is a website and an MCP server in one. MCP is the open standard that lets an AI tool use outside tools. Each person adds the room to their own AI tool with a private key, and that AI gets seven tools: see the project, read, write and edit files, add and update tasks, and post a message. The AI keeps running in its own app, on that person's plan. Potluck never calls a model.",
+      "People do the same things from the browser. Both ways in go through one set of room rules, so a person and an AI are held to the same checks. A room holds up to six people and is deleted after 30 days without a visit.",
+    ],
+    walkthrough: {
+      heading: "Product walkthrough",
+      intro:
+        "Potluck running locally from its public repository, with an example team and project. In these pictures, scripted test clients stand in for the three AI tools.",
+      items: [
+        shot(
+          "potluck",
+          "front",
+          "Potluck front page: a painted night campsite with the headline Build it together, everyone brings their own AI, a form to open a room, and a fox, a frog and an owl around a campfire.",
+          "Open a room: a name and what you are building are enough. The link you send lets the next person join.",
+        ),
+        shot(
+          "potluck",
+          "room",
+          "A Potluck room called Campus bake sale during a call: tasks on the left, the live bake sale page in the middle, messages on the right, and Ada, Bo and Cy around the campfire with Claude, Cursor and Codex.",
+          "The room: tasks and files on the left, the live page in the middle, and messages on the right. Every change says who made it, and with which AI.",
+        ),
+        shot(
+          "potluck",
+          "credits",
+          "Team credits window showing Ada at 34 percent, Bo at 33 percent and Cy at 33 percent, with work done by hand and with an AI counted separately.",
+          "Team credits: finished tasks and file changes for each person, with their AI's work shown separately. Each person can write their own part.",
+        ),
+        shot(
+          "potluck",
+          "reward-card",
+          "Reward card for Bo: an owl in a blanket by the fire, named The Clockmaker, with the reason Made it work, with 1 change to the code.",
+          "Reward cards: each person gets a camp name worked out from what they did, with the reason on the card.",
+        ),
+      ],
+    },
+    architecture: {
+      caption: "People and AIs come in through different doors, then follow the same room rules.",
+      steps: [
+        "Browser or AI tool",
+        "Room API or MCP server",
+        "Shared room rules",
+        "Redis (rooms) and Blob (pictures and sounds)",
+        "Live updates to every open room",
+        "Public page or GitHub",
+      ],
+      diagram: {
+        light: "/images/apps/potluck/architecture-light.svg",
+        dark: "/images/apps/potluck/architecture-dark.svg",
+        width: 1178,
+        height: 668,
+        alt: "Architecture diagram of Potluck: each person's AI calls the MCP server and the room page calls the room API; both go through the same room rules, which save versioned rooms to Upstash Redis and media to Vercel Blob and publish a copy as a public page; Redis changes go through live updates back to the room API; calls go straight to the partner's browser with WebRTC, and the browser sends the project to GitHub directly.",
+        interactive: "/architecture/potluck.html",
+      },
+    },
+    decisions: [
+      {
+        title: "Bring your own AI, without sharing a login",
+        body: "Potluck does not sign in to anyone's AI account or run a model itself. It is a server that each person's own tool connects to, so everyone stays on their own plan. The server stores room keys only as hashes, and the owner can switch a key off at any time.",
+      },
+      {
+        title: "Refuse a stale save instead of overwriting",
+        body: "Two AIs can edit the same file within seconds of each other. Every file has a version number, and a save based on an old version is refused, so the AI has to read the file again. A task that one person's AI has claimed cannot be claimed by someone else's.",
+      },
+      {
+        title: "One open connection instead of constant checking",
+        body: "The first version asked the server for news every 1.5 seconds. Now each open room keeps one connection, and the server listens to Redis once per room and passes changes on. A quiet room makes almost no database requests.",
+      },
+    ],
+    evidence: {
+      heading: "Testing",
+      body: [
+        "20 automated tests cover joining, task claims, refused saves, live updates, uploads, publishing, credits and reward cards. I also ran the live site with two browsers and two scripted AI clients, and built a page in a live room with my own Claude account.",
+        "The live page and published pages run in a sandbox, so code written in a room cannot read anyone's room key.",
+      ],
+    },
+    limits: [
+      "Calls connect browsers directly and there is no relay server yet, so some strict school or office networks will block them. I have not yet tested a call between two different networks.",
+      "Setup steps are included for ChatGPT, Codex and Cursor, but I have only confirmed a real account with Claude. ChatGPT's support for custom tools depends on the plan.",
+      "Tested in Chromium. Safari, Firefox and real phones are not tested yet.",
+      "The live page runs plain HTML, CSS and JavaScript. Other files can be written and downloaded, but not run.",
+      "An AI reads what everyone in the room writes, so a room should only be shared with people you trust.",
+    ],
+  },
 };

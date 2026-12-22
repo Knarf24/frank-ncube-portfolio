@@ -300,4 +300,20 @@ export const hubWriteups: Record<string, HubWriteup> = {
       "PNG downloads made in the browser, and a time zone setting so days follow your clock",
     ],
   },
+  potluck: {
+    category: "Web · Collaboration",
+    date: "Dec 2026",
+    builtWith: "JavaScript and Node.js on Vercel, with an MCP server, WebRTC calls, Upstash Redis and Vercel Blob",
+    problem:
+      "Two people who want to build something together with AI usually end up in separate chats, pasting code back and forth. Neither AI can see what the other one changed, and sharing one account means sharing a password and one person's plan.",
+    overview:
+      "A shared room where two or more people build one project together, and everyone brings their own AI. Open a room, send a link, connect the AI tool you already use, and talk on a live call while the page you are building updates in front of everyone.",
+    features: [
+      "Join with a link and a name. Nobody makes an account",
+      "Each person's AI works through a private key to the room, so Potluck never asks for an AI password or API key",
+      "Shared tasks, files and chat that people and their AIs all use, with a live page, live calls, and undo for file changes",
+      "Publish to a public link, send the project to your own GitHub, or download it",
+      "Team credits and a reward card for each person, based on what they did in the room",
+    ],
+  },
 };

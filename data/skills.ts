@@ -4,15 +4,15 @@ export const skillGroups: SkillGroup[] = [
   { label: "Languages", skills: ["Python", "Java", "JavaScript", "HTML", "CSS"] },
   {
     label: "Web & application",
-    skills: ["Next.js", "React", "REST APIs", "Tailwind CSS"],
+    skills: ["Next.js", "React", "REST APIs", "WebRTC", "Tailwind CSS"],
   },
   {
     label: "Backend & data",
-    skills: ["PostgreSQL", "Supabase", "Sanity CMS"],
+    skills: ["PostgreSQL", "Supabase", "Redis", "Sanity CMS"],
   },
   {
     label: "AI & data systems",
-    skills: ["LLM integration", "TF-IDF", "Retrieval", "Prompt engineering"],
+    skills: ["LLM integration", "MCP servers", "TF-IDF", "Retrieval", "Prompt engineering"],
   },
   {
     label: "Cloud & development",

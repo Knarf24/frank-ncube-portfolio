@@ -16,6 +16,7 @@ const hubData = {
   repos: [
     app("voice-helper", "2026-11-25T00:00:00Z"),
     app("security-watch", "2026-11-01T00:00:00Z"),
+    app("potluck", "2026-10-20T00:00:00Z"),
     app("trafficflow", "2026-10-15T00:00:00Z"),
     app("research-compass", "2026-10-01T00:00:00Z"),
     {
@@ -57,17 +58,17 @@ describe("SelectedWork", () => {
     const section = await renderWork();
 
     const headings = within(section).getAllByRole("heading", { level: 3 });
-    // EtenMall comes after the case studies; TrafficFlow and Security Watch
+    // EtenMall comes after the case studies; Potluck and TrafficFlow
     // are chosen, in that order, ahead of newer and featured hub apps.
     expect(headings.map((heading) => heading.textContent)).toEqual([
       "ShopAccess AI",
       "Triage360",
       "Horizon Desk",
       "EtenMall",
+      "Potluck",
       "TrafficFlow",
-      "Security Watch",
     ]);
-    for (const name of ["Streetwise", "Research Compass", "New Idea", "Brain Games Arcade"]) {
+    for (const name of ["Streetwise", "Security Watch", "Research Compass", "New Idea", "Brain Games Arcade"]) {
       expect(within(section).queryByRole("heading", { name })).not.toBeInTheDocument();
     }
   });
@@ -96,11 +97,11 @@ describe("SelectedWork", () => {
       within(section).getByRole("link", { name: "TrafficFlow: read more and try it" }),
     ).toHaveAttribute("href", "/apps/trafficflow");
 
-    const security = within(section)
-      .getByRole("link", { name: "Security Watch: read more and try it" })
+    const potluck = within(section)
+      .getByRole("link", { name: "Potluck: read more and try it" })
       .closest("article") as HTMLElement;
-    expect(within(security).getByText("Python · Computer vision")).toBeInTheDocument();
-    expect(within(security).getByText("Nov 2026")).toBeInTheDocument();
+    expect(within(potluck).getByText("Web · Collaboration")).toBeInTheDocument();
+    expect(within(potluck).getByText("Dec 2026")).toBeInTheDocument();
   });
 
   it("opens EtenMall's public demo in a new tab and labels it in development", async () => {
