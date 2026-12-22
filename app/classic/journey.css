@@ -135,5 +135,5 @@
   .journey-ticket { padding-left: 3.4rem !important; }
   .journey-ticket::before { left: 1.9rem; }
 }
-@media (prefers-reduced-motion: reduce) { .journey-stage * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .journey-stage * { animation: none !important; transition: none !important; } }
 @media print { .journey-stage { display: none; } }
